@@ -210,8 +210,8 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # Use macos-15 (Xcode 16) - macos-13 runners unavailable for long periods, macOS 26/Xcode 26 has Swift path issues.
-    runs-on: macos-15
+    # Use macos-latest for better runner availability.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
