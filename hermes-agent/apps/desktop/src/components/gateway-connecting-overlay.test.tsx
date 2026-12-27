@@ -1,0 +1,457 @@
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { en } from '@/i18n/en'
+import { $bootGatewayPending, $desktopBoot, clearBootGatewayPending } from '@/store/boot'
+import { $gatewaySwitching } from '@/store/gateway-switch'
+import { $googleAccount, EMPTY_GOOGLE_ACCOUNT_STATUS } from '@/store/google-account'
+import { $desktopOnboarding } from '@/store/onboarding'
+import { $introView } from '@/store/onboarding-intro'
+import { markOnboardingDecided } from '@/store/onboarding-presence'
+import { setGatewayState } from '@/store/session'
+import { $shellChoice } from '@/store/shell-variant'
+
+import { BootFailureOverlay } from './boot-failure-overlay'
+import { GatewayConnectingOverlay } from './gateway-connecting-overlay'
+
+// Repro for the "remote gateway → stuck on CONNECTING, no way to settings"
+// report. The connecting overlay (full-screen, pointer-events on) used
+// to be shown whenever `gatewayState !== 'open' && !boot.error`. The ONLY escape
+// hatch — BootFailureOverlay, which has "Use local gateway" / "Sign in" /
+// "Retry" — only renders when `boot.error` is set.
+//
+// useGatewayBoot only calls failDesktopBoot() (which sets boot.error) when the
+// INITIAL boot() throws. After the first successful connect (bootCompleted),
+// any later socket drop goes through scheduleReconnect(), which loops FOREVER
+// against the dead remote. So gatewayState sits at 'closed'/'error' with
+// boot.error null. The fix keeps the initial-boot overlay out of post-boot
+// reconnects, leaving chat/settings usable while the reconnect loop runs.
+
+/** A signed-in install: the returning user's path. */
+const signedIn = {
+  ...EMPTY_GOOGLE_ACCOUNT_STATUS,
+  signedIn: true,
+  account: { sub: '1', email: 'person@example.com', name: 'Person', picture: '' }
+}
+
+function resetStores() {
+  delete window.document.documentElement.dataset.hermesDesktopHost
+  $shellChoice.set(false)
+  setGatewayState('idle')
+  $gatewaySwitching.set(false)
+  clearBootGatewayPending()
+  $googleAccount.set(signedIn)
+  $desktopBoot.set({
+    error: null,
+    fakeMode: false,
+    message: 'ready',
+    phase: 'renderer.ready',
+    progress: 100,
+    running: false,
+    timestamp: Date.now(),
+    visible: false
+  })
+  $desktopOnboarding.set({
+    configured: true,
+    flow: { status: 'idle' },
+    mode: 'oauth',
+    providers: null,
+    reason: null,
+    requested: false,
+    firstRunSkipped: false,
+    manual: false,
+    localEndpoint: false,
+    freeTierReady: false
+  })
+}
+
+beforeEach(resetStores)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+// The returning-user loading screen's own presence marks it as up; match it by
+// its test id so the recovery overlay's copy never reads as a false positive.
+const loadingShown = () => screen.queryByTestId('openverse-loading-screen') !== null
+
+const isRecoveryShown = () =>
+  Boolean(
+    screen.queryByText(en.boot.failure.useLocalGateway) ||
+    screen.queryByText(/retry/i) ||
+    screen.queryByText(/sign in/i)
+  )
+
+describe('connecting overlay vs recovery surface', () => {
+  it('post-boot socket drops do not re-cover the app with the initial loading screen', async () => {
+    // 1. Initial boot succeeded: gateway opened, boot completed (no error).
+    setGatewayState('open')
+
+    let rerender!: (ui: React.ReactElement) => void
+    await act(async () => {
+      const result = render(
+        <>
+          <GatewayConnectingOverlay />
+          <BootFailureOverlay />
+        </>
+      )
+
+      rerender = result.rerender
+    })
+
+    expect(loadingShown()).toBe(false)
+
+    // 2. The remote VPS socket drops (sleep/wake, remote restart, network).
+    //    bootCompleted is true, so useGatewayBoot routes this through
+    //    scheduleReconnect() — boot.error stays NULL.
+    await act(async () => {
+      setGatewayState('closed')
+      rerender!(
+        <>
+          <GatewayConnectingOverlay />
+          <BootFailureOverlay />
+        </>
+      )
+    })
+
+    // The initial-boot connecting overlay stays out of the way, so settings and
+    // the composer remain reachable during the reconnect loop.
+    expect(loadingShown()).toBe(false)
+    expect(isRecoveryShown()).toBe(false)
+
+    // 3. Reconnect loops against the dead remote: gatewayState bounces closed
+    //    → error → closed. Until the escalation path sets boot.error, the app
+    //    remains usable instead of modal-blocked.
+    await act(async () => {
+      setGatewayState('error')
+      rerender!(
+        <>
+          <GatewayConnectingOverlay />
+          <BootFailureOverlay />
+        </>
+      )
+    })
+    expect($desktopBoot.get().error).toBeNull()
+    expect(loadingShown()).toBe(false)
+    expect(isRecoveryShown()).toBe(false)
+  })
+
+  it('soft gateway switch keeps the shell — no fullscreen loading screen', async () => {
+    setGatewayState('open')
+
+    const { rerender } = render(
+      <>
+        <GatewayConnectingOverlay />
+        <BootFailureOverlay />
+      </>
+    )
+
+    await act(async () => {
+      $gatewaySwitching.set(true)
+      $desktopBoot.set({
+        ...$desktopBoot.get(),
+        running: true,
+        visible: true,
+        progress: 4,
+        error: null
+      })
+      setGatewayState('closed')
+      rerender(
+        <>
+          <GatewayConnectingOverlay />
+          <BootFailureOverlay />
+        </>
+      )
+    })
+
+    expect(loadingShown()).toBe(false)
+    expect(isRecoveryShown()).toBe(false)
+  })
+
+  it('FIX: confirmed reauth boot.error still surfaces the recovery overlay (not the loading screen)', async () => {
+    // Transport blips no longer set boot.error (toast + background retry).
+    // Confirmed OAuth reauth still does — and that recovery surface must win
+    // over any residual connecting state so Sign-in / Gateway settings stay reachable.
+    setGatewayState('error')
+    $desktopBoot.set({
+      ...$desktopBoot.get(),
+      error: 'Your remote gateway session has expired. Sign in again.',
+      running: false,
+      visible: true
+    })
+
+    await act(async () => {
+      render(
+        <>
+          <GatewayConnectingOverlay />
+          <BootFailureOverlay />
+        </>
+      )
+    })
+
+    // Escape hatch is reachable; the connecting overlay bows out.
+    expect(isRecoveryShown()).toBe(true)
+    expect(screen.getByRole('button', { name: en.boot.failure.gatewaySettings })).toBeTruthy()
+    expect(loadingShown()).toBe(false)
+  })
+})
+
+// A pop-out the user opened onto a Cloud machine that is cold-starting stays behind this screen
+// until its socket opens, where no toast can show: the screen itself says the machine is waking.
+it('says "Waking <name>…" while a machine the window waits on is waking', async () => {
+  const { notify, dismissNotification } = await import('@/store/notifications')
+  const { cloudMachinesCopy } = await import('@/app/settings/cloud-machines-copy')
+  const waking = cloudMachinesCopy('en').waking('Night owl')
+
+  $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+  setGatewayState('connecting')
+  notify({ id: 'cloud-waking:night-owl', kind: 'info', message: waking })
+
+  await act(async () => {
+    render(<GatewayConnectingOverlay />)
+  })
+
+  expect(loadingShown()).toBe(true)
+  expect(screen.getByText(waking)).toBeTruthy()
+  dismissNotification('cloud-waking:night-owl')
+})
+
+// A Cloud machine as the primary, asleep or cold-starting at app start, is available: the start
+// renders the shell at once (its row Connected) instead of covering it while the dial waits.
+it('never covers the shell while the app start dials a Cloud primary', async () => {
+  const { $connectionsRegistry } = await import('@/store/connection-registry-state')
+  $connectionsRegistry.set({
+    connections: [{ cloudAccountId: 'a', cloudMachineId: 'm', id: 'night-owl', kind: 'remote', label: 'Night owl' }],
+    primary: 'night-owl'
+  } as never)
+  $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+  setGatewayState('connecting')
+
+  await act(async () => {
+    render(<GatewayConnectingOverlay />)
+  })
+
+  expect(loadingShown()).toBe(false)
+  $connectionsRegistry.set(null)
+})
+
+// The saved rows land a moment after the window renders (the registry IPC), while the app start's
+// first dial of an asleep or cold-starting Cloud primary is still out. The screen shown in that first
+// moment must leave once the rows name a Cloud primary, without waiting on the dial.
+it('leaves when the saved rows name a Cloud primary while its first dial is still out', async () => {
+  vi.useFakeTimers()
+  const { $connectionsRegistry } = await import('@/store/connection-registry-state')
+  $connectionsRegistry.set(null)
+  markOnboardingDecided()
+  $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+  setGatewayState('connecting')
+
+  try {
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+    expect(loadingShown()).toBe(true)
+
+    await act(async () => {
+      $connectionsRegistry.set({
+        connections: [
+          { cloudAccountId: 'a', cloudMachineId: 'm', id: 'night-owl', kind: 'remote', label: 'Night owl' }
+        ],
+        primary: 'night-owl'
+      } as never)
+    })
+    // The exit choreography: text out, then the overlay fades.
+    for (let step = 0; step < 3; step += 1) {
+      await act(async () => vi.advanceTimersByTime(1_000))
+    }
+
+    expect(loadingShown()).toBe(false)
+    expect($desktopBoot.get().running).toBe(true)
+  } finally {
+    $connectionsRegistry.set(null)
+    vi.useRealTimers()
+  }
+})
+
+describe('first-run starting screen', () => {
+  afterEach(() => {
+    $introView.set('off')
+    vi.useRealTimers()
+  })
+
+  it('comes back over a booted app while Run onboarding again opens its chat, then leaves', async () => {
+    vi.useFakeTimers()
+    setGatewayState('open')
+    markOnboardingDecided()
+
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+    expect(loadingShown()).toBe(false)
+
+    await act(async () => $introView.set('starting'))
+    expect(loadingShown()).toBe(true)
+
+    await act(async () => $introView.set('intro'))
+
+    // The exit choreography: text out, then the overlay fades.
+    for (let step = 0; step < 3; step += 1) {
+      await act(async () => vi.advanceTimersByTime(1_000))
+    }
+
+    expect(loadingShown()).toBe(false)
+  })
+})
+
+describe('the returning-user loading screen', () => {
+  const showLoadingScreen = async () => {
+    $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+    setGatewayState('connecting')
+
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+  }
+
+  it('shows the wordmark, the tagline and the honest status line', async () => {
+    await showLoadingScreen()
+
+    expect(screen.getByText('OPEN-VERSE')).toBeTruthy()
+    expect(screen.getByText('THINK')).toBeTruthy()
+    expect(screen.getByText('SEARCH')).toBeTruthy()
+    expect(screen.getByText('EXECUTE')).toBeTruthy()
+    expect(screen.getByText('INITIALIZING CN2...')).toBeTruthy()
+    expect(screen.getByText('LOADING MEMORIES & WORKSPACE')).toBeTruthy()
+  })
+
+  it('draws ONE infinity emblem — no duplicate, no boxed rendering', async () => {
+    await showLoadingScreen()
+
+    const screen_ = screen.getByTestId('openverse-loading-screen')
+    const images = screen_.querySelectorAll('img')
+
+    expect(images.length).toBe(1)
+    expect(images[0].getAttribute('src')).toContain('openverse-infinity-icon.png')
+    expect(screen_.querySelector('svg')).toBeNull()
+    expect(screen_.querySelector('canvas')).toBeNull()
+  })
+
+  it('says GATEWAY CONNECTING until the gateway answers', async () => {
+    await showLoadingScreen()
+
+    expect(screen.getByText('GATEWAY CONNECTING')).toBeTruthy()
+    expect(screen.queryByText('GATEWAY READY')).toBeNull()
+  })
+
+  it('names the build in the bottom-right readout', async () => {
+    await showLoadingScreen()
+
+    const footer = screen.getByTestId('openverse-loading-screen').querySelector('.ovl-footer-right')
+
+    expect(footer?.textContent).toBe('V2.0.3 • SECURE LOCAL INSTANCE')
+  })
+})
+
+// The v2.0.2 report: the boot splash froze on "INITIALIZING CN2..." and
+// never let the user in. The splash now carries a hard deadline: whatever
+// the gateway is doing, the workspace opens and says what is still missing.
+describe('the boot splash never locks the app', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('gives up after 12 seconds and leaves the gateway wait to the workspace', async () => {
+    vi.useFakeTimers()
+    $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+    setGatewayState('connecting')
+
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+    expect(loadingShown()).toBe(true)
+
+    await act(async () => {
+      vi.advanceTimersByTime(12_000)
+    })
+
+    // The splash fades out and the workspace is there.
+    await act(async () => {
+      vi.advanceTimersByTime(1_000)
+    })
+
+    expect(loadingShown()).toBe(false)
+    expect($bootGatewayPending.get()).toBe(true)
+  })
+
+  it('lets a returning launch through to the workspace as soon as the gateway answers', async () => {
+    vi.useFakeTimers()
+    markOnboardingDecided()
+    $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+    setGatewayState('connecting')
+
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+    expect(loadingShown()).toBe(true)
+
+    await act(async () => {
+      setGatewayState('open')
+    })
+    await act(async () => {
+      vi.advanceTimersByTime(1_000)
+    })
+
+    expect(loadingShown()).toBe(false)
+  })
+
+  it('holds a signed-out install out of the workspace entirely', async () => {
+    vi.useFakeTimers()
+    $googleAccount.set(EMPTY_GOOGLE_ACCOUNT_STATUS)
+    $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+    setGatewayState('open')
+
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+
+    // The first-launch gate owns a signed-out install; the loading screen
+    // must not stand in for it.
+    expect(loadingShown()).toBe(false)
+  })
+})
+
+// jsdom reports no reduced-motion preference; the overlay reads it through `prefersReducedMotion`.
+function stubReducedMotion(on: boolean) {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: on && query.includes('prefers-reduced-motion'),
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false
+  }))
+}
+
+// Under reduced motion the exit choreography is skipped outright — no dissolve, no fade — so the
+// screen leaves the instant the gateway opens, with no frame or timer to wait on.
+describe('reduced motion', () => {
+  it('unmounts the loading screen the moment the gateway opens', async () => {
+    stubReducedMotion(true)
+    markOnboardingDecided()
+    $desktopBoot.set({ ...$desktopBoot.get(), phase: 'renderer.boot', progress: 4, running: true, visible: true })
+    setGatewayState('connecting')
+
+    await act(async () => {
+      render(<GatewayConnectingOverlay />)
+    })
+    expect(loadingShown()).toBe(true)
+
+    await act(async () => {
+      setGatewayState('open')
+    })
+
+    expect(loadingShown()).toBe(false)
+  })
+})
