@@ -4,8 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070D" />
+  <script>
+    /* Anti-flash theme bootstrap: apply the saved theme (cosmic = default,
+       slate) before the stylesheet paints so the first frame is never wrong.
+       localStorage is wrapped in try/catch so blocked storage cannot throw. */
+    (function () {
+      var theme = 'cosmic';
+      try {
+        var saved = window.localStorage.getItem('ov-theme');
+        if (saved !== 'slate' && saved !== 'cosmic') saved = window.localStorage.getItem('openverse-theme');
+        if (saved === 'slate' || saved === 'cosmic') theme = saved;
+      } catch (e) { /* storage blocked — keep the default theme */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+    document.documentElement.classList.add('js');
+  </script>
   <script src="theme.js"></script>
-    <script>document.documentElement.classList.add('js');</script>
   <meta name="description" content="Download OPEN-VERSE v2.0.5 — verified installers for Windows, macOS, Linux, Android and iOS." />
   <title>Download | OPEN-VERSE</title>
   <meta property="og:title" content="Download | OPEN-VERSE" />
@@ -49,6 +63,10 @@
 
       <div class="nav-actions">
         <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.5 &rarr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle" title="Switch to Slate theme" aria-label="Theme: Cosmic. Switch to Slate theme">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Cosmic</span>
+        </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>

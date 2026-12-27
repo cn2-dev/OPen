@@ -2,16 +2,19 @@
    OPEN-VERSE theme bootstrap (v2.0.6)
    Runs synchronously in <head> before the stylesheet paints so the saved
    theme (cosmic = default, slate) is applied on the very first frame.
-   Shared key with the in-app theme selector: `openverse-theme`.
+   Shared key with the in-app theme selector: `openverse-theme` (kept in
+   sync with the primary `ov-theme` key used by the site).
    ========================================================================== */
 (function () {
-  var KEY = 'openverse-theme';
+  var KEY = 'ov-theme';
+  var LEGACY_KEY = 'openverse-theme';
   var THEMES = ['cosmic', 'slate'];
   var root = document.documentElement;
 
   function read() {
     try {
       var saved = window.localStorage.getItem(KEY);
+      if (THEMES.indexOf(saved) === -1) saved = window.localStorage.getItem(LEGACY_KEY);
       if (THEMES.indexOf(saved) !== -1) return saved;
     } catch (e) {
       /* storage can be blocked; default theme still applies */
@@ -37,6 +40,7 @@
       var next = apply(theme);
       try {
         window.localStorage.setItem(KEY, next);
+        window.localStorage.setItem(LEGACY_KEY, next);
       } catch (e) {
         /* ignore blocked storage */
       }

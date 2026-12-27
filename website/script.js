@@ -11,13 +11,22 @@
   if (!actions) return;
 
   const labels = { cosmic: 'Cosmic', slate: 'Slate' };
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.id = 'themeToggle';
-  button.className = 'theme-toggle';
-  button.innerHTML =
-    '<span class="theme-toggle-icon" aria-hidden="true"></span>' +
-    '<span class="theme-toggle-label"></span>';
+
+  // The switcher ships as static markup in every page's nav (keyboard
+  // focusable, no JS required to be present in the DOM). Only create one if
+  // it is missing, e.g. a cached page from before the markup landed.
+  let button = document.getElementById('themeToggle');
+  if (!button) {
+    button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'themeToggle';
+    button.className = 'theme-toggle';
+    button.innerHTML =
+      '<span class="theme-toggle-icon" aria-hidden="true"></span>' +
+      '<span class="theme-toggle-label"></span>';
+    const mobileBtn = actions.querySelector('#mobileMenuBtn');
+    actions.insertBefore(button, mobileBtn || null);
+  }
 
   const sync = (theme) => {
     const current = theme === 'slate' ? 'slate' : 'cosmic';
@@ -28,12 +37,24 @@
     button.setAttribute('title', `Switch to ${labels[next]} theme`);
   };
 
-  sync(window.OPENVERSE_THEME?.get() || 'cosmic');
+  sync(window.OPENVERSE_THEME?.get() || document.documentElement.dataset.theme || 'cosmic');
+
+  // Used when theme.js is unavailable: still flip and persist the choice.
+  const fallbackToggle = () => {
+    const current = document.documentElement.dataset.theme === 'slate' ? 'slate' : 'cosmic';
+    const next = current === 'slate' ? 'cosmic' : 'slate';
+    document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem('ov-theme', next);
+      window.localStorage.setItem('openverse-theme', next);
+    } catch (e) {
+      /* storage blocked — the theme still flips for this page view */
+    }
+    return next;
+  };
 
   button.addEventListener('click', () => {
-    const next = window.OPENVERSE_THEME
-      ? window.OPENVERSE_THEME.toggle()
-      : 'cosmic';
+    const next = window.OPENVERSE_THEME ? window.OPENVERSE_THEME.toggle() : fallbackToggle();
     sync(next);
   });
 
@@ -47,9 +68,6 @@
     if (event.key !== window.OPENVERSE_THEME.key) return;
     sync(window.OPENVERSE_THEME.apply(event.newValue));
   });
-
-  const mobileBtn = actions.querySelector('#mobileMenuBtn');
-  actions.insertBefore(button, mobileBtn || null);
 })();
 
 // --------------------------------------------------------------- mobile nav
