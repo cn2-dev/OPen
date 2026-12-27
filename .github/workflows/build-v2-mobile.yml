@@ -210,8 +210,9 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # Use macos-latest for runner availability (same as desktop build).
-    runs-on: macos-latest
+    # Use macos-14 (Xcode 15.x) - RN 0.81.6 with Firebase/Pods needs Swift 5.6+
+    # compatibility libs (swiftCompatibility56) removed from Xcode 26+.
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
