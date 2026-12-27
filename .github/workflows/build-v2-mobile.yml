@@ -210,8 +210,8 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # Use macos-latest for better runner availability.
-    runs-on: macos-latest
+    # Use macos-14 (Xcode 15) for React Native 0.81.6 compatibility.
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
