@@ -28,7 +28,7 @@ class AssistantModule(private val reactContext: ReactApplicationContext) : React
 
     private fun overlay(): AssistantActivity? = AssistantActivity.current?.get()
 
-    /** Whether the user picked AnythingLLM as the device's digital assistant app. */
+    /** Whether the user picked OPEN-VERSE as the device's digital assistant app. */
     @ReactMethod
     fun isDefaultAssistant(promise: Promise) {
         try {

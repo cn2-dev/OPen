@@ -12,8 +12,6 @@ export const PATHS = {
     home: 'DevToolsMenu',
   },
 
-  connect_to_instance: 'ConnectToInstance',
-
   remote_version_url: 'https://open-verse.go-live.me/latest.json',
   github_new_issue: 'https://github.com/cn2-dev/OPEN-VERSE/issues/new',
 };

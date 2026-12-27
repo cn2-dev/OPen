@@ -6,6 +6,8 @@ import { NativeEventEmitter } from 'react-native';
 
 export type StorageKeys =
   'onboarding_welcome_completed' |
+  'onboarding_google_signin_completed' |
+  'onboarding_completed' |
   'onboarding_model_selection_completed' |
   'onboarding_survey_completed' |
   'onboarding_data_handling_completed' |
@@ -57,6 +59,8 @@ export class UIStore {
   } as const;
   static readonly STORAGE_KEYS: StorageKeys[] = [
     'onboarding_welcome_completed',
+    'onboarding_google_signin_completed',
+    'onboarding_completed',
     'onboarding_model_selection_completed',
     'onboarding_survey_completed',
     'onboarding_data_handling_completed',

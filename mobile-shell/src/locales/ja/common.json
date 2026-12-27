@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "特別なツール",
-      "ask_with_anythingllm": "\"OPEN-VERSEで質問\"",
       "page_title": "特別なツール",
       "added_toast": "OPEN-VERSEでの質問がテキスト選択メニューに追加されました",
       "removed_toast": "OPEN-VERSEでの質問がテキスト選択メニューから削除されました",
       "context_awareness": "コンテキスト認識",
-      "ask_with_anythingllm_toggle": "OPEN-VERSEで質問",
       "android_only": "Androidのみ",
       "description_available": "任意のアプリでテキストを選択したときに表示されるメニューに「OPEN-VERSEで質問」を追加します。選択したモデルを使用して、書いている内容を磨く、短縮、修正したり、読んでいる内容を要約、説明、調査したりするために使用できます。",
       "description_unavailable": "Androidでは、任意のアプリでテキストを選択したときに表示されるメニューにOPEN-VERSEが表示され、選択したモデルで編集または要約できます。iOSはアプリにこのフックを提供しません。",
-      "assistant": "デバイスアシスタント"
+      "assistant": "デバイスアシスタント",
+      "ask_with_openverse": "\"OPEN-VERSEで質問\"",
+      "ask_with_openverse_toggle": "OPEN-VERSEで質問"
     },
     "assistant": {
       "page_title": "デバイスアシスタント",
@@ -430,7 +430,6 @@
     "could_not_start": "クイックアクションを開始できませんでした",
     "dismiss": "閉じる",
     "setup_needed": "OPEN-VERSEをセットアップして、選択メニューから使用できるようにしてください。",
-    "open_anythingllm": "OPEN-VERSEを開く",
     "select_model": "上記でモデルを選択して開始してください。",
     "copied_paste": "コピーしました-選択内容に貼り付けてください",
     "copy_and_close": "コピーして閉じる",
@@ -440,13 +439,13 @@
       "edit_started": "さらにテキストを調整してください…",
       "summarize_new": "このテキストについて何か質問してください…",
       "summarize_started": "さらに質問してください…"
-    }
+    },
+    "open_openverse": "OPEN-VERSEを開く"
   },
   "assistant": {
     "could_not_start": "アシスタントの起動に失敗",
     "dismiss": "閉じる",
     "setup_needed": "OPEN-VERSE を設定して、アシスタントとして使用を開始してください。",
-    "open_anythingllm": "開く OPEN-VERSE",
     "select_model": "上記からモデルを選択して、開始してください。",
     "placeholder": "質問する OPEN-VERSE",
     "placeholder_followup": "詳細を尋ねる…",
@@ -455,7 +454,8 @@
     "screen_disabled": "画面を共有するには、Android のデジタル アシスタント設定で「スクリーンショットを使用」をオンにしてください。",
     "screen_blocked": "このアプリでは、スクリーンショットの取得はできません。",
     "screen_unavailable": "画面をキャプチャできません。",
-    "needs_vision": "画面を共有するには、画像を表示できるモデルが必要です。 {{reason}}"
+    "needs_vision": "画面を共有するには、画像を表示できるモデルが必要です。 {{reason}}",
+    "open_openverse": "開く OPEN-VERSE"
   },
   "attachments": {
     "processing": "処理中…",
@@ -475,8 +475,8 @@
       "details_copied": "エラーの詳細がコピーされました",
       "report_github": "GitHubで報告",
       "something_went_wrong": "問題が発生しました",
-      "reported_automatically": "このエラーはMintplex Labsに自動的に報告されました。",
-      "telemetry_disabled": "テレメトリが無効になっているため、このエラーをMintplex Labsに自動報告しませんでした。代わりにGitHubで問題を開いてください。",
+      "reported_automatically": "このエラーはOPEN-VERSEに自動的に報告されました。",
+      "telemetry_disabled": "テレメトリが無効になっているため、このエラーをOPEN-VERSEに自動報告しませんでした。代わりにGitHubで問題を開いてください。",
       "go_home": "ホームに移動",
       "message_failed": "エラーのためこのメッセージを表示できませんでした。",
       "hide_details": "エラーの詳細を非表示",
@@ -1027,31 +1027,6 @@
     "setup_failed_message": "HFモデルダウンロードのセットアップに失敗しました：{{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "ようこそ",
-      "description": "電話に住んでいるAIエージェント。ドキュメント、ウェブ検索、アプリへの統合とチャットします。",
-      "get_started": "開始",
-      "back_blocked": "オンボーディングフローを進めてください。"
-    },
-    "model_selection": {
-      "title": "どのモデルを使用しますか？",
-      "description": "これは後で変更できますが、ニーズに最適なものを選択してください。",
-      "use_external": "モデルをダウンロードしたくない? 外部プロバイダーを使用"
-    },
-    "external": {
-      "title": "外部プロバイダーを接続",
-      "description": "電話にダウンロードする代わりに、どこか別の場所にホストされているモデルを使用します。これは後で変更できます。",
-      "choose_provider": "LLMプロバイダーを選択",
-      "provider_settings": "プロバイダー設定",
-      "incomplete_setup": "不完全なプロバイダーセットアップ"
-    },
-    "download": {
-      "error_title": "エラーが発生しました",
-      "error_message": "モデルのダウンロードエラー{{error}}",
-      "success_title": "モデルをダウンロード",
-      "success_message": "モデルが正常にダウンロードされました",
-      "url_must_be_gguf": "URLは.ggufで終わる必要があります"
-    },
     "survey": {
       "title": "OPEN-VERSEは何であなたを手伝うことができますか？",
       "description": "あなたに最も適用されるものを選択してください。",
@@ -1075,6 +1050,25 @@
       "experience": "OPEN-VERSEを体験",
       "setting_up": "最初のワークスペースをセットアップ",
       "default_workspace_name": "マイワークスペース"
+    },
+    "google_signin": {
+      "title": "OPEN-VERSEにサインイン",
+      "subtitle": "Googleアカウントでサインインすると、すべてのデバイスでセッション・メモリ・コンテキストを同期できます。",
+      "continue": "Googleで続行",
+      "hint": "Googleアカウントが、すべてのデバイスでセッションを同期状態に保ちます。",
+      "experimental_note": "実験的: サインインはプレビュー段階で、変更されたり停止したりする場合があります。",
+      "notice_title": "OPEN-VERSEにサインイン",
+      "notice_body": "OPEN-VERSEはアカウントを使って、デバイス間でセッション・メモリ・コンテキストを同期します。いつでもサインアウトできます。",
+      "notice_confirm": "了解",
+      "signed_in_as": "{{email}}としてサインインしました",
+      "your_account": "あなたのアカウント",
+      "sync_active": "同期はオンです",
+      "manage_account": "アカウントを管理",
+      "sign_out": "サインアウト",
+      "sign_in_failed": "サインインできませんでした: {{error}}",
+      "sign_in_not_allowed": "サインインが許可されませんでした。もう一度試し、要求されたアクセスを承認してください。",
+      "account_not_eligible": "このアカウントはここではサインインに使用できません。",
+      "sign_in_denied": "サインインが拒否されました。必要な許可が利用できない場合、このアカウントはここでは使用できません。"
     }
   },
   "workspace_settings": {
@@ -1140,38 +1134,8 @@
     }
   },
   "connect": {
-    "title": "OPEN-VERSEに接続",
-    "scan_description": "OPEN-VERSEインスタンスまたはクライアントのQRコードをスキャンして、このモバイルデバイスにデータを同期し、外出先でAIを使用します！",
-    "previous_connections": "前の接続",
     "verify": {
-      "title": "接続を確認",
-      "go_back": "戻る",
-      "registering": "デバイスを登録中...",
-      "few_seconds": "これは数秒かかる場合があります...",
-      "awaiting_approval": "承認を待機中...",
-      "approve_in_app": "OPEN-VERSEアプリケーションでデバイスを承認してください...",
-      "collecting_data": "インスタンスデータを収集中...",
-      "register_failed": "デバイスの登録に失敗しました。もう一度お試しください。",
-      "register_failed_reason": "デバイスの登録に失敗しました：{{reason}}",
-      "approval_failed": "デバイスの登録または承認に失敗しました。もう一度お試しください。"
-    },
-    "import": {
-      "connection_expired": "OPEN-VERSE Desktopへの既存の接続が期限切れになりました。",
-      "refresh_failed": "ワークスペースの更新に失敗しました",
-      "go_home": "ホームに戻る",
-      "thread_count_other": "{{formatted}}スレッド",
-      "chat_count_other": "{{formatted}}チャット",
-      "sync": "同期",
-      "synced": "同期されました",
-      "sync_failed": "失敗",
-      "sync_workspace_failed": "ワークスペース{{name}}の同期に失敗しました",
-      "sync_workspace_too_large": null,
-      "workspaces": "ワークスペース",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE サーバー",
-      "empty_title": "ワークスペースが見つかりませんでした",
-      "empty_body": "OPEN-VERSE でワークスペースを作成し、下にスクロールして更新する。",
-      "sync_explainer": "同期：ワークスペースのトピックとチャットをこのデバイスにコピーします。再度同期すると、そのコピーが更新されます。デフォルトのトピック内のチャットは同期されません。"
+      "register_failed_reason": "デバイスの登録に失敗しました：{{reason}}"
     }
   },
   "scheduled_jobs": {

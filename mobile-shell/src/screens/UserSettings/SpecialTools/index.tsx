@@ -87,7 +87,7 @@ function ContextAwarenessSetting() {
         <View className="flex flex-row items-center justify-between" style={{ gap: 12 }}>
           <View className="flex flex-row items-center flex-1" style={{ gap: 10 }}>
             <TextAa size={20} color="#FFF" />
-            <Text className="text-white text-lg">{t('settings.special_tools.ask_with_anythingllm_toggle')}</Text>
+            <Text className="text-white text-lg">{t('settings.special_tools.ask_with_openverse_toggle')}</Text>
           </View>
           {available ? (
             <ToggleSwitch isOn={enabled ?? true} onToggle={toggle} />

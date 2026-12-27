@@ -260,7 +260,7 @@ function CardPlaceholder({ session, error, setupNeeded, needsModel, selectedText
         content = (
             <>
                 <Text className="text-white text-base text-center">{t('quick_context.setup_needed')}</Text>
-                <Pill label={t('quick_context.open_anythingllm')} icon={<ArrowSquareOut size={16} color="#000" />} primary onPress={openMainApp} />
+                <Pill label={t('quick_context.open_openverse')} icon={<ArrowSquareOut size={16} color="#000" />} primary onPress={openMainApp} />
             </>
         );
     } else if (error) {

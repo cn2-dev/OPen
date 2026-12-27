@@ -51,7 +51,7 @@ export default function AdvancedModelPreferences({
     await refreshCachedKeys();
   }
 
-  // An anythingllm://pull-hf link (Hugging Face "Use this model") brought us here: the model has to run
+  // An openverse://pull-hf link (Hugging Face "Use this model") brought us here: the model has to run
   // on-device, so move to that provider first. NativeOptions then consumes the pending pull and opens
   // the picker on the requested repo once it mounts.
   useEffect(() => {

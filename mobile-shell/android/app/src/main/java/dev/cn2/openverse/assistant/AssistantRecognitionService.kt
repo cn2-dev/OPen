@@ -15,7 +15,7 @@ import android.util.Log
  * Android requires every assistant to declare a recognition service, and makes it the device's default
  * speech recognizer when the user picks that assistant. We have no recognizer of our own, so this one
  * forwards each request to another installed recognizer (Google's where available). Without that,
- * picking AnythingLLM as the assistant would break voice typing everywhere, our own mic button included
+ * picking OPEN-VERSE as the assistant would break voice typing everywhere, our own mic button included
  * (@react-native-voice uses the default recognizer).
  */
 class AssistantRecognitionService : RecognitionService() {

@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "Herramientas especiales",
-      "ask_with_anythingllm": "\"Preguntar con OPEN-VERSE\"",
       "page_title": "Herramientas especiales",
       "added_toast": "\"Preguntar con OPEN-VERSE\" agregado a los menús de selección de texto",
       "removed_toast": "\"Preguntar con OPEN-VERSE\" eliminado de los menús de selección de texto",
       "context_awareness": "Conocimiento del contexto",
-      "ask_with_anythingllm_toggle": "Preguntar con OPEN-VERSE",
       "android_only": "Solo Android",
       "description_available": "Agrega \"Preguntar con OPEN-VERSE\" al menú que aparece cuando selecciona texto en cualquier aplicación. Úselo para pulir, acortar o corregir lo que está escribiendo, o para resumir, explicar e investigar lo que está leyendo, con el modelo que haya seleccionado aquí.",
       "description_unavailable": "En Android, OPEN-VERSE puede aparecer en el menú que se muestra cuando selecciona texto en cualquier aplicación, para editarlo o resumirlo con su modelo elegido. iOS no ofrece este gancho a las aplicaciones.",
-      "assistant": "Asistente del dispositivo"
+      "assistant": "Asistente del dispositivo",
+      "ask_with_openverse": "\"Preguntar con OPEN-VERSE\"",
+      "ask_with_openverse_toggle": "Preguntar con OPEN-VERSE"
     },
     "assistant": {
       "page_title": "Asistente del dispositivo",
@@ -456,7 +456,6 @@
     "could_not_start": "No se pudo iniciar acciones rápidas",
     "dismiss": "Descartar",
     "setup_needed": "Termine de configurar OPEN-VERSE para usarlo desde el menú de selección.",
-    "open_anythingllm": "Abrir OPEN-VERSE",
     "select_model": "Seleccione un modelo arriba para empezar.",
     "copied_paste": "Copiado - péguelo sobre su selección",
     "copy_and_close": "Copiar y cerrar",
@@ -466,13 +465,13 @@
       "edit_started": "Ajuste el texto más...",
       "summarize_new": "Pregunte cualquier cosa sobre este texto...",
       "summarize_started": "Haga más preguntas..."
-    }
+    },
+    "open_openverse": "Abrir OPEN-VERSE"
   },
   "assistant": {
     "could_not_start": "No se pudo iniciar el asistente.",
     "dismiss": "Cancelar",
     "setup_needed": "Termina de configurar OPEN-VERSE para usarlo como tu asistente.",
-    "open_anythingllm": "Abrir OPEN-VERSE",
     "select_model": "Seleccione un modelo para comenzar.",
     "placeholder": "Haz tu pregunta OPEN-VERSE",
     "placeholder_followup": "Haz una pregunta adicional…",
@@ -481,7 +480,8 @@
     "screen_disabled": "Activa \"Usar captura de pantalla\" en la configuración del asistente digital de Android para compartir tu pantalla.",
     "screen_blocked": "Esta aplicación no permite tomar capturas de pantalla.",
     "screen_unavailable": "No se pudo capturar la pantalla.",
-    "needs_vision": "Para compartir la pantalla, se necesita un modelo que pueda reconocer imágenes. {{reason}}"
+    "needs_vision": "Para compartir la pantalla, se necesita un modelo que pueda reconocer imágenes. {{reason}}",
+    "open_openverse": "Abrir OPEN-VERSE"
   },
   "attachments": {
     "processing": "Procesando...",
@@ -503,8 +503,8 @@
       "details_copied": "Detalles del error copiados",
       "report_github": "Reportar en GitHub",
       "something_went_wrong": "Algo salió mal",
-      "reported_automatically": "Este error fue reportado a Mintplex Labs automáticamente.",
-      "telemetry_disabled": "Tiene la telemetría desactivada, por lo que no reportamos automáticamente este error a Mintplex Labs, debería abrir un problema en GitHub en su lugar.",
+      "reported_automatically": "Este error fue reportado a OPEN-VERSE automáticamente.",
+      "telemetry_disabled": "Tiene la telemetría desactivada, por lo que no reportamos automáticamente este error a OPEN-VERSE, debería abrir un problema en GitHub en su lugar.",
       "go_home": "Ir a inicio",
       "message_failed": "Este mensaje no se pudo mostrar debido a un error.",
       "hide_details": "Ocultar detalles del error",
@@ -1109,31 +1109,6 @@
     "setup_failed_message": "Error al configurar la descarga del modelo HF: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "Bienvenido",
-      "description": "Un agente de IA que vive en su teléfono. Chatea con documentos, busca en la web e integración en tus aplicaciones.",
-      "get_started": "Comenzar",
-      "back_blocked": "Por favor continúe con el flujo de incorporación para continuar."
-    },
-    "model_selection": {
-      "title": "¿Qué modelo te gustaría usar?",
-      "description": "Puede cambiar esto más tarde, pero elija el que mejor se adapte a sus necesidades.",
-      "use_external": "¿No desea descargar un modelo? Use un proveedor externo"
-    },
-    "external": {
-      "title": "Conecte un proveedor externo",
-      "description": "Use un modelo alojado en otro lugar en lugar de descargar uno en su teléfono. Puede cambiar esto más tarde.",
-      "choose_provider": "Elegir un proveedor de LLM",
-      "provider_settings": "Configuración del proveedor",
-      "incomplete_setup": "Configuración de proveedor incompleta"
-    },
-    "download": {
-      "error_title": "Se ha producido un error",
-      "error_message": "Error al descargar modelo {{error}}",
-      "success_title": "Modelo descargado",
-      "success_message": "El modelo se ha descargado correctamente",
-      "url_must_be_gguf": "La URL debe terminar con .gguf"
-    },
     "survey": {
       "title": "¿En qué puede ayudarle OPEN-VERSE?",
       "description": "Seleccione el que más se aplique a usted.",
@@ -1157,6 +1132,25 @@
       "experience": "Experimente OPEN-VERSE",
       "setting_up": "Configurando su primer espacio de trabajo",
       "default_workspace_name": "Mi espacio de trabajo"
+    },
+    "google_signin": {
+      "title": "Iniciar sesión en OPEN-VERSE",
+      "subtitle": "Inicia sesión con tu cuenta de Google para sincronizar sesiones, memoria y contexto en todos tus dispositivos.",
+      "continue": "Continuar con Google",
+      "hint": "Tu cuenta de Google mantiene tus sesiones sincronizadas en todos tus dispositivos.",
+      "experimental_note": "Experimental: el inicio de sesión está en versión preliminar y puede cambiar o dejar de funcionar.",
+      "notice_title": "Iniciar sesión en OPEN-VERSE",
+      "notice_body": "OPEN-VERSE usa tu cuenta para sincronizar sesiones, memoria y contexto en tus dispositivos. Puedes cerrar sesión en cualquier momento.",
+      "notice_confirm": "Entendido",
+      "signed_in_as": "Sesión iniciada como {{email}}",
+      "your_account": "tu cuenta",
+      "sync_active": "Sincronización activada",
+      "manage_account": "Gestionar cuenta",
+      "sign_out": "Cerrar sesión",
+      "sign_in_failed": "No se pudo iniciar sesión: {{error}}",
+      "sign_in_not_allowed": "No se permitió el inicio de sesión. Inténtalo de nuevo y aprueba el acceso solicitado.",
+      "account_not_eligible": "Esta cuenta no se puede usar para iniciar sesión aquí.",
+      "sign_in_denied": "Se denegó el inicio de sesión. Si un permiso necesario no está disponible, esta cuenta no se puede usar aquí."
     }
   },
   "workspace_settings": {
@@ -1222,42 +1216,8 @@
     }
   },
   "connect": {
-    "title": "Conectar a OPEN-VERSE",
-    "scan_description": "Escanee el código QR de su instancia de OPEN-VERSE o cliente para sincronizar sus datos a este dispositivo móvil para IA sobre la marcha.",
-    "previous_connections": "Conexiones anteriores",
     "verify": {
-      "title": "Verificar conexión",
-      "go_back": "Volver",
-      "registering": "Registrando su dispositivo...",
-      "few_seconds": "Esto puede tomar algunos segundos...",
-      "awaiting_approval": "Esperando aprobación...",
-      "approve_in_app": "Por favor apruebe el dispositivo en la aplicación OPEN-VERSE...",
-      "collecting_data": "Recopilando datos de instancia...",
-      "register_failed": "Error al registrar dispositivo. Por favor intente de nuevo.",
-      "register_failed_reason": "Error al registrar dispositivo: {{reason}}",
-      "approval_failed": "Error al registrar o aprobar dispositivo. Por favor intente de nuevo."
-    },
-    "import": {
-      "connection_expired": "Su conexión existente a OPEN-VERSE Desktop ha expirado.",
-      "refresh_failed": "Error al actualizar espacios de trabajo",
-      "go_home": "Volver a inicio",
-      "thread_count_many": "{{formatted}} hilos",
-      "thread_count_one": "{{formatted}} hilo",
-      "thread_count_other": "{{formatted}} hilos",
-      "chat_count_many": "{{formatted}} chats",
-      "chat_count_one": "{{formatted}} chat",
-      "chat_count_other": "{{formatted}} chats",
-      "sync": "Sincronizar",
-      "synced": "Sincronizado",
-      "sync_failed": "Error",
-      "sync_workspace_failed": "Error al sincronizar espacio de trabajo {{name}}",
-      "sync_workspace_too_large": null,
-      "workspaces": "Espacios de trabajo",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "No se encontraron espacios de trabajo.",
-      "empty_body": "Crea un espacio de trabajo en OPEN-VERSE, luego desplázate hacia abajo para actualizar.",
-      "sync_explainer": "Sincronizar copia los hilos y chats de un espacio de trabajo en este dispositivo. Sincronizar de nuevo reemplaza esa copia. Los chats en el hilo predeterminado no se sincronizan."
+      "register_failed_reason": "Error al registrar dispositivo: {{reason}}"
     }
   },
   "scheduled_jobs": {

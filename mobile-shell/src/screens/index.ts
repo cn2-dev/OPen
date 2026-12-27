@@ -7,7 +7,6 @@ import ScheduledJobs from "./ScheduledJobs";
 
 import WorkspaceChat from "./WorkspaceChat";
 import WorkspaceSettings from "./WorkspaceSettings";
-import ConnectToInstance from "./ConnectToInstance";
 
 import DevToolsMenu from "./Dev";
 
@@ -22,7 +21,4 @@ export default {
   UserSettings,
   ScheduledJobs,
   DevToolsMenu,
-
-  // Connect and Sync
-  ConnectToInstance,
 };

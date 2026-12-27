@@ -1,4 +1,4 @@
-# Developing AnythingLLM Mobile
+# Developing OPEN-VERSE Mobile
 
 Everything you need to build, run and release the app locally. For what the app does, see the [README](./README.md).
 
@@ -38,8 +38,8 @@ actionable message instead of a missing-module crash. Use the desktop app for on
 
 ## Building for Release
 
-1. Place your `anythingllm-upload-key.keystore` in `android/app/`
-2. Set `APP_RELEASE_STORE_PASSWORD` and `APP_RELEASE_KEY_PASSWORD` environment variables
+1. Place your `openverse-upload-key.keystore` in `android/app/`
+2. Set `OPENVERSE_RELEASE_STORE_PASSWORD` and `OPENVERSE_RELEASE_KEY_PASSWORD` environment variables
 3. Run `yarn build:android:release`
 4. Output will be in the `release/` folder
 
@@ -66,7 +66,7 @@ src/
 ├── contexts/       # React contexts
 ├── database/       # WatermelonDB models & schema
 ├── hooks/          # Custom React hooks
-├── quickContext/   # "Ask with AnythingLLM" text-selection card (second React root)
+├── quickContext/   # "Ask with OPEN-VERSE" text-selection card (second React root)
 ├── screens/        # App screens
 ├── services/       # Business logic & API services
 ├── store/          # MobX stores
@@ -76,12 +76,12 @@ src/
 ### Android entry points
 
 Besides `MainActivity`, the Android app exposes two system integrations, both under
-`android/app/src/main/java/com/anythingllm/`:
+`android/app/src/main/java/dev/cn2/openverse/`:
 
 - **Share sheet** — `MainActivity` accepts `ACTION_SEND` / `ACTION_SEND_MULTIPLE` for images, documents and
   links; `src/utils/SharedContent` turns them into chat attachments.
 - **Text selection toolbar** — `quickcontext/QuickContextActivity` handles `ACTION_PROCESS_TEXT` and renders the
-  `AnythingLLMQuickContext` React root registered in `index.js` on the shared React host. The entry can be
+  `OpenVerseQuickContext` React root registered in `index.js` on the shared React host. The entry can be
   disabled from Settings › Special tools, which toggles the activity component through `PackageManager`.
 
 ## Contributing

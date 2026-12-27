@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "Special Tools",
-      "ask_with_anythingllm": "\"Ask with OPEN-VERSE\"",
       "page_title": "Special tools",
       "added_toast": "Ask with OPEN-VERSE added to text selection menus",
       "removed_toast": "Ask with OPEN-VERSE removed from text selection menus",
       "context_awareness": "Context awareness",
-      "ask_with_anythingllm_toggle": "Ask with OPEN-VERSE",
       "android_only": "Android only",
       "description_available": "Adds \"Ask with OPEN-VERSE\" to the menu that appears when you select text in any app. Use it to polish, shorten or fix what you are writing, or to summarize, explain and research what you are reading - with whichever model you have selected here.",
       "description_unavailable": "On Android, OPEN-VERSE can appear in the menu that shows when you select text in any app, to edit or summarize it with your chosen model. iOS does not offer apps this hook.",
-      "assistant": "Device Assistant"
+      "assistant": "Device Assistant",
+      "ask_with_openverse": "\"Ask with OPEN-VERSE\"",
+      "ask_with_openverse_toggle": "Ask with OPEN-VERSE"
     },
     "assistant": {
       "page_title": "Device Assistant",
@@ -443,7 +443,6 @@
     "could_not_start": "Could not start Quick Actions",
     "dismiss": "Dismiss",
     "setup_needed": "Finish setting up OPEN-VERSE to use it from the selection menu.",
-    "open_anythingllm": "Open OPEN-VERSE",
     "select_model": "Select a model above to get started.",
     "copied_paste": "Copied - paste it over your selection",
     "copy_and_close": "Copy & close",
@@ -453,13 +452,13 @@
       "edit_started": "Adjust text further…",
       "summarize_new": "Ask anything about this text…",
       "summarize_started": "Ask more questions…"
-    }
+    },
+    "open_openverse": "Open OPEN-VERSE"
   },
   "assistant": {
     "could_not_start": "Could not start the assistant",
     "dismiss": "Dismiss",
     "setup_needed": "Finish setting up OPEN-VERSE to use it as your assistant.",
-    "open_anythingllm": "Open OPEN-VERSE",
     "select_model": "Select a model above to get started.",
     "placeholder": "Ask OPEN-VERSE",
     "placeholder_followup": "Ask a follow-up…",
@@ -468,7 +467,8 @@
     "screen_disabled": "Turn on \"Use screenshot\" in the Android digital assistant settings to share your screen.",
     "screen_blocked": "This app does not allow screenshots.",
     "screen_unavailable": "Could not capture the screen.",
-    "needs_vision": "Sharing your screen needs a model that can see images. {{reason}}"
+    "needs_vision": "Sharing your screen needs a model that can see images. {{reason}}",
+    "open_openverse": "Open OPEN-VERSE"
   },
   "attachments": {
     "processing": "Processing…",
@@ -489,8 +489,8 @@
       "details_copied": "Error details copied",
       "report_github": "Report on GitHub",
       "something_went_wrong": "Something went wrong",
-      "reported_automatically": "This error was reported to Mintplex Labs automatically.",
-      "telemetry_disabled": "You have telemetry disabled, so we did not auto-report this error to Mintplex Labs, you should open a GitHub issue instead.",
+      "reported_automatically": "This error was reported to OPEN-VERSE automatically.",
+      "telemetry_disabled": "You have telemetry disabled, so we did not auto-report this error to OPEN-VERSE, you should open a GitHub issue instead.",
       "go_home": "Go Home",
       "message_failed": "This message could not be displayed due to an error.",
       "hide_details": "Hide error details",
@@ -1068,31 +1068,6 @@
     "setup_failed_message": "Failed to set up HF model download: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "Welcome",
-      "description": "An AI agent that lives on your phone. Chat with documents, search the web, and integrate into your apps.",
-      "get_started": "Get Started",
-      "back_blocked": "Please proceed through the onboarding flow to continue."
-    },
-    "model_selection": {
-      "title": "What model would you like to use?",
-      "description": "You can change this later, but pick the one that best suits your needs.",
-      "use_external": "Don't want to download a model? Use an external provider"
-    },
-    "external": {
-      "title": "Connect an external provider",
-      "description": "Use a model hosted somewhere else instead of downloading one to your phone. You can change this later.",
-      "choose_provider": "Choose an LLM Provider",
-      "provider_settings": "Provider Settings",
-      "incomplete_setup": "Incomplete provider setup"
-    },
-    "download": {
-      "error_title": "An error occurred",
-      "error_message": "Error downloading model {{error}}",
-      "success_title": "Model downloaded",
-      "success_message": "The model has been downloaded successfully",
-      "url_must_be_gguf": "The url must end with .gguf"
-    },
     "survey": {
       "title": "What can OPEN-VERSE help you with?",
       "description": "Select the one that most applies to you.",
@@ -1116,6 +1091,25 @@
       "experience": "Experience OPEN-VERSE",
       "setting_up": "Setting up your first workspace",
       "default_workspace_name": "My Workspace"
+    },
+    "google_signin": {
+      "title": "Sign in to OPEN-VERSE",
+      "subtitle": "Sign in with your Google account to sync sessions, memory, and context across all your devices.",
+      "continue": "Continue with Google",
+      "hint": "Your Google account keeps your sessions in sync across your devices.",
+      "experimental_note": "Experimental: sign-in is in preview and may change or stop working.",
+      "notice_title": "Sign in to OPEN-VERSE",
+      "notice_body": "OPEN-VERSE uses your account to sync sessions, memory, and context across your devices. You can sign out at any time.",
+      "notice_confirm": "Got it",
+      "signed_in_as": "Signed in as {{email}}",
+      "your_account": "your account",
+      "sync_active": "Sync is on",
+      "manage_account": "Manage account",
+      "sign_out": "Sign out",
+      "sign_in_failed": "Could not sign in: {{error}}",
+      "sign_in_not_allowed": "Sign-in was not allowed. Please try again and approve the requested access.",
+      "account_not_eligible": "This account cannot be used to sign in here.",
+      "sign_in_denied": "Sign-in was denied. If a required permission is unavailable, this account cannot be used here."
     }
   },
   "workspace_settings": {
@@ -1181,67 +1175,8 @@
     }
   },
   "connect": {
-    "title": "Connect to OPEN-VERSE",
-    "scan_description": "Scan the QR code for your OPEN-VERSE instance or client to sync its data to this mobile device for AI on the go!",
-    "previous_connections": "Previous Connections",
-    "manual_entry": {
-      "title": "Manual Entry",
-      "fill_fields": "Please enter both server URL and password",
-      "button": "Enter Server Manually",
-      "server_url_label": "Server URL (e.g., http://192.168.1.100:8643)",
-      "password_label": "Server Password",
-      "password_placeholder": "OPENCODE_SERVER_PASSWORD",
-      "generate": "Generate Pairing Code",
-      "qr_generated": "Pairing Code Generated!",
-      "scan_instructions": "Scan this code with the OPEN-VERSE mobile app to pair",
-      "dismiss": "Dismiss"
-    },
     "verify": {
-      "title": "Verify Connection",
-      "go_back": "Go Back",
-      "registering": "Registering your device...",
-      "few_seconds": "This may take a few seconds...",
-      "awaiting_approval": "Awaiting approval...",
-      "approve_in_app": "Please approve the device in the OPEN-VERSE application...",
-      "collecting_data": "Collecting instance data...",
-      "register_failed": "Failed to register device. Please try again.",
-      "register_failed_reason": "Failed to register device: {{reason}}",
-      "approval_failed": "Failed to register or approve device. Please try again."
-    },
-    "verify_opencode": {
-      "title": "Connect to OpenCode Server",
-      "checking": "Checking server...",
-      "checking_server": "Verifying OpenCode server...",
-      "creating_session": "Creating session...",
-      "connected": "Connected!",
-      "please_wait": "Please wait...",
-      "redirecting": "Opening session...",
-      "go_back": "Go Back",
-      "failed": "Connection failed",
-      "invalid_params": "Invalid connection parameters",
-      "token_expired": "Pairing token has expired. Please scan a new QR code.",
-      "server_unreachable": "Cannot reach server. Check the URL and network.",
-      "auth_failed": "Authentication failed. Check the server password."
-    },
-    "import": {
-      "connection_expired": "Your existing connection to OPEN-VERSE Desktop expired.",
-      "refresh_failed": "Failed to refresh workspaces",
-      "go_home": "Go back to home",
-      "thread_count_one": "{{formatted}} Thread",
-      "thread_count_other": "{{formatted}} Threads",
-      "chat_count_one": "{{formatted}} Chat",
-      "chat_count_other": "{{formatted}} Chats",
-      "sync": "Sync",
-      "synced": "Synced",
-      "sync_failed": "Failed",
-      "sync_workspace_failed": "Failed to sync workspace {{name}}",
-      "sync_workspace_too_large": "Workspace {{name}} has too many chats to sync to this device",
-      "workspaces": "Workspaces",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "No workspaces found",
-      "empty_body": "Create a workspace in OPEN-VERSE, then pull down to refresh.",
-      "sync_explainer": "Syncing copies a workspace's threads and chats to this device. Syncing it again replaces that copy. Chats in the default thread are not synced."
+      "register_failed_reason": "Failed to register device: {{reason}}"
     }
   },
   "scheduled_jobs": {

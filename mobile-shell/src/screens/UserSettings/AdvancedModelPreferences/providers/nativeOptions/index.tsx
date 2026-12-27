@@ -29,7 +29,7 @@ export default function NativeOptions({
   const [availableModels, setAvailableModels] = useState<any[]>([]);
   const [showAllModels, setShowAllModels] = useState(false);
   const [showImport, setShowImport] = useState(false);
-  // Set when the picker was opened by an anythingllm://pull-hf link: the repo to show and the file to highlight.
+  // Set when the picker was opened by an openverse://pull-hf link: the repo to show and the file to highlight.
   const [importPull, setImportPull] = useState<PendingHfPull | null>(null);
   const {
     modelDownloadUrl,

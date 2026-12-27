@@ -71,7 +71,7 @@ function parsedModelName(modelName: string) {
 const ABOUT_LINKS: SupportLink[] = [
   {
     title: tKey('settings.about.star_github'),
-    link: "https://github.com/Mintplex-Labs/Anything-LLM",
+    link: "https://github.com/cn2-dev/OPEN-VERSE",
     icon: <GithubLogo size={18} color="#FFF" />,
   },
   {
@@ -97,12 +97,14 @@ const UTILITY_LINKS: SupportLink[] = [
 const LEGAL_LINKS: SupportLink[] = [
   {
     title: tKey('settings.legal.terms'),
-    link: 'https://docs.anythingllm.com/mobile/terms',
+    // OPEN-VERSE's own pages. These used to point at a third-party product's
+    // legal docs, i.e. someone else's terms shown inside this app.
+    link: 'https://open-verse.go-live.me/terms',
     icon: <FileText size={18} color="#FFF" />,
   },
   {
     title: tKey('settings.legal.privacy'),
-    link: 'https://docs.anythingllm.com/mobile/privacy',
+    link: 'https://open-verse.go-live.me/privacy',
     icon: <FileLock size={18} color="#FFF" />,
   },
 ]
@@ -125,7 +127,7 @@ export function MainView({ goToPage }: MainViewProps) {
     });
     return true;
   }
-  async function resetAnythingLLM() {
+  async function resetOpenverse() {
     const confirm = await AwaitableAlert(
       t('settings.reset.title'),
       t('settings.reset.confirm_message'),
@@ -258,7 +260,7 @@ export function MainView({ goToPage }: MainViewProps) {
                 )}
                 {isQuickContextAvailable() && (
                   <SupportItem
-                    title={t('settings.special_tools.ask_with_anythingllm')}
+                    title={t('settings.special_tools.ask_with_openverse')}
                     icon={<TextAa size={18} color="#FFF" />}
                     onPress={() => goToPage('special_tools')}
                     borderBottom={false}
@@ -381,7 +383,7 @@ export function MainView({ goToPage }: MainViewProps) {
 
         <View className="w-full flex flex-col" style={{ gap: 12 }}>
           <TouchableOpacity
-            onPress={resetAnythingLLM}
+            onPress={resetOpenverse}
             style={{ backgroundColor: 'rgba(122,39,26,0.2)' }}
             className="flex flex-row items-center justify-center rounded-lg p-4 mb-4">
             <Text style={{ color: '#F97066' }} className="text-lg font-medium">

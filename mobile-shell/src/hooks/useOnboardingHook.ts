@@ -10,14 +10,22 @@ let repairing: Promise<void> | null = null;
  * kept asking them to finish setup. Google sign-in (the last step) creates the first workspace, so anyone who has one
  * without the flag got in that way: record the remaining steps as done. Everyone else resumes onboarding.
  * Runs once per launch; both launch hooks await it before reading the onboarding flags.
+ *
+ * Onboarding is two steps now (welcome -> Google sign-in), so the flags the retired
+ * Survey / DataHandling screens used to write are recorded here too. Five live features still gate on
+ * `onboarding_data_handling_completed` - deep links, the assistant, quick context, the share target and
+ * highlights - and with their screen gone nothing else would ever set it, leaving those features off for good.
  */
 export function repairPartialOnboarding(): Promise<void> {
     if (!repairing) repairing = (async () => {
         const welcomeCompleted = await uiStore.getFromStorage('onboarding_welcome_completed', false);
         const googleSignInCompleted = await uiStore.getFromStorage('onboarding_google_signin_completed', false);
-        if (!welcomeCompleted || googleSignInCompleted) return;
-        if (!(await Workspace.first())) return;
-        await uiStore.setToStorage('onboarding_google_signin_completed', true);
+        if (!welcomeCompleted) return;
+        if (!googleSignInCompleted) {
+            if (!(await Workspace.first())) return;
+            await uiStore.setToStorage('onboarding_google_signin_completed', true);
+        }
+        await uiStore.setToStorage('onboarding_data_handling_completed', true);
     })().catch((e) => console.error('[Onboarding] could not repair partial onboarding', e));
     return repairing;
 }

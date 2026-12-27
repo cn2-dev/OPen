@@ -141,7 +141,7 @@ export interface ThemeSpacing {
   default: number;
 }
 
-export interface AnythingLLMColorways {
+export interface OpenverseColorways {
   background: {
     primary: string;
     secondary: string;
@@ -155,7 +155,7 @@ export interface AnythingLLMColorways {
 }
 
 export interface Theme extends MD3Theme {
-  colors: MD3BaseColors & SemanticColors & { anythingllm: AnythingLLMColorways };
+  colors: MD3BaseColors & SemanticColors & { openverse: OpenverseColorways };
   borders: ThemeBorders;
   spacing: ThemeSpacing;
   fonts: ThemeFonts;
@@ -166,7 +166,11 @@ export interface Theme extends MD3Theme {
 export enum ModelOrigin {
   PRESET = 'preset',
   LOCAL = 'local',
-  ANYTHINGLLM = 'anythingllm',
+  /**
+   * The stored value stays `'anythingllm'` on purpose: `ModelStore` persists `models` (including
+   * `origin`) to AsyncStorage, and renaming the value would strand records already on disk.
+   */
+  OPENVERSE = 'anythingllm',
   HF = 'hf',
 }
 

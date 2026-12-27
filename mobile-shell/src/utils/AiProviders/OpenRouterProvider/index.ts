@@ -63,10 +63,10 @@ class OpenRouterProvider extends BaseOpenAILikeProvider {
       apiKey: this.apiKey,
       baseURL: this.baseURL,
       // App attribution so usage shows up under OPEN-VERSE on openrouter.ai/rankings
-      // - same headers the desktop server sends (utils/AiProviders/openRouter).
+      // - same headers the desktop server sends (agent/auxiliary_client.py).
       // https://openrouter.ai/docs/api-reference/overview#headers
       defaultHeaders: {
-        'HTTP-Referer': 'https://anythingllm.com',
+        'HTTP-Referer': 'https://hermes-agent.nousresearch.com',
         'X-Title': 'OPEN-VERSE Mobile',
       },
     });

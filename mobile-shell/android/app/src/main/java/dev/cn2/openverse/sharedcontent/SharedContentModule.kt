@@ -28,7 +28,7 @@ import java.util.UUID
 import kotlin.math.max
 
 /**
- * Receives content other apps share to AnythingLLM (ACTION_SEND / ACTION_SEND_MULTIPLE - see the
+ * Receives content other apps share to OPEN-VERSE (ACTION_SEND / ACTION_SEND_MULTIPLE - see the
  * intent filters on MainActivity) and hands it to JS as a list of items.
  *
  * Every shared stream is copied into `cacheDir/shared/<uuid>/<name>` straight away: the read grant on

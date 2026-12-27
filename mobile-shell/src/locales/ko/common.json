@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "특수 도구",
-      "ask_with_anythingllm": "\"OPEN-VERSE으로 묻기\"",
       "page_title": "특수 도구",
       "added_toast": "OPEN-VERSE으로 묻기가 텍스트 선택 메뉴에 추가됨",
       "removed_toast": "OPEN-VERSE으로 묻기가 텍스트 선택 메뉴에서 제거됨",
       "context_awareness": "컨텍스트 인식",
-      "ask_with_anythingllm_toggle": "OPEN-VERSE으로 묻기",
       "android_only": "Android만 지원",
       "description_available": "모든 앱에서 텍스트를 선택할 때 나타나는 메뉴에 \"OPEN-VERSE으로 묻기\"를 추가합니다. 이를 사용하여 작성 중인 내용을 다듬거나 단축하거나 수정하거나, 읽고 있는 내용을 요약하거나 설명하거나 조사할 수 있습니다 - 선택한 모델을 사용하여.",
       "description_unavailable": "Android에서는 OPEN-VERSE이 모든 앱에서 텍스트를 선택할 때 나타나는 메뉴에 표시되어 선택한 모델로 편집하거나 요약할 수 있습니다. iOS는 앱에 이 후크를 제공하지 않습니다.",
-      "assistant": "기기 지원"
+      "assistant": "기기 지원",
+      "ask_with_openverse": "\"OPEN-VERSE으로 묻기\"",
+      "ask_with_openverse_toggle": "OPEN-VERSE으로 묻기"
     },
     "assistant": {
       "page_title": "기기 지원",
@@ -430,7 +430,6 @@
     "could_not_start": "빠른 작업을 시작할 수 없음",
     "dismiss": "닫기",
     "setup_needed": "선택 메뉴에서 사용하기 위해 OPEN-VERSE 설정을 완료하세요.",
-    "open_anythingllm": "OPEN-VERSE 열기",
     "select_model": "시작하려면 위의 모델을 선택하세요.",
     "copied_paste": "복사됨 - 선택 항목 위에 붙여넣기",
     "copy_and_close": "복사 및 닫기",
@@ -440,13 +439,13 @@
       "edit_started": "텍스트를 더 조정하세요…",
       "summarize_new": "이 텍스트에 대해 무엇이든 물어보세요…",
       "summarize_started": "더 많은 질문을 해보세요…"
-    }
+    },
+    "open_openverse": "OPEN-VERSE 열기"
   },
   "assistant": {
     "could_not_start": "어시스턴트 시작 실패",
     "dismiss": "닫기",
     "setup_needed": "OPEN-VERSE를 설정하여 보조 기능을 사용하도록 완료하세요.",
-    "open_anythingllm": "열기 OPEN-VERSE",
     "select_model": "위에 있는 모델을 선택하여 시작하세요.",
     "placeholder": "질문 OPEN-VERSE",
     "placeholder_followup": "추가 질문하기…",
@@ -455,7 +454,8 @@
     "screen_disabled": "화면을 공유하려면 Android 디지털 어시스턴트 설정에서 \"스크린샷 사용\"을 켜세요.",
     "screen_blocked": "이 앱에서는 스크린샷을 찍을 수 없습니다.",
     "screen_unavailable": "화면 캡처 실패.",
-    "needs_vision": "화면 공유 기능은 이미지를 인식할 수 있는 모델이 필요합니다. {{reason}}"
+    "needs_vision": "화면 공유 기능은 이미지를 인식할 수 있는 모델이 필요합니다. {{reason}}",
+    "open_openverse": "열기 OPEN-VERSE"
   },
   "attachments": {
     "processing": "처리 중…",
@@ -475,8 +475,8 @@
       "details_copied": "오류 세부 정보 복사됨",
       "report_github": "GitHub에 보고",
       "something_went_wrong": "문제가 발생했습니다",
-      "reported_automatically": "이 오류는 자동으로 Mintplex Labs에 보고되었습니다.",
-      "telemetry_disabled": "원격 분석이 비활성화되어 있으므로 이 오류를 Mintplex Labs에 자동으로 보고하지 않았습니다. 대신 GitHub 이슈를 열어야 합니다.",
+      "reported_automatically": "이 오류는 자동으로 OPEN-VERSE에 보고되었습니다.",
+      "telemetry_disabled": "원격 분석이 비활성화되어 있으므로 이 오류를 OPEN-VERSE에 자동으로 보고하지 않았습니다. 대신 GitHub 이슈를 열어야 합니다.",
       "go_home": "홈으로 이동",
       "message_failed": "오류로 인해 이 메시지를 표시할 수 없습니다.",
       "hide_details": "오류 세부 정보 숨기기",
@@ -1027,31 +1027,6 @@
     "setup_failed_message": "HF 모델 다운로드 설정 실패: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "환영합니다",
-      "description": "휴대폰에 살고 있는 AI 에이전트입니다. 문서와 채팅하고, 웹을 검색하며, 앱에 통합합니다.",
-      "get_started": "시작하기",
-      "back_blocked": "온보딩 흐름을 통해 진행하세요."
-    },
-    "model_selection": {
-      "title": "어떤 모델을 사용하고 싶으신가요?",
-      "description": "나중에 변경할 수 있지만 필요에 가장 잘 맞는 모델을 선택하세요.",
-      "use_external": "모델을 다운로드하고 싶지 않으신가요? 외부 제공자 사용"
-    },
-    "external": {
-      "title": "외부 제공자 연결",
-      "description": "휴대폰에 다운로드하는 대신 다른 곳에서 호스팅하는 모델을 사용하세요. 나중에 변경할 수 있습니다.",
-      "choose_provider": "LLM 제공자 선택",
-      "provider_settings": "제공자 설정",
-      "incomplete_setup": "불완전한 제공자 설정"
-    },
-    "download": {
-      "error_title": "오류가 발생했습니다",
-      "error_message": "모델을 다운로드하는 중 오류 {{error}}",
-      "success_title": "모델 다운로드됨",
-      "success_message": "모델이 성공적으로 다운로드되었습니다",
-      "url_must_be_gguf": "url은 .gguf로 끝나야 합니다"
-    },
     "survey": {
       "title": "OPEN-VERSE이 무엇을 도와드릴 수 있나요?",
       "description": "가장 해당하는 것을 선택하세요.",
@@ -1075,6 +1050,25 @@
       "experience": "OPEN-VERSE 경험",
       "setting_up": "첫 워크스페이스 설정 중",
       "default_workspace_name": "내 워크스페이스"
+    },
+    "google_signin": {
+      "title": "OPEN-VERSE 로그인",
+      "subtitle": "Google 계정으로 로그인하면 모든 기기에서 세션, 메모리, 컨텍스트를 동기화할 수 있습니다.",
+      "continue": "Google로 계속",
+      "hint": "Google 계정이 모든 기기에서 세션을 동기화된 상태로 유지해줍니다.",
+      "experimental_note": "실험적: 로그인은 미리보기 단계이며 변경되거나 작동이 중지될 수 있습니다.",
+      "notice_title": "OPEN-VERSE 로그인",
+      "notice_body": "OPEN-VERSE는 계정을 사용해 기기 간 세션, 메모리, 컨텍스트를 동기화합니다. 언제든지 로그아웃할 수 있습니다.",
+      "notice_confirm": "알겠습니다",
+      "signed_in_as": "{{email}}(으)로 로그인됨",
+      "your_account": "귀하의 계정",
+      "sync_active": "동기화 켜짐",
+      "manage_account": "계정 관리",
+      "sign_out": "로그아웃",
+      "sign_in_failed": "로그인하지 못했습니다: {{error}}",
+      "sign_in_not_allowed": "로그인이 허용되지 않았습니다. 다시 시도하고 요청된 접근을승인해 주세요.",
+      "account_not_eligible": "이 계정은 여기에서 로그인하는데 사용할 수 없습니다.",
+      "sign_in_denied": "로그인이 거부되었습니다. 필요한 권한을 사용할 수 없으면 이 계정은 여기에서 사용할 수 없습니다."
     }
   },
   "workspace_settings": {
@@ -1140,38 +1134,8 @@
     }
   },
   "connect": {
-    "title": "OPEN-VERSE에 연결",
-    "scan_description": "OPEN-VERSE 인스턴스 또는 클라이언트의 QR 코드를 스캔하여 데이터를 이 모바일 기기로 동기화하고 AI를 사용하세요!",
-    "previous_connections": "이전 연결",
     "verify": {
-      "title": "연결 확인",
-      "go_back": "뒤로 이동",
-      "registering": "기기 등록 중...",
-      "few_seconds": "몇 초가 걸릴 수 있습니다...",
-      "awaiting_approval": "승인 대기 중...",
-      "approve_in_app": "OPEN-VERSE 애플리케이션에서 기기를 승인하세요...",
-      "collecting_data": "인스턴스 데이터 수집 중...",
-      "register_failed": "기기를 등록할 수 없습니다. 다시 시도하세요.",
-      "register_failed_reason": "기기를 등록할 수 없음: {{reason}}",
-      "approval_failed": "기기를 등록 또는 승인할 수 없습니다. 다시 시도하세요."
-    },
-    "import": {
-      "connection_expired": "OPEN-VERSE Desktop과의 기존 연결이 만료되었습니다.",
-      "refresh_failed": "워크스페이스를 새로고칠 수 없음",
-      "go_home": "홈으로 돌아가기",
-      "thread_count_other": "{{formatted}}개 스레드",
-      "chat_count_other": "{{formatted}}개 채팅",
-      "sync": "동기화",
-      "synced": "동기화됨",
-      "sync_failed": "실패",
-      "sync_workspace_failed": "워크스페이스 {{name}} 동기화 실패",
-      "sync_workspace_too_large": null,
-      "workspaces": "작업 공간",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "워크스페이스를 찾을 수 없음",
-      "empty_body": "OPEN-VERSE에서 작업 공간을 만들고, 새로 고침을 위해 아래로 스크롤합니다.",
-      "sync_explainer": "동기화는 이 기기에 워크스페이스의 대화 및 채팅을 복제합니다. 다시 동기화하면 해당 복제가 덮어집니다. 기본 대화는 동기화되지 않습니다."
+      "register_failed_reason": "기기를 등록할 수 없음: {{reason}}"
     }
   },
   "scheduled_jobs": {

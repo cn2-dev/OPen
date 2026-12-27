@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Image,
   Linking,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -12,28 +12,29 @@ import { useTranslation } from 'react-i18next';
 import uiStore from '@/store/UIStore';
 import chatgptAuth, { CHATGPT_MANAGE_USAGE_URL, ChatGPTAuthError } from '@/utils/chatgpt/auth';
 import SafeView from '@/components/SafeView';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { PATHS } from '@/utils/paths';
+import GoogleG from '@/assets/google-g.svg';
 
-/** The user closed the browser - never shown. A Cancel on OpenAI's consent screen (`denied`) is, since an
- * ineligible plan leaves Cancel as the only way out of that screen. */
+/** The user closed the browser - never shown. A Cancel on the provider's consent screen (`denied`) is, since an
+ * ineligible sign-in leaves Cancel as the only way out of that screen. */
 const SILENT_ERRORS = ['cancelled'];
 
 /**
- * First sign-in disclosure required by the Sign in with ChatGPT UI guidelines: requests use the plan and
- * usage is managed in ChatGPT's settings. Resolves false when the user backs out.
+ * First sign-in disclosure: OPEN-VERSE signs the user in with their Google account and then uses it to sync
+ * sessions, memory and context across devices. Resolves false when the user backs out.
  */
-async function confirmPlanUsage(t: (key: string) => string): Promise<boolean> {
+async function confirmSignIn(t: (key: string) => string): Promise<boolean> {
   const seen = await uiStore.getFromStorage('chatgpt_plan_notice_seen', false);
   if (seen) return true;
   return new Promise(resolve => {
     Alert.alert(
-      t('providers.chatgpt.notice_title'),
-      t('providers.chatgpt.notice_body'),
+      t('onboarding.google_signin.notice_title'),
+      t('onboarding.google_signin.notice_body'),
       [
         { text: t('common.cancel'), style: 'cancel', onPress: () => resolve(false) },
         {
-          text: t('providers.chatgpt.notice_confirm'),
+          text: t('onboarding.google_signin.notice_confirm'),
           onPress: async () => {
             await uiStore.setToStorage('chatgpt_plan_notice_seen', true);
             resolve(true);
@@ -51,7 +52,7 @@ async function confirmPlanUsage(t: (key: string) => string): Promise<boolean> {
  */
 export default function GoogleSignInScreen() {
   const { t } = useTranslation();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp<any>>();
   const [account, setAccount] = useState<string | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -62,7 +63,7 @@ export default function GoogleSignInScreen() {
 
   const signIn = async () => {
     setError(null);
-    if (!(await confirmPlanUsage(t))) return;
+    if (!(await confirmSignIn(t))) return;
     setBusy(true);
     try {
       const { email } = await chatgptAuth.signIn();
@@ -71,6 +72,10 @@ export default function GoogleSignInScreen() {
       await uiStore.setToStorage('onboarding_welcome_completed', true);
       await uiStore.setToStorage('onboarding_google_signin_completed', true);
       await uiStore.setToStorage('onboarding_completed', true);
+      // Sign-in IS the last onboarding step now, so the flag the retired
+      // DataHandling screen used to write is set here - five live features gate
+      // on it and would otherwise stay off until the next launch's repair pass.
+      await uiStore.setToStorage('onboarding_data_handling_completed', true);
       uiStore.emitter.emit(uiStore.globalEvents.ONBOARDING_COMPLETED);
       navigation.reset({
         index: 0,
@@ -79,10 +84,10 @@ export default function GoogleSignInScreen() {
     } catch (e: any) {
       const code = e instanceof ChatGPTAuthError ? e.code : null;
       if (code && SILENT_ERRORS.includes(code)) return;
-      if (code === 'plan_usage_not_granted') setError(t('providers.chatgpt.plan_usage_not_granted'));
-      else if (code === 'not_eligible') setError(t('providers.chatgpt.errors.not_eligible'));
-      else if (code === 'denied') setError(t('providers.chatgpt.denied'));
-      else setError(t('providers.chatgpt.sign_in_failed', { error: e?.message ?? String(e) }));
+      if (code === 'plan_usage_not_granted') setError(t('onboarding.google_signin.sign_in_not_allowed'));
+      else if (code === 'not_eligible') setError(t('onboarding.google_signin.account_not_eligible'));
+      else if (code === 'denied') setError(t('onboarding.google_signin.sign_in_denied'));
+      else setError(t('onboarding.google_signin.sign_in_failed', { error: e?.message ?? String(e) }));
     } finally {
       setBusy(false);
     }
@@ -113,9 +118,9 @@ export default function GoogleSignInScreen() {
       <SafeView scrollable={false} containerClassNames="flex-1 bg-[#060a14]" safeAreaStyle={{ backgroundColor: '#060a14' }}>
         <View style={styles.signInContainer}>
           <View style={styles.signInHeader}>
-            <Text style={styles.signInTitle}>Sign in to OPEN-VERSE</Text>
+            <Text style={styles.signInTitle}>{t('onboarding.google_signin.title')}</Text>
             <Text style={styles.signInSubtitle}>
-              Sign in with your Google account to sync sessions, memory, and context across all your devices.
+              {t('onboarding.google_signin.subtitle')}
             </Text>
           </View>
           <TouchableOpacity
@@ -127,11 +132,11 @@ export default function GoogleSignInScreen() {
           >
             {busy
               ? <ActivityIndicator size="small" color="#0E0F0F" />
-              : <Image source={require('@/assets/llmprovider/openai.png')} style={{ width: 22, height: 22 }} resizeMode="contain" />}
-            <Text className="text-[#0E0F0F] text-base font-semibold">{t('providers.chatgpt.continue')}</Text>
+              : <GoogleG width={22} height={22} />}
+            <Text className="text-[#0E0F0F] text-base font-semibold">{t('onboarding.google_signin.continue')}</Text>
           </TouchableOpacity>
-          <Text style={styles.signInHint}>{t('providers.chatgpt.plan_hint')}</Text>
-          <Text style={styles.signInNote}>{t('providers.chatgpt.experimental_note')}</Text>
+          <Text style={styles.signInHint}>{t('onboarding.google_signin.hint')}</Text>
+          <Text style={styles.signInNote}>{t('onboarding.google_signin.experimental_note')}</Text>
           {!!error && <Text style={styles.signInError}>{error}</Text>}
         </View>
       </SafeView>
@@ -143,16 +148,16 @@ export default function GoogleSignInScreen() {
       <View style={styles.signedInContainer}>
         <View style={{ gap: 2 }}>
           <Text className="text-white text-base font-semibold" numberOfLines={1}>
-            {t('providers.chatgpt.signed_in_as', { email: account || t('providers.chatgpt.your_account') })}
+            {t('onboarding.google_signin.signed_in_as', { email: account || t('onboarding.google_signin.your_account') })}
           </Text>
-          <Text className="text-[#9F9FA0] text-sm">{t('providers.chatgpt.using_plan')}</Text>
+          <Text className="text-[#9F9FA0] text-sm">{t('onboarding.google_signin.sync_active')}</Text>
         </View>
         <View className="flex flex-row" style={{ gap: 20 }}>
           <TouchableOpacity onPress={() => Linking.openURL(CHATGPT_MANAGE_USAGE_URL)} hitSlop={8}>
-            <Text className="text-[#7cd4fd] text-sm font-semibold">{t('providers.chatgpt.manage_usage')}</Text>
+            <Text className="text-[#7cd4fd] text-sm font-semibold">{t('onboarding.google_signin.manage_account')}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={signOut} disabled={busy} hitSlop={8}>
-            <Text className="text-[#f87171] text-sm font-semibold">{t('providers.chatgpt.sign_out')}</Text>
+            <Text className="text-[#f87171] text-sm font-semibold">{t('onboarding.google_signin.sign_out')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -160,7 +165,9 @@ export default function GoogleSignInScreen() {
   );
 }
 
-const styles = {
+// StyleSheet.create, not a bare object: without it `fontWeight`/`textAlign`
+// widen to `string` and every `style={styles.*}` below fails to type-check.
+const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
@@ -230,4 +237,4 @@ const styles = {
     alignItems: 'center',
     paddingHorizontal: 24,
   },
-};
+});

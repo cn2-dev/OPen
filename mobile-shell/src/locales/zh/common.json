@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "特殊工具",
-      "ask_with_anythingllm": "\"使用 OPEN-VERSE 询问\"",
       "page_title": "特殊工具",
       "added_toast": "已将\"使用 OPEN-VERSE 询问\"添加到文本选择菜单",
       "removed_toast": "已从文本选择菜单中移除\"使用 OPEN-VERSE 询问\"",
       "context_awareness": "上下文感知",
-      "ask_with_anythingllm_toggle": "使用 OPEN-VERSE 询问",
       "android_only": "仅 Android",
       "description_available": "在任何应用程序中选择文本时，将\"使用 OPEN-VERSE 询问\"添加到显示的菜单中。使用它来完善、缩短或修复您正在写的内容，或者用您选择的模型来总结、解释和研究您正在读的内容。",
       "description_unavailable": "在 Android 上，当您在任何应用程序中选择文本时，OPEN-VERSE 可以出现在显示的菜单中，以使用您选择的模型编辑或总结它。iOS 不为应用程序提供此钩子。",
-      "assistant": "设备助手"
+      "assistant": "设备助手",
+      "ask_with_openverse": "\"使用 OPEN-VERSE 询问\"",
+      "ask_with_openverse_toggle": "使用 OPEN-VERSE 询问"
     },
     "assistant": {
       "page_title": "设备助手",
@@ -430,7 +430,6 @@
     "could_not_start": "无法启动快速操作",
     "dismiss": "关闭",
     "setup_needed": "完成设置 OPEN-VERSE 以从选择菜单中使用它。",
-    "open_anythingllm": "打开 OPEN-VERSE",
     "select_model": "选择上面的模型以开始。",
     "copied_paste": "已复制 - 粘贴到您的选择上",
     "copy_and_close": "复制并关闭",
@@ -440,13 +439,13 @@
       "edit_started": "进一步调整文本…",
       "summarize_new": "提出任何有关此文本的问题…",
       "summarize_started": "提出更多问题…"
-    }
+    },
+    "open_openverse": "打开 OPEN-VERSE"
   },
   "assistant": {
     "could_not_start": "无法启动助手",
     "dismiss": "取消",
     "setup_needed": "完成设置 OPEN-VERSE，以便您使用它作为您的助手。",
-    "open_anythingllm": "打开 OPEN-VERSE",
     "select_model": "选择一个模型开始使用。",
     "placeholder": "提问 OPEN-VERSE",
     "placeholder_followup": "提出后续问题…",
@@ -455,7 +454,8 @@
     "screen_disabled": "在 Android 数字助理设置中开启“使用屏幕截图”以共享您的屏幕。",
     "screen_blocked": "此应用不支持截屏功能。",
     "screen_unavailable": "无法捕获屏幕。",
-    "needs_vision": "需要一个能够查看图像的模型才能共享屏幕。 {{reason}}"
+    "needs_vision": "需要一个能够查看图像的模型才能共享屏幕。 {{reason}}",
+    "open_openverse": "打开 OPEN-VERSE"
   },
   "attachments": {
     "processing": "处理中…",
@@ -475,8 +475,8 @@
       "details_copied": "错误详情已复制",
       "report_github": "在 GitHub 上报告",
       "something_went_wrong": "出现了问题",
-      "reported_automatically": "此错误已自动报告给 Mintplex Labs。",
-      "telemetry_disabled": "您禁用了遥测，因此我们没有自动将此错误报告给 Mintplex Labs，您应该改为打开 GitHub 问题。",
+      "reported_automatically": "此错误已自动报告给 OPEN-VERSE。",
+      "telemetry_disabled": "您禁用了遥测，因此我们没有自动将此错误报告给 OPEN-VERSE，您应该改为打开 GitHub 问题。",
       "go_home": "返回首页",
       "message_failed": "由于错误，无法显示此消息。",
       "hide_details": "隐藏错误详情",
@@ -1027,31 +1027,6 @@
     "setup_failed_message": "无法设置 HF 模型下载：{{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "欢迎",
-      "description": "一个生活在您手机上的 AI 代理。与文档聊天、搜索网络并集成到您的应用中。",
-      "get_started": "开始使用",
-      "back_blocked": "请继续进行入门流程以继续。"
-    },
-    "model_selection": {
-      "title": "您想使用哪个模型？",
-      "description": "您以后可以更改此设置，但请选择最适合您需求的。",
-      "use_external": "不想下载模型？使用外部提供商"
-    },
-    "external": {
-      "title": "连接外部提供商",
-      "description": "使用托管在其他地方的模型，而不是将其下载到您的手机。您以后可以更改此设置。",
-      "choose_provider": "选择 LLM 提供商",
-      "provider_settings": "提供商设置",
-      "incomplete_setup": "不完整的提供商设置"
-    },
-    "download": {
-      "error_title": "发生错误",
-      "error_message": "下载模型时出错 {{error}}",
-      "success_title": "模型已下载",
-      "success_message": "模型已成功下载",
-      "url_must_be_gguf": "URL 必须以 .gguf 结尾"
-    },
     "survey": {
       "title": "OPEN-VERSE 可以如何帮助您？",
       "description": "选择最适用于您的。",
@@ -1075,6 +1050,25 @@
       "experience": "体验 OPEN-VERSE",
       "setting_up": "设置您的第一个工作区",
       "default_workspace_name": "我的工作区"
+    },
+    "google_signin": {
+      "title": "登录 OPEN-VERSE",
+      "subtitle": "使用 Google 账号登录，在所有设备之间同步会话、记忆和上下文。",
+      "continue": "使用 Google 继续",
+      "hint": "你的 Google 账号会让你的会话在所有设备上保持同步。",
+      "experimental_note": "实验性功能：登录尚处于预览阶段，可能会发生变化或停止工作。",
+      "notice_title": "登录 OPEN-VERSE",
+      "notice_body": "OPEN-VERSE 会使用你的账号在各设备之间同步会话、记忆和上下文。你可以随时退出登录。",
+      "notice_confirm": "知道了",
+      "signed_in_as": "已登录为 {{email}}",
+      "your_account": "你的账号",
+      "sync_active": "同步已开启",
+      "manage_account": "管理账号",
+      "sign_out": "退出登录",
+      "sign_in_failed": "无法登录：{{error}}",
+      "sign_in_not_allowed": "登录未获允许。请重试并批准请求的访问权限。",
+      "account_not_eligible": "无法在此处使用该账号登录。",
+      "sign_in_denied": "登录被拒绝。如果缺少必需的权限，则无法在此处使用该账号。"
     }
   },
   "workspace_settings": {
@@ -1140,38 +1134,8 @@
     }
   },
   "connect": {
-    "title": "连接到 OPEN-VERSE",
-    "scan_description": "扫描您的 OPEN-VERSE 实例或客户端的 QR 码，以将其数据同步到此移动设备，以便随处进行 AI 操作！",
-    "previous_connections": "以前的连接",
     "verify": {
-      "title": "验证连接",
-      "go_back": "返回",
-      "registering": "正在注册您的设备...",
-      "few_seconds": "这可能需要几秒钟...",
-      "awaiting_approval": "等待批准...",
-      "approve_in_app": "请在 OPEN-VERSE 应用中批准该设备...",
-      "collecting_data": "正在收集实例数据...",
-      "register_failed": "无法注册设备。请重试。",
-      "register_failed_reason": "无法注册设备：{{reason}}",
-      "approval_failed": "无法注册或批准设备。请重试。"
-    },
-    "import": {
-      "connection_expired": "您与 OPEN-VERSE Desktop 的现有连接已过期。",
-      "refresh_failed": "无法刷新工作区",
-      "go_home": "返回首页",
-      "thread_count_other": "{{formatted}} 个线程",
-      "chat_count_other": "{{formatted}} 次聊天",
-      "sync": "同步",
-      "synced": "已同步",
-      "sync_failed": "失败",
-      "sync_workspace_failed": "无法同步工作区 {{name}}",
-      "sync_workspace_too_large": null,
-      "workspaces": "工作空间",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "未找到任何工作空间",
-      "empty_body": "在 OPEN-VERSE 中创建一个工作空间，然后下拉刷新。",
-      "sync_explainer": "同步会将工作区的对话和聊天记录同步到此设备。再次同步会替换之前的副本。默认线程中的聊天记录不会被同步。"
+      "register_failed_reason": "无法注册设备：{{reason}}"
     }
   },
   "scheduled_jobs": {

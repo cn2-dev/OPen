@@ -2,7 +2,7 @@
 #import <React/RCTEventEmitter.h>
 
 /**
- * Receives files other apps hand to AnythingLLM through the share sheet / "Open in" (the document
+ * Receives files other apps hand to OPEN-VERSE through the share sheet / "Open in" (the document
  * types declared in Info.plist) and passes them to JS as a list of items.
  *
  * AppDelegate forwards `application:openURL:options:` here. The file is copied into

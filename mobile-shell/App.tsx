@@ -80,7 +80,7 @@ const App = observer(() => {
           <ActivityIndicator
             size="large"
             animating={true}
-            color={theme.colors.anythingllm.text.primary}
+            color={theme.colors.openverse.text.primary}
           />
         </SafeView>
       </SafeAreaProvider>
@@ -152,16 +152,6 @@ const App = observer(() => {
                           name={PATHS.workspace_settings}
                           component={gestureHandlerRootHOC(
                             Screens.WorkspaceSettings,
-                          )}
-                          options={{ headerShown: false }}
-                          initialParams={initialRoute.params}
-                        />
-
-                        {/* Connect to instance screens and flows */}
-                        <Drawer.Screen
-                          name={PATHS.connect_to_instance}
-                          component={gestureHandlerRootHOC(
-                            Screens.ConnectToInstance,
                           )}
                           options={{ headerShown: false }}
                           initialParams={initialRoute.params}

@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "Speciale hulpmiddelen",
-      "ask_with_anythingllm": "\"Vragen aan OPEN-VERSE\"",
       "page_title": "Speciale hulpmiddelen",
       "added_toast": "Vragen aan OPEN-VERSE toegevoegd aan tekstselectiemenu's",
       "removed_toast": "Vragen aan OPEN-VERSE verwijderd uit tekstselectiemenu's",
       "context_awareness": "Contextbewustzijn",
-      "ask_with_anythingllm_toggle": "Vragen aan OPEN-VERSE",
       "android_only": "Alleen Android",
       "description_available": "Voegt \"Vragen aan OPEN-VERSE\" toe aan het menu dat verschijnt wanneer je tekst selecteert in een app. Gebruik het om wat je schrijft op te polijsten, in te korten of te corrigeren, of om wat je leest samen te vatten, uit te leggen en te onderzoeken - met welk model je hier hebt geselecteerd.",
       "description_unavailable": "Op Android kan OPEN-VERSE verschijnen in het menu dat wordt weergegeven wanneer je tekst selecteert in een app, om het met je gekozen model te bewerken of samen te vatten. iOS biedt apps deze hook niet.",
-      "assistant": "Apparaatassistent"
+      "assistant": "Apparaatassistent",
+      "ask_with_openverse": "\"Vragen aan OPEN-VERSE\"",
+      "ask_with_openverse_toggle": "Vragen aan OPEN-VERSE"
     },
     "assistant": {
       "page_title": "Assistent",
@@ -443,7 +443,6 @@
     "could_not_start": "Kon Snelle acties niet starten",
     "dismiss": "Sluiten",
     "setup_needed": "Maak OPEN-VERSE af om het in het selectiemenu te gebruiken.",
-    "open_anythingllm": "Open OPEN-VERSE",
     "select_model": "Selecteer hierboven een model om aan de slag te gaan.",
     "copied_paste": "Gekopieerd - plak het over je selectie",
     "copy_and_close": "Kopiëren en sluiten",
@@ -453,13 +452,13 @@
       "edit_started": "Pas tekst verder aan…",
       "summarize_new": "Vraag iets over deze tekst…",
       "summarize_started": "Stel meer vragen…"
-    }
+    },
+    "open_openverse": "Open OPEN-VERSE"
   },
   "assistant": {
     "could_not_start": "Kon de assistent niet starten",
     "dismiss": "Sluiten",
     "setup_needed": "Voltooi het instellen van OPEN-VERSE zodat je het kunt gebruiken als assistent.",
-    "open_anythingllm": "Open OPEN-VERSE",
     "select_model": "Kies een model hierboven om te beginnen.",
     "placeholder": "Vraag OPEN-VERSE",
     "placeholder_followup": "Stel een vervolgvraag…",
@@ -468,7 +467,8 @@
     "screen_disabled": "Zet \"Screenshot gebruiken\" aan in de instellingen van de digitale assistent van Android om je scherm te delen.",
     "screen_blocked": "Deze app maakt geen screenshots mogelijk.",
     "screen_unavailable": "Kon het scherm niet vastleggen.",
-    "needs_vision": "Om je scherm te delen, is een model nodig dat afbeeldingen kan herkennen. {{reason}}"
+    "needs_vision": "Om je scherm te delen, is een model nodig dat afbeeldingen kan herkennen. {{reason}}",
+    "open_openverse": "Open OPEN-VERSE"
   },
   "attachments": {
     "processing": "Bezig met verwerken…",
@@ -489,8 +489,8 @@
       "details_copied": "Foutgegevens gekopieerd",
       "report_github": "Rapporteer op GitHub",
       "something_went_wrong": "Er is iets misgegaan",
-      "reported_automatically": "Deze fout werd automatisch gerapporteerd aan Mintplex Labs.",
-      "telemetry_disabled": "Je hebt telemetrie uitgeschakeld, dus we hebben deze fout niet automatisch gerapporteerd aan Mintplex Labs. Je moet in plaats daarvan een GitHub-probleem openen.",
+      "reported_automatically": "Deze fout werd automatisch gerapporteerd aan OPEN-VERSE.",
+      "telemetry_disabled": "Je hebt telemetrie uitgeschakeld, dus we hebben deze fout niet automatisch gerapporteerd aan OPEN-VERSE. Je moet in plaats daarvan een GitHub-probleem openen.",
       "go_home": "Ga naar startpagina",
       "message_failed": "Dit bericht kon niet worden weergegeven vanwege een fout.",
       "hide_details": "Verberg foutgegevens",
@@ -1068,31 +1068,6 @@
     "setup_failed_message": "Kon HF-modeldownload niet instellen: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "Welkom",
-      "description": "Een AI-agent die op je telefoon leeft. Chatten met documenten, het web doorzoeken en integreren in je apps.",
-      "get_started": "Aan de slag",
-      "back_blocked": "Ga alstublieft door de onboarding-stroom om door te gaan."
-    },
-    "model_selection": {
-      "title": "Welk model wil je gebruiken?",
-      "description": "Je kunt dit later wijzigen, maar kies het model dat het beste bij je behoeften past.",
-      "use_external": "Wil je geen model downloaden? Gebruik een externe provider"
-    },
-    "external": {
-      "title": "Verbind een externe provider",
-      "description": "Gebruik een model dat ergens anders wordt gehost in plaats van er een naar je telefoon te downloaden. Je kunt dit later wijzigen.",
-      "choose_provider": "Kies een LLM-provider",
-      "provider_settings": "Provider-instellingen",
-      "incomplete_setup": "Onvolledige provider-setup"
-    },
-    "download": {
-      "error_title": "Er is een fout opgetreden",
-      "error_message": "Fout bij downloaden van model {{error}}",
-      "success_title": "Model gedownload",
-      "success_message": "Het model is met succes gedownload",
-      "url_must_be_gguf": "De url moet eindigen met .gguf"
-    },
     "survey": {
       "title": "Waarmee kan OPEN-VERSE je helpen?",
       "description": "Selecteer degene die het meest op jou van toepassing is.",
@@ -1116,6 +1091,25 @@
       "experience": "Ervaar OPEN-VERSE",
       "setting_up": "Je eerste werkruimte instellen",
       "default_workspace_name": "Mijn werkruimte"
+    },
+    "google_signin": {
+      "title": "Inloggen bij OPEN-VERSE",
+      "subtitle": "Log in met je Google-account om sessies, geheugen en context op al je apparaten te synchroniseren.",
+      "continue": "Doorgaan met Google",
+      "hint": "Je Google-account houdt je sessies op al je apparaten gesynchroniseerd.",
+      "experimental_note": "Experimenteel: inloggen is in preview en kan veranderen of stoppen met werken.",
+      "notice_title": "Inloggen bij OPEN-VERSE",
+      "notice_body": "OPEN-VERSE gebruikt je account om sessies, geheugen en context op je apparaten te synchroniseren. Je kunt op elk moment uitloggen.",
+      "notice_confirm": "Begrepen",
+      "signed_in_as": "Ingelogd als {{email}}",
+      "your_account": "je account",
+      "sync_active": "Synchronisatie ingeschakeld",
+      "manage_account": "Account beheren",
+      "sign_out": "Uitloggen",
+      "sign_in_failed": "Kan niet inloggen: {{error}}",
+      "sign_in_not_allowed": "Inloggen was niet toegestaan. Probeer het opnieuw en goed de gevraagde toegang toe.",
+      "account_not_eligible": "Dit account kan hier niet worden gebruikt om in te loggen.",
+      "sign_in_denied": "Inloggen is geweigerd. Als een vereiste machtiging niet beschikbaar is, kan dit account hier niet worden gebruikt."
     }
   },
   "workspace_settings": {
@@ -1181,40 +1175,8 @@
     }
   },
   "connect": {
-    "title": "Verbind met OPEN-VERSE",
-    "scan_description": "Scan de QR-code voor je OPEN-VERSE-instantie of -client om de gegevens ervan met dit mobiele apparaat te synchroniseren voor AI onderweg!",
-    "previous_connections": "Vorige verbindingen",
     "verify": {
-      "title": "Verbinding verifiëren",
-      "go_back": "Ga terug",
-      "registering": "Je apparaat registreren...",
-      "few_seconds": "Dit kan enkele seconden duren...",
-      "awaiting_approval": "Wachten op goedkeuring...",
-      "approve_in_app": "Keur het apparaat alstublieft goed in de OPEN-VERSE-applicatie...",
-      "collecting_data": "Instantiegegevens verzamelen...",
-      "register_failed": "Kon apparaat niet registreren. Probeer het opnieuw.",
-      "register_failed_reason": "Kon apparaat niet registreren: {{reason}}",
-      "approval_failed": "Kon apparaat niet registreren of goedkeuren. Probeer het opnieuw."
-    },
-    "import": {
-      "connection_expired": "Je bestaande verbinding met OPEN-VERSE Desktop is verlopen.",
-      "refresh_failed": "Kon werkruimten niet vernieuwen",
-      "go_home": "Ga terug naar startpagina",
-      "thread_count_one": "{{formatted}} draadje",
-      "thread_count_other": "{{formatted}} draadje",
-      "chat_count_one": "{{formatted}} chat",
-      "chat_count_other": "{{formatted}} chats",
-      "sync": "Synchroniseren",
-      "synced": "Gesynchroniseerd",
-      "sync_failed": "Mislukt",
-      "sync_workspace_failed": "Kon werkruimte {{name}} niet synchroniseren",
-      "sync_workspace_too_large": null,
-      "workspaces": "Werkruimtes",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "Geen werkruimtes gevonden",
-      "empty_body": "Maak een werkruimte aan in OPEN-VERSE, en veeg omlaag om te vernieuwen.",
-      "sync_explainer": "Synchroniseren kopieert de threads en chats van een werkruimte naar dit apparaat. Het opnieuw synchroniseren vervangt die kopie. Chats in de standaard thread worden niet gesynchroniseerd."
+      "register_failed_reason": "Kon apparaat niet registreren: {{reason}}"
     }
   },
   "scheduled_jobs": {

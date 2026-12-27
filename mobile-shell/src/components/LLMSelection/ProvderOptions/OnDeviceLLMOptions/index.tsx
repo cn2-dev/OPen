@@ -1,4 +1,4 @@
-import { ISelection } from "@/screens/Onboarding/ModelSelection";
+import { ISelection } from "@/components/LLMSelection/types";
 import { View, Text, TouchableOpacity, Alert, ScrollView } from "react-native";
 import { defaultModels } from "@/utils/models";
 import { Model } from "@/utils/types";

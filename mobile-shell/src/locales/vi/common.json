@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "Công cụ đặc biệt",
-      "ask_with_anythingllm": "\"Hỏi với OPEN-VERSE\"",
       "page_title": "Công cụ đặc biệt",
       "added_toast": "Đã thêm \"Hỏi với OPEN-VERSE\" vào menu lựa chọn văn bản",
       "removed_toast": "Đã xóa \"Hỏi với OPEN-VERSE\" khỏi menu lựa chọn văn bản",
       "context_awareness": "Nhận biết ngữ cảnh",
-      "ask_with_anythingllm_toggle": "Hỏi với OPEN-VERSE",
       "android_only": "Chỉ Android",
       "description_available": "Thêm \"Hỏi với OPEN-VERSE\" vào menu xuất hiện khi bạn chọn văn bản trong bất kỳ ứng dụng nào. Sử dụng nó để hoàn thiện, rút ngắn hoặc sửa những gì bạn đang viết, hoặc để tóm tắt, giải thích và nghiên cứu những gì bạn đang đọc - với bất kỳ mô hình nào bạn đã chọn ở đây.",
       "description_unavailable": "Trên Android, OPEN-VERSE có thể xuất hiện trong menu hiển thị khi bạn chọn văn bản trong bất kỳ ứng dụng nào, để chỉnh sửa hoặc tóm tắt nó bằng mô hình bạn chọn. iOS không cung cấp hook này cho các ứng dụng.",
-      "assistant": "Trợ lý thiết bị"
+      "assistant": "Trợ lý thiết bị",
+      "ask_with_openverse": "\"Hỏi với OPEN-VERSE\"",
+      "ask_with_openverse_toggle": "Hỏi với OPEN-VERSE"
     },
     "assistant": {
       "page_title": "Trợ lý thiết bị",
@@ -430,7 +430,6 @@
     "could_not_start": "Không thể bắt đầu Hành động nhanh",
     "dismiss": "Bỏ qua",
     "setup_needed": "Kết thúc cài đặt OPEN-VERSE để sử dụng nó từ menu lựa chọn.",
-    "open_anythingllm": "Mở OPEN-VERSE",
     "select_model": "Chọn một mô hình ở trên để bắt đầu.",
     "copied_paste": "Đã sao chép - dán nó trên lựa chọn của bạn",
     "copy_and_close": "Sao chép & đóng",
@@ -440,13 +439,13 @@
       "edit_started": "Điều chỉnh văn bản thêm...",
       "summarize_new": "Hỏi bất cứ điều gì về văn bản này...",
       "summarize_started": "Hỏi thêm câu hỏi..."
-    }
+    },
+    "open_openverse": "Mở OPEN-VERSE"
   },
   "assistant": {
     "could_not_start": "Không thể khởi động trợ lý",
     "dismiss": "Bỏ qua",
     "setup_needed": "Hoàn thành việc thiết lập OPEN-VERSE để sử dụng nó như trợ lý của bạn.",
-    "open_anythingllm": "Mở OPEN-VERSE",
     "select_model": "Chọn một mô hình để bắt đầu.",
     "placeholder": "Hỏi OPEN-VERSE",
     "placeholder_followup": "Hỏi thêm...",
@@ -455,7 +454,8 @@
     "screen_disabled": "Bật \"Sử dụng ảnh chụp màn hình\" trong cài đặt trợ lý kỹ thuật số của Android để chia sẻ màn hình của bạn.",
     "screen_blocked": "Ứng dụng này không cho phép chụp ảnh màn hình.",
     "screen_unavailable": "Không thể chụp màn hình.",
-    "needs_vision": "Để chia sẻ màn hình, cần một mô hình có khả năng nhận diện hình ảnh. {{reason}}"
+    "needs_vision": "Để chia sẻ màn hình, cần một mô hình có khả năng nhận diện hình ảnh. {{reason}}",
+    "open_openverse": "Mở OPEN-VERSE"
   },
   "attachments": {
     "processing": "Đang xử lý...",
@@ -475,8 +475,8 @@
       "details_copied": "Đã sao chép chi tiết lỗi",
       "report_github": "Báo cáo trên GitHub",
       "something_went_wrong": "Có điều gì đó không đúng",
-      "reported_automatically": "Lỗi này đã được báo cáo cho Mintplex Labs một cách tự động.",
-      "telemetry_disabled": "Bạn đã tắt viễn cảm, vì vậy chúng tôi không tự động báo cáo lỗi này cho Mintplex Labs, bạn nên mở một vấn đề GitHub thay thế.",
+      "reported_automatically": "Lỗi này đã được báo cáo cho OPEN-VERSE một cách tự động.",
+      "telemetry_disabled": "Bạn đã tắt viễn cảm, vì vậy chúng tôi không tự động báo cáo lỗi này cho OPEN-VERSE, bạn nên mở một vấn đề GitHub thay thế.",
       "go_home": "Về nhà",
       "message_failed": "Tin nhắn này không thể hiển thị do lỗi.",
       "hide_details": "Ẩn chi tiết lỗi",
@@ -1027,31 +1027,6 @@
     "setup_failed_message": "Không thể thiết lập tải xuống mô hình HF: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "Chào mừng",
-      "description": "Một tác nhân AI sống trên điện thoại của bạn. Trò chuyện với tài liệu, tìm kiếm web và tích hợp vào ứng dụng của bạn.",
-      "get_started": "Bắt đầu",
-      "back_blocked": "Vui lòng tiếp tục quy trình bắt đầu để tiếp tục."
-    },
-    "model_selection": {
-      "title": "Bạn muốn sử dụng mô hình nào?",
-      "description": "Bạn có thể thay đổi nó sau, nhưng chọn cái phù hợp nhất với nhu cầu của bạn.",
-      "use_external": "Không muốn tải xuống mô hình? Sử dụng nhà cung cấp bên ngoài"
-    },
-    "external": {
-      "title": "Kết nối nhà cung cấp bên ngoài",
-      "description": "Sử dụng mô hình được lưu trữ ở nơi khác thay vì tải xuống một mô hình vào điện thoại của bạn. Bạn có thể thay đổi nó sau.",
-      "choose_provider": "Chọn Nhà cung cấp LLM",
-      "provider_settings": "Cài đặt nhà cung cấp",
-      "incomplete_setup": "Cài đặt nhà cung cấp không hoàn thành"
-    },
-    "download": {
-      "error_title": "Có lỗi xảy ra",
-      "error_message": "Lỗi tải xuống mô hình {{error}}",
-      "success_title": "Mô hình đã được tải xuống",
-      "success_message": "Mô hình đã được tải xuống thành công",
-      "url_must_be_gguf": "URL phải kết thúc bằng .gguf"
-    },
     "survey": {
       "title": "OPEN-VERSE có thể giúp bạn điều gì?",
       "description": "Chọn cái áp dụng nhất cho bạn.",
@@ -1075,6 +1050,25 @@
       "experience": "Trải nghiệm OPEN-VERSE",
       "setting_up": "Thiết lập không gian làm việc đầu tiên của bạn",
       "default_workspace_name": "Không gian làm việc của tôi"
+    },
+    "google_signin": {
+      "title": "Đăng nhập OPEN-VERSE",
+      "subtitle": "Đăng nhập bằng tài khoản Google để đồng bộ phiên, bộ nhớ và ngữ cảnh trên mọi thiết bị của bạn.",
+      "continue": "Tiếp tục với Google",
+      "hint": "Tài khoản Google giúp giữ các phiên của bạn luôn đồng bộ trên mọi thiết bị.",
+      "experimental_note": "Thử nghiệm: quá trình đăng nhập đang trong giai đoạn xem trước và có thể thay đổi hoặc ngừng hoạt động.",
+      "notice_title": "Đăng nhập OPEN-VERSE",
+      "notice_body": "OPEN-VERSE dùng tài khoản của bạn để đồng bộ phiên, bộ nhớ và ngữ cảnh trên các thiết bị. Bạn có thể đăng xuất bất cứ lúc nào.",
+      "notice_confirm": "Đã hiểu",
+      "signed_in_as": "Đăng nhập với tư cách {{email}}",
+      "your_account": "tài khoản của bạn",
+      "sync_active": "Đồng bộ đang bật",
+      "manage_account": "Quản lý tài khoản",
+      "sign_out": "Đăng xuất",
+      "sign_in_failed": "Không thể đăng nhập: {{error}}",
+      "sign_in_not_allowed": "Không được phép đăng nhập. Vui lòng thử lại và cấp quyền truy cập được yêu cầu.",
+      "account_not_eligible": "Không thể dùng tài khoản này để đăng nhập tại đây.",
+      "sign_in_denied": "Đăng nhập bị từ chối. Nếu quyền bắt buộc không khả dụng, tài khoản này không thể dùng tại đây."
     }
   },
   "workspace_settings": {
@@ -1140,38 +1134,8 @@
     }
   },
   "connect": {
-    "title": "Kết nối với OPEN-VERSE",
-    "scan_description": "Quét mã QR cho phiên bản OPEN-VERSE của bạn hoặc máy khách để đồng bộ dữ liệu của nó với thiết bị di động này để sử dụng AI khi đi lại!",
-    "previous_connections": "Kết nối trước đó",
     "verify": {
-      "title": "Xác minh kết nối",
-      "go_back": "Quay lại",
-      "registering": "Đang đăng ký thiết bị của bạn...",
-      "few_seconds": "Điều này có thể mất vài giây...",
-      "awaiting_approval": "Chờ phê duyệt...",
-      "approve_in_app": "Vui lòng phê duyệt thiết bị trong ứng dụng OPEN-VERSE...",
-      "collecting_data": "Đang thu thập dữ liệu phiên bản...",
-      "register_failed": "Không thể đăng ký thiết bị. Vui lòng thử lại.",
-      "register_failed_reason": "Không thể đăng ký thiết bị: {{reason}}",
-      "approval_failed": "Không thể đăng ký hoặc phê duyệt thiết bị. Vui lòng thử lại."
-    },
-    "import": {
-      "connection_expired": "Kết nối hiện tại của bạn với OPEN-VERSE Desktop đã hết hạn.",
-      "refresh_failed": "Không thể làm mới các không gian làm việc",
-      "go_home": "Trở về nhà",
-      "thread_count_other": "{{formatted}} luồng",
-      "chat_count_other": "{{formatted}} trò chuyện",
-      "sync": "Đồng bộ",
-      "synced": "Đã đồng bộ",
-      "sync_failed": "Thất bại",
-      "sync_workspace_failed": "Không thể đồng bộ không gian làm việc {{name}}",
-      "sync_workspace_too_large": null,
-      "workspaces": "Không gian làm việc",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "Không tìm thấy không gian làm việc",
-      "empty_body": "Tạo không gian làm việc trong OPEN-VERSE, sau đó kéo xuống để tải lại.",
-      "sync_explainer": "Sao chép đồng bộ hóa các cuộc trò chuyện và chủ đề trong không gian làm việc này. Đồng bộ hóa lại sẽ thay thế bản sao. Các cuộc trò chuyện trong chủ đề mặc định không được đồng bộ hóa."
+      "register_failed_reason": "Không thể đăng ký thiết bị: {{reason}}"
     }
   },
   "scheduled_jobs": {

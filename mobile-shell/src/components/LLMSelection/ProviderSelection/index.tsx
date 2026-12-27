@@ -6,7 +6,7 @@ import {
   TextInput,
 } from 'react-native';
 import { useState, useRef, useCallback, useMemo } from 'react';
-import { ISelection } from '@/screens/Onboarding/ModelSelection';
+import { ISelection } from '@/components/LLMSelection/types';
 import { X, MagnifyingGlass, CaretDown, Circle, CheckCircle } from 'phosphor-react-native';
 import { AVAILABLE_LLM_PROVIDERS, groupProvidersForPicker } from '@/utils/llmproviders';
 import {

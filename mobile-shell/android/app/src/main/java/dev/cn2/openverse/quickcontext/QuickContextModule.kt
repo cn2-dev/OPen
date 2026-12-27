@@ -45,7 +45,7 @@ class QuickContextModule(private val reactContext: ReactApplicationContext) : Re
     }
 
     /**
-     * Whether "Ask with AnythingLLM" is offered in other apps' text-selection toolbars. Read from the
+     * Whether "Ask with OPEN-VERSE" is offered in other apps' text-selection toolbars. Read from the
      * package manager rather than a stored preference: the component state is the single source of
      * truth and survives updates. The manifest default (no explicit state) counts as enabled.
      */

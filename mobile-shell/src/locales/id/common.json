@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "Alat Khusus",
-      "ask_with_anythingllm": "\"Tanya dengan OPEN-VERSE\"",
       "page_title": "Alat khusus",
       "added_toast": "Tanya dengan OPEN-VERSE ditambahkan ke menu pemilihan teks",
       "removed_toast": "Tanya dengan OPEN-VERSE dihapus dari menu pemilihan teks",
       "context_awareness": "Kesadaran konteks",
-      "ask_with_anythingllm_toggle": "Tanya dengan OPEN-VERSE",
       "android_only": "Hanya Android",
       "description_available": "Menambahkan \"Tanya dengan OPEN-VERSE\" ke menu yang muncul saat Anda memilih teks di aplikasi apa pun. Gunakan untuk menyempurnakan, memendekkan, atau memperbaiki apa yang Anda tulis, atau untuk merangkum, menjelaskan, dan meneliti apa yang Anda baca - dengan model apa pun yang Anda pilih di sini.",
       "description_unavailable": "Di Android, OPEN-VERSE dapat muncul di menu yang ditampilkan saat Anda memilih teks di aplikasi apa pun, untuk mengedit atau merangkumnya dengan model pilihan Anda. iOS tidak menawarkan aplikasi hook ini.",
-      "assistant": "Bantuan Perangkat"
+      "assistant": "Bantuan Perangkat",
+      "ask_with_openverse": "\"Tanya dengan OPEN-VERSE\"",
+      "ask_with_openverse_toggle": "Tanya dengan OPEN-VERSE"
     },
     "assistant": {
       "page_title": "Bantuan Perangkat",
@@ -430,7 +430,6 @@
     "could_not_start": "Tidak dapat memulai Tindakan Cepat",
     "dismiss": "Tutup",
     "setup_needed": "Selesaikan pengaturan OPEN-VERSE untuk menggunakannya dari menu pemilihan.",
-    "open_anythingllm": "Buka OPEN-VERSE",
     "select_model": "Pilih model di atas untuk memulai.",
     "copied_paste": "Tersalin - tempel di atas pilihan Anda",
     "copy_and_close": "Salin & tutup",
@@ -440,13 +439,13 @@
       "edit_started": "Sesuaikan teks lebih lanjut…",
       "summarize_new": "Tanyakan apa pun tentang teks ini…",
       "summarize_started": "Tanyakan lebih banyak pertanyaan…"
-    }
+    },
+    "open_openverse": "Buka OPEN-VERSE"
   },
   "assistant": {
     "could_not_start": "Tidak dapat memulai asisten",
     "dismiss": "Tutup",
     "setup_needed": "Selesaikan pengaturan OPEN-VERSE agar dapat menggunakannya sebagai asisten Anda.",
-    "open_anythingllm": "Buka OPEN-VERSE",
     "select_model": "Pilih model di atas untuk memulai.",
     "placeholder": "Ajukan pertanyaan OPEN-VERSE",
     "placeholder_followup": "Ajukan pertanyaan lanjutan…",
@@ -455,7 +454,8 @@
     "screen_disabled": "Aktifkan \"Gunakan tangkapan layar\" di pengaturan asisten digital Android untuk membagikan layar Anda.",
     "screen_blocked": "Aplikasi ini tidak mengizinkan pembuatan tangkapan layar.",
     "screen_unavailable": "Tidak dapat mengambil tangkapan layar.",
-    "needs_vision": "Berbagi layar membutuhkan model yang dapat melihat gambar. {{reason}}"
+    "needs_vision": "Berbagi layar membutuhkan model yang dapat melihat gambar. {{reason}}",
+    "open_openverse": "Buka OPEN-VERSE"
   },
   "attachments": {
     "processing": "Memproses…",
@@ -475,8 +475,8 @@
       "details_copied": "Detail error disalin",
       "report_github": "Laporkan di GitHub",
       "something_went_wrong": "Ada yang salah",
-      "reported_automatically": "Error ini dilaporkan ke Mintplex Labs secara otomatis.",
-      "telemetry_disabled": "Anda telah menonaktifkan telemetri, jadi kami tidak melaporkan error ini secara otomatis ke Mintplex Labs, Anda sebaiknya membuka masalah GitHub.",
+      "reported_automatically": "Error ini dilaporkan ke OPEN-VERSE secara otomatis.",
+      "telemetry_disabled": "Anda telah menonaktifkan telemetri, jadi kami tidak melaporkan error ini secara otomatis ke OPEN-VERSE, Anda sebaiknya membuka masalah GitHub.",
       "go_home": "Pergi ke Beranda",
       "message_failed": "Pesan ini tidak dapat ditampilkan karena error.",
       "hide_details": "Sembunyikan detail error",
@@ -1027,31 +1027,6 @@
     "setup_failed_message": "Gagal mengatur unduhan model HF: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "Selamat Datang",
-      "description": "Agen AI yang tinggal di ponsel Anda. Obrolan dengan dokumen, cari web, dan integrasikan ke dalam aplikasi Anda.",
-      "get_started": "Memulai",
-      "back_blocked": "Silakan lanjutkan melalui alur onboarding untuk melanjutkan."
-    },
-    "model_selection": {
-      "title": "Model apa yang ingin Anda gunakan?",
-      "description": "Anda dapat mengubah ini nanti, tetapi pilih yang paling sesuai dengan kebutuhan Anda.",
-      "use_external": "Tidak ingin mengunduh model? Gunakan penyedia eksternal"
-    },
-    "external": {
-      "title": "Hubungkan penyedia eksternal",
-      "description": "Gunakan model yang dihosting di tempat lain alih-alih mengunduh satu ke ponsel Anda. Anda dapat mengubah ini nanti.",
-      "choose_provider": "Pilih Penyedia LLM",
-      "provider_settings": "Pengaturan Penyedia",
-      "incomplete_setup": "Pengaturan penyedia tidak lengkap"
-    },
-    "download": {
-      "error_title": "Terjadi kesalahan",
-      "error_message": "Error mengunduh model {{error}}",
-      "success_title": "Model diunduh",
-      "success_message": "Model telah berhasil diunduh",
-      "url_must_be_gguf": "URL harus diakhiri dengan .gguf"
-    },
     "survey": {
       "title": "Apa yang dapat dibantu OPEN-VERSE?",
       "description": "Pilih yang paling berlaku untuk Anda.",
@@ -1075,6 +1050,25 @@
       "experience": "Alami OPEN-VERSE",
       "setting_up": "Menyiapkan ruang kerja pertama Anda",
       "default_workspace_name": "Ruang Kerja Saya"
+    },
+    "google_signin": {
+      "title": "Masuk ke OPEN-VERSE",
+      "subtitle": "Masuk dengan akun Google Anda untuk menyinkronkan sesi, memori, dan konteks di semua perangkat Anda.",
+      "continue": "Lanjutkan dengan Google",
+      "hint": "Akun Google Anda menjaga sesi Anda tetap tersinkron di semua perangkat.",
+      "experimental_note": "Eksperimental: proses masuk masih dalam pratinjau dan dapat berubah atau berhenti berfungsi.",
+      "notice_title": "Masuk ke OPEN-VERSE",
+      "notice_body": "OPEN-VERSE menggunakan akun Anda untuk menyinkronkan sesi, memori, dan konteks di perangkat Anda. Anda dapat keluar kapan saja.",
+      "notice_confirm": "Mengerti",
+      "signed_in_as": "Masuk sebagai {{email}}",
+      "your_account": "akun Anda",
+      "sync_active": "Sinkronisasi aktif",
+      "manage_account": "Kelola akun",
+      "sign_out": "Keluar",
+      "sign_in_failed": "Tidak dapat masuk: {{error}}",
+      "sign_in_not_allowed": "Proses masuk tidak diizinkan. Silakan coba lagi dan setujui akses yang diminta.",
+      "account_not_eligible": "Akun ini tidak dapat digunakan untuk masuk di sini.",
+      "sign_in_denied": "Proses masuk ditolak. Jika izin yang diperlukan tidak tersedia, akun ini tidak dapat digunakan di sini."
     }
   },
   "workspace_settings": {
@@ -1140,38 +1134,8 @@
     }
   },
   "connect": {
-    "title": "Terhubung ke OPEN-VERSE",
-    "scan_description": "Pindai kode QR untuk instans atau klien OPEN-VERSE Anda untuk menyinkronkan datanya ke perangkat mobile ini untuk AI saat bepergian!",
-    "previous_connections": "Koneksi Sebelumnya",
     "verify": {
-      "title": "Verifikasi Koneksi",
-      "go_back": "Kembali",
-      "registering": "Mendaftarkan perangkat Anda...",
-      "few_seconds": "Ini mungkin memakan waktu beberapa detik...",
-      "awaiting_approval": "Menunggu persetujuan...",
-      "approve_in_app": "Silakan setujui perangkat di aplikasi OPEN-VERSE...",
-      "collecting_data": "Mengumpulkan data instans...",
-      "register_failed": "Gagal mendaftarkan perangkat. Silakan coba lagi.",
-      "register_failed_reason": "Gagal mendaftarkan perangkat: {{reason}}",
-      "approval_failed": "Gagal mendaftarkan atau menyetujui perangkat. Silakan coba lagi."
-    },
-    "import": {
-      "connection_expired": "Koneksi Anda yang ada ke OPEN-VERSE Desktop telah kadaluarsa.",
-      "refresh_failed": "Gagal menyegarkan ruang kerja",
-      "go_home": "Kembali ke beranda",
-      "thread_count_other": "{{formatted}} Thread",
-      "chat_count_other": "{{formatted}} Obrolan",
-      "sync": "Sinkronkan",
-      "synced": "Tersinkronkan",
-      "sync_failed": "Gagal",
-      "sync_workspace_failed": "Gagal menyinkronkan ruang kerja {{name}}",
-      "sync_workspace_too_large": null,
-      "workspaces": "Ruang Kerja",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Server",
-      "empty_title": "Tidak ada ruang kerja yang ditemukan",
-      "empty_body": "Buat ruang kerja di OPEN-VERSE, lalu tarik ke bawah untuk memperbarui.",
-      "sync_explainer": "Sinkronisasi menyalin semua percakapan dan obrolan dari ruang kerja ke perangkat ini. Sinkronisasi ulang akan mengganti salinan tersebut. Percakapan di thread default tidak disinkronkan."
+      "register_failed_reason": "Gagal mendaftarkan perangkat: {{reason}}"
     }
   },
   "scheduled_jobs": {

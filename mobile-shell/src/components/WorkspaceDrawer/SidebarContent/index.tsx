@@ -4,7 +4,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   DrawerContentScrollView,
 } from '@react-navigation/drawer';
-import { ClockCountdown, Gear, QrCode } from 'phosphor-react-native';
+import { ClockCountdown, Gear } from 'phosphor-react-native';
 import useUnreadScheduledJobRuns from '@/hooks/useUnreadScheduledJobRuns';
 import WorkspaceItem from './WorkspaceItem';
 import useWorkspaces from '@/hooks/useWorkspaces';
@@ -44,17 +44,6 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
       index: 0,
       // @ts-ignore
       routes: [{ name: PATHS.user_settings }],
-    });
-  }
-
-  const goToWorkspaceImportStart = () => {
-    uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, {
-      path: PATHS.connect_to_instance,
-    });
-    navigation.reset({
-      index: 0,
-      // @ts-ignore
-      routes: [{ name: PATHS.connect_to_instance }],
     });
   }
 
@@ -135,9 +124,6 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
           <View style={{ paddingVertical: 16, height: 80, paddingHorizontal: 8, gap: 16 }} className='flex flex-row justify-between items-center border-t border-[--hex-gray-8]'>
             <TouchableOpacity activeOpacity={0.8} onPress={openNewWorkspaceModal} className='flex flex-1 flex-row items-center justify-center bg-white/10 rounded-lg py-[11px]'>
               <Text className='text-lg text-white'>{t('drawer.new_workspace')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={goToWorkspaceImportStart} activeOpacity={0.8} style={{ height: '100%', width: 42 }} className='flex items-center justify-center bg-white/10 rounded-lg p-[11px]'>
-              <QrCode size={30} color='#FFF' />
             </TouchableOpacity>
           </View>
         </View>

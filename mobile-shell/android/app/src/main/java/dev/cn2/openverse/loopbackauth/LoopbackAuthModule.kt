@@ -206,7 +206,7 @@ class LoopbackAuthModule(private val reactContext: ReactApplicationContext) :
         private const val TAG = "LoopbackAuth"
         private const val PORT_PLACEHOLDER = "__LOOPBACK_PORT__"
         private const val CANCEL_GRACE_MS = 1_500L
-        private const val RETURN_URL = "anythingllm://sign-in-complete"
+        private const val RETURN_URL = "openverse://sign-in-complete"
 
         private fun callbackPage(failed: Boolean): String {
             val title = if (failed) "Sign in was not completed" else "You're signed in"

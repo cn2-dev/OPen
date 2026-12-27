@@ -10,8 +10,8 @@ import com.facebook.react.ReactActivityDelegate
 import java.lang.ref.WeakReference
 
 /**
- * "Quick Actions": the "Ask with AnythingLLM" entry in the text-selection toolbar of any app
- * (ACTION_PROCESS_TEXT) - edit or summarize the highlighted text. Renders the `AnythingLLMQuickContext`
+ * "Quick Actions": the "Ask with OPEN-VERSE" entry in the text-selection toolbar of any app
+ * (ACTION_PROCESS_TEXT) - edit or summarize the highlighted text. Renders the `OpenVerseQuickContext`
  * React root as a card over the calling app - the activity is translucent (see QuickContextTheme) and
  * lives in its own task so the main app is never pulled to the front.
  *
@@ -22,7 +22,7 @@ import java.lang.ref.WeakReference
 class QuickContextActivity : ReactActivity() {
 
     companion object {
-        const val COMPONENT_NAME = "AnythingLLMQuickContext"
+        const val COMPONENT_NAME = "OpenVerseQuickContext"
         /** The card currently on screen, for QuickContextModule. */
         var current: WeakReference<QuickContextActivity>? = null
     }

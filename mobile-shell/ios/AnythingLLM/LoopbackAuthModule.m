@@ -18,7 +18,7 @@
  */
 
 static NSString *const kPortPlaceholder = @"__LOOPBACK_PORT__";
-static NSString *const kReturnURL = @"anythingllm://sign-in-complete";
+static NSString *const kReturnURL = @"openverse://sign-in-complete";
 
 @interface LoopbackAuthModule () <ASWebAuthenticationPresentationContextProviding>
 @property (nonatomic, strong) ASWebAuthenticationSession *authSession;
@@ -100,7 +100,7 @@ RCT_EXPORT_METHOD(authorize:(NSString *)url
     __weak LoopbackAuthModule *weakSelf = self;
     ASWebAuthenticationSession *session =
       [[ASWebAuthenticationSession alloc] initWithURL:[NSURL URLWithString:authURL]
-                                    callbackURLScheme:@"anythingllm"
+                                    callbackURLScheme:@"openverse"
                                     completionHandler:^(NSURL *callbackURL, NSError *error) {
         // The loopback listener settles a successful sign-in (and cancels this session first), so
         // reaching here with the flow still open means the user closed the sheet.

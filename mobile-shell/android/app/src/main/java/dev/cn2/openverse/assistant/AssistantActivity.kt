@@ -13,7 +13,7 @@ import com.facebook.react.ReactActivityDelegate
 import java.lang.ref.WeakReference
 
 /**
- * The assistant overlay: the `AnythingLLMAssistant` React root drawn over the app the user invoked
+ * The assistant overlay: the `OpenVerseAssistant` React root drawn over the app the user invoked
  * the assistant from, over a dim and the color wash (AssistantGlowView). Translucent, in its own task and
  * out of recents, like the Quick Actions card - and like it, it shares the app's ReactHost, so it runs
  * in the main app's JS runtime with the same loaded on-device model.
@@ -23,7 +23,7 @@ import java.lang.ref.WeakReference
 class AssistantActivity : ReactActivity() {
 
     companion object {
-        const val COMPONENT_NAME = "AnythingLLMAssistant"
+        const val COMPONENT_NAME = "OpenVerseAssistant"
         const val EXTRA_INVOCATION = "invocation"
         /** Dim under the color wash, like Circle to Search - the app underneath stays readable, it is what the user is asking about. */
         private val SCRIM = Color.argb(90, 0, 0, 0)

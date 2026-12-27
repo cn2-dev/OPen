@@ -14,7 +14,16 @@ export default function OnboardingWelcome() {
 
   return (
     <React.Fragment>
-      <SafeView scrollable={false} containerClassNames="flex-1 bg-[#060a14]" safeAreaStyle={{ backgroundColor: '#060a14' }}>
+      {/* `applyInsets={false}` is what makes this edge-to-edge: SafeView's
+          default adds `p-4` all round, which boxed the splash in with a padded
+          square. WelcomeScreen applies the safe-area insets itself, so it owns
+          the padding and the background runs the full 100dvh. */}
+      <SafeView
+        scrollable={false}
+        applyInsets={false}
+        containerClassNames="flex-1 bg-[#060a14]"
+        safeAreaStyle={{ backgroundColor: '#060a14' }}
+      >
         <WelcomeScreen onGetStarted={handleGetStarted} />
       </SafeView>
     </React.Fragment>

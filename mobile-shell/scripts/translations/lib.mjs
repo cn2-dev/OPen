@@ -18,7 +18,7 @@ export const LANGUAGES = JSON.parse(
 export const BRAND_WORDS = JSON.parse(
   fs.readFileSync(path.join(__dirname, "brandWords.json"), "utf8"),
 )
-  // Longest first so "AnythingLLM Desktop" is protected before "AnythingLLM".
+  // Longest first so "OPEN-VERSE Desktop" is protected before "OPEN-VERSE".
   .sort((a, b) => b.length - a.length);
 
 export const PLURAL_SUFFIXES = ["zero", "one", "two", "few", "many", "other"];

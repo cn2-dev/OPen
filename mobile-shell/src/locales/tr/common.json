@@ -77,16 +77,16 @@
     },
     "special_tools": {
       "title": "Özel Araçlar",
-      "ask_with_anythingllm": "\"OPEN-VERSE ile Sor\"",
       "page_title": "Özel araçlar",
       "added_toast": "OPEN-VERSE ile Sor, metin seçimi menülerine eklendi",
       "removed_toast": "OPEN-VERSE ile Sor, metin seçimi menülerinden kaldırıldı",
       "context_awareness": "İçerik Farkındalığı",
-      "ask_with_anythingllm_toggle": "OPEN-VERSE ile Sor",
       "android_only": "Yalnızca Android",
       "description_available": "Herhangi bir uygulamada metni seçtiğinizde görünen menüye \"OPEN-VERSE ile Sor\" öğesini ekler. Yazdığınız şeyi cilalayabilir, kısaltabilir veya düzeltebilir, ya da buraya seçtiğiniz modeldi kullanarak okuduğunuz şeyi özetleyebilir, açıklayabilir ve araştırabilirsiniz.",
       "description_unavailable": "Android'de OPEN-VERSE, herhangi bir uygulamada metin seçtiğinizde gösterilen menüde görünebilir ve seçtiğiniz modeldi onu düzenlemek veya özetlemek için kullanabilirsiniz. iOS uygulamalar için bu hook sunmuyor.",
-      "assistant": "Cihaz Yardımcı"
+      "assistant": "Cihaz Yardımcı",
+      "ask_with_openverse": "\"OPEN-VERSE ile Sor\"",
+      "ask_with_openverse_toggle": "OPEN-VERSE ile Sor"
     },
     "assistant": {
       "page_title": "Cihaz Yardımcı",
@@ -443,7 +443,6 @@
     "could_not_start": "Hızlı Eylemler başlatılamadı",
     "dismiss": "Kapat",
     "setup_needed": "OPEN-VERSE'i seçim menüsünde kullanmak için kurulumunu tamamlayın.",
-    "open_anythingllm": "OPEN-VERSE'i Aç",
     "select_model": "Başlamak için yukarıda bir model seçin.",
     "copied_paste": "Kopyalandı - seçiminizin üzerine yapıştırın",
     "copy_and_close": "Kopyala ve kapat",
@@ -453,13 +452,13 @@
       "edit_started": "Metni daha da düzenleyin…",
       "summarize_new": "Bu metin hakkında herhangi bir şey sorun…",
       "summarize_started": "Daha fazla soru sorun…"
-    }
+    },
+    "open_openverse": "OPEN-VERSE'i Aç"
   },
   "assistant": {
     "could_not_start": "Yardımcı başlatılamadı",
     "dismiss": "İptal et",
     "setup_needed": "OPEN-VERSE'ı ayarlama işlemini tamamlayın ve onu asistanınız olarak kullanın.",
-    "open_anythingllm": "OPEN-VERSE'i aç",
     "select_model": "Başlamak için yukarıdaki bir modeli seçin.",
     "placeholder": "Soruyu gönderin OPEN-VERSE",
     "placeholder_followup": "Daha fazla bilgi için…",
@@ -468,7 +467,8 @@
     "screen_disabled": "Ekranınızı paylaşmak için Android dijital asistan ayarlarında \"Ekran görüntüsünü kullan\" seçeneğini açın.",
     "screen_blocked": "Bu uygulama ekran görüntüsü çekmeyi engelliyor.",
     "screen_unavailable": "Ekranı yakalamada sorun.",
-    "needs_vision": "Ekranınızı paylaşmak için, görüntüleri görüntüleyebilen bir model gereklidir. {{reason}}"
+    "needs_vision": "Ekranınızı paylaşmak için, görüntüleri görüntüleyebilen bir model gereklidir. {{reason}}",
+    "open_openverse": "OPEN-VERSE'i aç"
   },
   "attachments": {
     "processing": "İşleniyor…",
@@ -489,8 +489,8 @@
       "details_copied": "Hata detayları kopyalandı",
       "report_github": "GitHub'da Bildir",
       "something_went_wrong": "Bir şeyler yanlış gitti",
-      "reported_automatically": "Bu hata Mintplex Labs'a otomatik olarak bildirildi.",
-      "telemetry_disabled": "Telemetri devre dışı bırakılmış olması nedeniyle, bu hatayı Mintplex Labs'a otomatik olarak bildirmedik, bunun yerine bir GitHub sorunu açmalısınız.",
+      "reported_automatically": "Bu hata OPEN-VERSE'e otomatik olarak bildirildi.",
+      "telemetry_disabled": "Telemetri devre dışı bırakılmış olması nedeniyle, bu hatayı OPEN-VERSE'e otomatik olarak bildirmedik, bunun yerine bir GitHub sorunu açmalısınız.",
       "go_home": "Evime Dön",
       "message_failed": "Bu mesaj bir hata nedeniyle gösterilemedi.",
       "hide_details": "Hata detaylarını gizle",
@@ -1068,31 +1068,6 @@
     "setup_failed_message": "HF model indirme işlemi başarısız: {{error}}"
   },
   "onboarding": {
-    "welcome": {
-      "title": "Hoş geldiniz",
-      "description": "Telefonunuzda çalışan, belgelerle sohbet edebilen, internette arama yapabilen ve uygulamalarınızla entegre olabilen bir yapay zeka asistanı.",
-      "get_started": "Başla",
-      "back_blocked": "Devam etmek için lütfen kurulum sürecini tamamlayın."
-    },
-    "model_selection": {
-      "title": "Hangi modeli kullanmak istersiniz?",
-      "description": "Bu ayarı daha sonra değiştirebilirsiniz, ancak ihtiyaçlarınıza en uygun olanı seçin.",
-      "use_external": "Model indirmek istemiyor musunuz? Harici bir sağlayıcı kullanın."
-    },
-    "external": {
-      "title": "Dış bir sağlayıcıyı bağla",
-      "description": "Telefonunuza indirmek yerine, başka bir yerde barındırılan bir modeli kullanın. Bu ayarı daha sonra değiştirebilirsiniz.",
-      "choose_provider": "Bir LLM sağlayıcısı seçin",
-      "provider_settings": "Sağlayıcı Ayarları",
-      "incomplete_setup": "Sağlayıcı kurulumu eksik"
-    },
-    "download": {
-      "error_title": "Bir hata oluştu",
-      "error_message": "Model {{error}} indirme hatası",
-      "success_title": "Model indirildi",
-      "success_message": "Model başarıyla indirildi",
-      "url_must_be_gguf": "URL'ün \".gguf\" ile bitmesi gerekir."
-    },
     "survey": {
       "title": "OPEN-VERSE size nasıl yardımcı olabilir?",
       "description": "Size en uygun olanı seçin.",
@@ -1116,6 +1091,25 @@
       "experience": "Deneyin OPEN-VERSE",
       "setting_up": "İlk çalışma alanınızı oluşturma",
       "default_workspace_name": "Çalışma Alanım"
+    },
+    "google_signin": {
+      "title": "OPEN-VERSE'e giriş yap",
+      "subtitle": "Oturumları, belleği ve bağlamı tüm cihazlarınızda senkronize etmek için Google hesabınızla giriş yapın.",
+      "continue": "Google ile devam et",
+      "hint": "Google hesabınız oturumlarınızı tüm cihazlarınızda senkronize tutar.",
+      "experimental_note": "Deneysel: Giriş önizleme aşamasındadır; değişebilir veya çalışmayı durdurabilir.",
+      "notice_title": "OPEN-VERSE'e giriş yap",
+      "notice_body": "OPEN-VERSE, oturumları, belleği ve bağlamı cihazlarınız arasında senkronize etmek için hesabınızı kullanır. İstediğiniz zaman çıkış yapabilirsiniz.",
+      "notice_confirm": "Anladım",
+      "signed_in_as": "{{email}} olarak giriş yapıldı",
+      "your_account": "hesabınız",
+      "sync_active": "Senkronizasyon açık",
+      "manage_account": "Hesabı yönet",
+      "sign_out": "Çıkış yap",
+      "sign_in_failed": "Giriş yapılamadı: {{error}}",
+      "sign_in_not_allowed": "Girişe izin verilmedi. Lütfen tekrar deneyin ve istenen erişimi onaylayın.",
+      "account_not_eligible": "Bu hesap burada giriş yapmak için kullanılamaz.",
+      "sign_in_denied": "Giriş reddedildi. Gerekli bir izin yoksa bu hesap burada kullanılamaz."
     }
   },
   "workspace_settings": {
@@ -1181,40 +1175,8 @@
     }
   },
   "connect": {
-    "title": "OPEN-VERSE ile bağlantı kur",
-    "scan_description": "OPEN-VERSE örneğinizin veya istemcinizin QR kodunu tarayarak, AI'ınızı mobil cihazınızda kullanmak için verilerini senkronize edin!",
-    "previous_connections": "Önceki Sohbetler",
     "verify": {
-      "title": "Bağlantıyı doğrula",
-      "go_back": "Geri dön",
-      "registering": "Cihazınızı kaydettiniz...",
-      "few_seconds": "Bu işlem birkaç saniye sürebilir...",
-      "awaiting_approval": "Onay bekleniyor...",
-      "approve_in_app": "Lütfen OPEN-VERSE uygulamasında cihazı onaylayın...",
-      "collecting_data": "Verileri toplama...",
-      "register_failed": "Cihazın kaydı başarısız oldu. Lütfen tekrar deneyin.",
-      "register_failed_reason": "Cihazın kaydı başarısız: {{reason}}",
-      "approval_failed": "Cihazın kaydı veya doğrulanması başarısız oldu. Lütfen tekrar deneyin."
-    },
-    "import": {
-      "connection_expired": "Mevcut OPEN-VERSE Desktop bağlantınızın süresi doldu.",
-      "refresh_failed": "Çalışma alanlarını yenileme başarısız oldu",
-      "go_home": "Ana sayfaya dön",
-      "thread_count_one": "{{formatted}} Konu",
-      "thread_count_other": "{{formatted}} Konular",
-      "chat_count_one": "{{formatted}} Sohbet",
-      "chat_count_other": "{{formatted}} Sohbetler",
-      "sync": "Senkronize et",
-      "synced": "Senkronize",
-      "sync_failed": "Başarısız",
-      "sync_workspace_failed": "Çalışma alanı senkronizasyonu başarısız {{name}}",
-      "sync_workspace_too_large": null,
-      "workspaces": "Çalışma Alanları",
-      "platform_desktop": "OPEN-VERSE Desktop",
-      "platform_server": "OPEN-VERSE Sunucu",
-      "empty_title": "Hiçbir çalışma alanı bulunamadı",
-      "empty_body": "OPEN-VERSE'de bir çalışma alanı oluşturun, ardından yenilemek için aşağı çekin.",
-      "sync_explainer": "Senkronlama, bu cihazdaki çalışma alanının tüm sohbetlerini ve mesajlarını kopyalar. Tekrar senkronlama, bu kopyayı günceller. Varsayılan sohbetler senkronlanmaz."
+      "register_failed_reason": "Cihazın kaydı başarısız: {{reason}}"
     }
   },
   "scheduled_jobs": {
