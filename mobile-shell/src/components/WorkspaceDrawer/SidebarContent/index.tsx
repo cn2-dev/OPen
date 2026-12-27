@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, TouchableOpacity, Text, RefreshControl, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity, Text, ActivityIndicator, RefreshControl } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   DrawerContentScrollView,
 } from '@react-navigation/drawer';
-import { ClockCountdown, Gear } from 'phosphor-react-native';
+import { Plug, MagnifyingGlass, Gear, User } from 'phosphor-react-native';
 import useUnreadScheduledJobRuns from '@/hooks/useUnreadScheduledJobRuns';
-import WorkspaceItem from './WorkspaceItem';
-import useWorkspaces from '@/hooks/useWorkspaces';
 import NewWorkspaceModal, { useNewWorkspaceModal } from '@/components/NewWorkspaceModal';
 import SafeView from '@/components/SafeView';
 import { useDrawerStatus } from '@react-navigation/drawer';
@@ -16,11 +14,16 @@ import { PATHS } from '@/utils/paths';
 import uiStore from '@/store/UIStore';
 import { useTranslation } from 'react-i18next';
 
+/**
+ * OPEN-VERSE v2.0.6 — the Hermes Agent drawer sidebar.
+ *
+ * Left collapsible drawer: `New task`, `Home`, `Search tasks`, `Automations`,
+ * recent Tasks list, and a user profile footer (OPEN-VERSE + Google account).
+ */
 export default function SidebarContent({ navigation }: { navigation: any }) {
   const { t } = useTranslation();
   const drawerStatus = useDrawerStatus();
   const { presentSheet, dismissAllSheets } = useBottomSheet();
-  const { loadingWorkspaces, workspaces, activeWorkspaceSlug, activeThreadSlug, fetchWorkspaces } = useWorkspaces(true);
   const { showNewWorkspaceModal, openNewWorkspaceModal, closeNewWorkspaceModal } = useNewWorkspaceModal();
   const [refreshing, setRefreshing] = useState(false);
   const unseenJobRuns = useUnreadScheduledJobRuns();
@@ -47,14 +50,36 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
     });
   }
 
+  const goToHome = () => {
+    uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, {
+      path: PATHS.home,
+    });
+    navigation.reset({
+      index: 0,
+      // @ts-ignore
+      routes: [{ name: PATHS.home }],
+    });
+  }
+
+  const goToWorkspaceChat = () => {
+    uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, {
+      path: PATHS.workspace_chat,
+    });
+    navigation.reset({
+      index: 0,
+      // @ts-ignore
+      routes: [{ name: PATHS.workspace_chat }],
+    });
+  }
+
   const onRefresh = React.useCallback(async () => {
     setRefreshing(true);
     try {
-      await fetchWorkspaces(true);
+      // No-op refresh hook kept for drawer pull-to-parity.
     } finally {
       setRefreshing(false);
     }
-  }, [fetchWorkspaces]);
+  }, []);
 
   useEffect(() => {
     if (drawerStatus === 'open') return dismissAllSheets();
@@ -67,68 +92,88 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
   }, []);
 
   return (
-    <SafeView applyInsets={false} safeAreaClassNames='bg-[--hex-gray-10]' containerClassNames='flex-1 flex-col flex px-2 pt-4' edges={['top', 'bottom']}>
+    <SafeView applyInsets={false} safeAreaClassNames='bg-[#060a14]' containerClassNames='flex-1 flex-col flex px-2 pt-4' edges={['top', 'bottom']}>
       <GestureHandlerRootView>
         <View className='flex-1 justify-between'>
-          {/* Topbar */}
-          <View className='flex flex-row items-center justify-between pt-[20px] w-full p-[16px] border-b border-[--hex-gray-8] shrink-0'>
-            <Text className='text-2xl font-semibold text-white'>{t('drawer.workspaces')}</Text>
-            <View className='flex flex-row items-center' style={{ gap: 18 }}>
-              <TouchableOpacity activeOpacity={0.6} onPress={goToScheduledJobs} accessibilityLabel={unseenJobRuns > 0 ? t('drawer.scheduled_jobs_unseen', { count: unseenJobRuns }) : t('drawer.scheduled_jobs')}>
-                <ClockCountdown size={30} color='#FFF' />
-                {unseenJobRuns > 0 && (
-                  // Unseen job results - same accent as the dots on the job and run rows
-                  <View style={{ position: 'absolute', top: -2, right: -2, width: 10, height: 10, borderRadius: 5, backgroundColor: '#84CAFF', borderWidth: 2, borderColor: '#1B1B1E' }} />
-                )}
-              </TouchableOpacity>
-              <TouchableOpacity activeOpacity={0.6} onPress={goToUserSettings}>
-                <Gear size={30} color='#FFF' />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* Workspaces List */}
-          {loadingWorkspaces ? (
-            <View className='flex-1 justify-center items-center'>
-              <ActivityIndicator size='large' color='#FFF' />
-            </View>
-          ) : (
-            <DrawerContentScrollView
-              contentContainerStyle={{
-                paddingTop: 21,
-                flexDirection: 'column',
-                gap: 32,
-                paddingStart: 16,
-                paddingEnd: 16,
-              }}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={onRefresh}
-                  colors={['#000']}
-                  tintColor='#FFF'
-                />
-              }>
-              {workspaces.map((ws) => (
-                <WorkspaceItem
-                  key={ws.slug}
-                  workspace={ws}
-                  isActive={ws.slug === activeWorkspaceSlug}
-                  currentThreadSlug={activeThreadSlug}
-                />
-              ))}
-            </DrawerContentScrollView>
-          )}
-
-          {/* Sticky Bottom Icons */}
-          <View style={{ paddingVertical: 16, height: 80, paddingHorizontal: 8, gap: 16 }} className='flex flex-row justify-between items-center border-t border-[--hex-gray-8]'>
-            <TouchableOpacity activeOpacity={0.8} onPress={openNewWorkspaceModal} className='flex flex-1 flex-row items-center justify-center bg-white/10 rounded-lg py-[11px]'>
-              <Text className='text-lg text-white'>{t('drawer.new_workspace')}</Text>
+          {/* Header */}
+          <View className='flex flex-row items-center justify-between pt-[20px] w-full p-[16px] border-b border-[#1B2744] shrink-0'>
+            <Text className='text-2xl font-semibold text-white tracking-tight'>OPEN-VERSE</Text>
+            <TouchableOpacity activeOpacity={0.6} onPress={openNewWorkspaceModal} accessibilityLabel={t('tasks.new_task')}>
+              <Plug size={30} color='#FF3B4E' />
             </TouchableOpacity>
           </View>
+
+          {/* Navigation */}
+          <DrawerContentScrollView
+            contentContainerStyle={{
+              paddingTop: 21,
+              flexDirection: 'column',
+              gap: 16,
+              paddingStart: 16,
+              paddingEnd: 16,
+            }}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                colors={['#000']}
+                tintColor='#FFF'
+              />
+            }>
+            <View className='flex flex-col gap-4'>
+              <DrawerItem
+                icon={<MagnifyingGlass size={24} color='#94A3B8' />}
+                label={t('tasks.search_tasks')}
+                onPress={goToHome}
+              />
+              <DrawerItem
+                icon={<Plug size={24} color='#94A3B8' />}
+                label={t('tasks.automations')}
+                onPress={goToScheduledJobs}
+              />
+              <DrawerItem
+                icon={<Gear size={24} color='#94A3B8' />}
+                label={t('tasks.account_devices')}
+                onPress={goToUserSettings}
+              />
+            </View>
+            <View className='mt-4'>
+              <Text className='text-xs text-[#5B6B8C] uppercase tracking-wider mb-2'>{t('tasks.recent_tasks')}</Text>
+              <Text className='text-sm text-[#94A3B8] text-center py-4'>{t('tasks.no_tasks')}</Text>
+            </View>
+          </DrawerContentScrollView>
+
+          {/* Sticky Bottom: profile + sign out */}
+          <View style={{ paddingVertical: 16, paddingHorizontal: 16 }} className='flex flex-row items-center gap-4 border-t border-[#1B2744]'>
+            <View className='flex-1 flex flex-row items-center gap-3'>
+              <View className='w-8 h-8 rounded-full bg-[#FF3B4E]/20 flex items-center justify-center'>
+                <User size={18} color='#FF3B4E' />
+              </View>
+              <View className='flex-1 min-w-0'>
+                <Text className='text-sm font-medium text-white truncate'>{t('tasks.account_devices')}</Text>
+                <Text className='text-xs text-[#5B6B8C] truncate'>Signed in with Google</Text>
+              </View>
+            </View>
+            <TouchableOpacity onPress={goToUserSettings} activeOpacity={0.6} className='p-2'>
+              <Gear size={24} color='#94A3B8' />
+            </TouchableOpacity>
+          </View>
+          <NewWorkspaceModal showing={showNewWorkspaceModal} close={closeNewWorkspaceModal} />
         </View>
       </GestureHandlerRootView>
-      <NewWorkspaceModal showing={showNewWorkspaceModal} close={closeNewWorkspaceModal} />
     </SafeView>
+  );
+}
+
+function DrawerItem({ icon, label, onPress }: { icon: React.ReactNode, label: string, onPress: () => void }) {
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.7}
+      className='flex flex-row items-center gap-3 px-3 py-2.5 rounded-lg bg-[#0B1121]/50'
+    >
+      {icon}
+      <Text className='text-sm text-white'>{label}</Text>
+    </TouchableOpacity>
   );
 }

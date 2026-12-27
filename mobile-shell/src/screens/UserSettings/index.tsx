@@ -9,6 +9,9 @@ import AssistantSettings from './Assistant';
 import AnonymousTelemetry from './AnonymousTelemetry';
 import LanguageSettings from './Language';
 import ToolAutoApprovals from './ToolAutoApprovals';
+import AppearanceSettings from './Appearance';
+import AboutSettings from './About';
+import AccountDevicesSettings from './AccountDevices';
 
 const PAGES = {
   main: (props: any) => <MainView {...props} />,
@@ -20,6 +23,9 @@ const PAGES = {
   anonymous_telemetry: (props: any) => <AnonymousTelemetry {...props} />,
   language: (props: any) => <LanguageSettings {...props} />,
   tool_auto_approvals: (props: any) => <ToolAutoApprovals {...props} />,
+  appearance: (props: any) => <AppearanceSettings {...props} />,
+  about: (props: any) => <AboutSettings {...props} />,
+  account_devices: (props: any) => <AccountDevicesSettings {...props} />,
 };
 export type IWorkspacePageKey = keyof typeof PAGES;
 

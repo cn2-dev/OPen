@@ -27,7 +27,8 @@ import { tKey } from '@/i18n';
 import { IWorkspacePageKey } from '../index';
 import { useTranslation } from 'react-i18next';
 
-/** How each background theme is labelled and hinted at in the picker (the themes themselves are native). */
+/** How each background theme is labelled and hinted at in the picker (the themes themselves are native,
+ *  and their ids stay in sync with android/.../assistant/AssistantThemes.kt). */
 const THEME_OPTIONS: Record<AssistantThemeId, { label: string; swatch: string[] }> = {
   rainbow: { label: tKey('settings.assistant.themes.rainbow'), swatch: ['#4285F4', '#EA4335', '#FBBC04', '#34A853'] },
   halftone: { label: tKey('settings.assistant.themes.halftone'), swatch: ['#2C2C2E', '#636366', '#AEAEB2', '#E5E5EA'] },

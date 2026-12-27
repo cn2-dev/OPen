@@ -34,36 +34,26 @@ import HighlightsHost from '@/components/Highlights/HighlightsHost';
 import ErrorBoundary, { RootErrorFallback } from '@/components/ErrorBoundary';
 import { hydrateLanguage } from '@/i18n';
 import { checkForOpenVerseUpdate } from '@/services/openVerseUpdater';
+import { ThemeProvider } from '@/shared/theme-context';
 
 const Drawer = createDrawerNavigator();
-const App = observer(() => {
+const AppContent = observer(() => {
   useEnablePushNotifications();
   useNotificationTapNavigation();
-  // Files and images other apps share to OPEN-VERSE open in a new thread with the content attached.
   useSharedContentNavigation();
-  // openverse:// links, eg. Hugging Face "Use this model" opening the on-device model picker.
   useDeepLinkNavigation();
-  // Runs due scheduled jobs while the app is open and keeps the background wake-up armed.
   useScheduledJobsTicker();
   const theme = useTheme();
   const styles = rootStyles(theme);
   const { initialRoute, isLoading } = useInitialRoute();
   const { onboardingCompleted, loadingOnboardingCompleted } = useOnboardingCompleted();
-  // Hold the first frame until the saved UI language is applied so it does not flash in the device language.
   const [languageReady, setLanguageReady] = React.useState(false);
   React.useEffect(() => { hydrateLanguage().finally(() => setLanguageReady(true)); }, []);
-  // Sweep processed text, generated documents and picker temp files nothing references anymore.
   React.useEffect(() => { purgeOrphanedFiles(); }, []);
-  // Ask the OPEN-VERSE release manifest whether a newer build exists (never blocks the first frame).
   React.useEffect(() => {
     const timer = setTimeout(() => { void checkForOpenVerseUpdate(); }, 8000);
     return () => clearTimeout(timer);
   }, []);
-  // Once onboarding completes its screens are removed from the drawer, but initialRoute was
-  // resolved at launch and may still name one of them. React Navigation 7 throws on an unknown
-  // initialRouteName (v6 ignored it), so fall back to Home in that case.
-  // Set when the user leaves the root error screen with "Go Home" - the remounted navigator
-  // must not reopen the launch route, which may be the screen that crashed.
   const [recoveredFromError, setRecoveredFromError] = React.useState(false);
   const drawerInitialRoute =
     onboardingCompleted &&
@@ -86,23 +76,12 @@ const App = observer(() => {
       </SafeAreaProvider>
     );
 
-  // console.log('initialRoute', initialRoute);
   return (
     <BottomSheetProvider>
       <Suspense fallback={<ActivityIndicator />}>
         <GestureHandlerRootView style={styles.root}>
           <SafeAreaProvider>
             <StatusBar barStyle='default' backgroundColor="transparent" translucent />
-            {/*
-              No KeyboardProvider (react-native-keyboard-controller) here on purpose.
-              Its native view dispatches focus/keyboard events on the UI thread which
-              Reanimated turns into a synchronous Fabric commit. When that races a
-              commit from the JS thread the two threads deadlock on the Binding
-              mutex and Android reports an ANR - reproducible by typing in the
-              prompt after a message has been sent. Nothing in the app consumed
-              its values; keyboard height comes from RN's Keyboard events instead.
-            */}
-            {/* Any render error below shows an error screen instead of closing the app */}
             <ErrorBoundary
               name="root"
               fallback={(props) => <RootErrorFallback {...props} />}
@@ -134,10 +113,14 @@ const App = observer(() => {
                             />
                           </>
                         )}
-
                         <Drawer.Screen
                           name={PATHS.home}
                           component={gestureHandlerRootHOC(Screens.Home)}
+                          options={{ headerShown: false }}
+                        />
+                        <Drawer.Screen
+                          name={PATHS.tasks}
+                          component={gestureHandlerRootHOC(Screens.Tasks)}
                           options={{ headerShown: false }}
                         />
                         <Drawer.Screen
@@ -156,7 +139,6 @@ const App = observer(() => {
                           options={{ headerShown: false }}
                           initialParams={initialRoute.params}
                         />
-
                         <Drawer.Screen
                           name={PATHS.user_settings}
                           component={gestureHandlerRootHOC(
@@ -164,7 +146,6 @@ const App = observer(() => {
                           )}
                           options={{ headerShown: false }}
                         />
-
                         <Drawer.Screen
                           name={PATHS.scheduled_jobs}
                           component={gestureHandlerRootHOC(
@@ -172,7 +153,6 @@ const App = observer(() => {
                           )}
                           options={{ headerShown: false }}
                         />
-
                         <Drawer.Screen
                           name={PATHS.developer.home}
                           component={gestureHandlerRootHOC(
@@ -182,7 +162,6 @@ const App = observer(() => {
                         />
                       </WorkspaceDrawer>
                     </NavigationContainer>
-                    {/* Shows what's new once after onboarding and once per update that ships highlights */}
                     <HighlightsHost />
                   </BottomSheetModalProvider>
                 </LLMPreferenceProvider>
@@ -195,4 +174,10 @@ const App = observer(() => {
   );
 });
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
+}

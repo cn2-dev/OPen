@@ -111,10 +111,10 @@
       "animated": "Hintergrund animieren",
       "animated_description": "Deaktivieren, um das Hintergrundbild als statisches Bild anzuzeigen. Dies verbraucht weniger Akku und hält Ihr Telefon kühler.",
       "themes": {
-        "rainbow": "Regenbogen",
-        "halftone": "Halbtöne",
-        "terrain": "Gelände",
-        "painterly": "Malerei-ähnlich"
+        "rainbow": "Rainbow",
+        "halftone": "Halftone",
+        "terrain": "Terrain",
+        "painterly": "Painterly"
       }
     },
     "about": {
@@ -191,6 +191,24 @@
       "model_placeholder": "Geben Sie Ihr Modell ein (z. B. {{example}})",
       "models_load_failed": "Modelle von diesem Anbieter konnten nicht geladen werden. Überprüfen Sie Ihre Anmeldedaten oder geben Sie den Modellnamen manuell ein.",
       "no_tool_calls": "Es wurde erkannt, dass dieses Modell <bold>keine Toolaufrufe unterstützt</bold>. Nur einfacher Chat + RAG wird unterstützt"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "theme_description": "Choose the OPEN-VERSE palette. Cosmic (default) is deep cosmic navy with crimson and electric-blue neon; Slate is dark glassmorphism with sky-blue accents.",
+      "cosmic": "Cosmic",
+      "slate": "Slate"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "new_task": "New task",
+      "search_tasks": "Search tasks",
+      "automations": "Automations",
+      "recent_tasks": "Recent tasks",
+      "no_tasks": "No tasks yet",
+      "account_devices": "Account & Devices",
+      "device_list": "Signed-in devices",
+      "no_devices": "No other devices signed in to your account."
     }
   },
   "chat": {

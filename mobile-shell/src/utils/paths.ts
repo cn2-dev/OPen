@@ -4,6 +4,7 @@ export const PATHS = {
   },
   google_sign_in: 'GoogleSignIn',
   home: 'Home',
+  tasks: 'Tasks',
   workspace_chat: 'WorkspaceChat',
   workspace_settings: 'WorkspaceSettings',
   user_settings: 'UserSettings',

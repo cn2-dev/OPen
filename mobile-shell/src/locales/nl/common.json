@@ -111,10 +111,10 @@
       "animated": "Achtergrond animeren",
       "animated_description": "Schakel uit om het achtergrondafbeelding te tonen. Dit bespaart energie en houdt je telefoon koeler.",
       "themes": {
-        "rainbow": "Regenboog",
-        "halftone": "Halfton",
-        "terrain": "Omgeving",
-        "painterly": "Schilderachtig"
+        "rainbow": "Rainbow",
+        "halftone": "Halftone",
+        "terrain": "Terrain",
+        "painterly": "Painterly"
       }
     },
     "about": {
@@ -191,6 +191,24 @@
       "model_placeholder": "Voer je model in (bijv. {{example}})",
       "models_load_failed": "Kon modellen van deze provider niet laden. Controleer je referenties of voer de modelnaam handmatig in.",
       "no_tool_calls": "Dit model werd gedetecteerd als <bold>geen ondersteuning voor hulpmiddeloproepen</bold>. Alleen eenvoudige chat + RAG zal worden ondersteund"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "theme_description": "Choose the OPEN-VERSE palette. Cosmic (default) is deep cosmic navy with crimson and electric-blue neon; Slate is dark glassmorphism with sky-blue accents.",
+      "cosmic": "Cosmic",
+      "slate": "Slate"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "new_task": "New task",
+      "search_tasks": "Search tasks",
+      "automations": "Automations",
+      "recent_tasks": "Recent tasks",
+      "no_tasks": "No tasks yet",
+      "account_devices": "Account & Devices",
+      "device_list": "Signed-in devices",
+      "no_devices": "No other devices signed in to your account."
     }
   },
   "chat": {

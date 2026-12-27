@@ -2,6 +2,7 @@ import OnboardingWelcome from "./Onboarding/Welcome";
 import GoogleSignInScreen from "./Onboarding/GoogleSignIn";
 
 import Home from "./Home";
+import Tasks from "./Tasks";
 import UserSettings from "./UserSettings";
 import ScheduledJobs from "./ScheduledJobs";
 
@@ -14,6 +15,7 @@ export default {
   OnboardingWelcome,
   GoogleSignInScreen,
   Home,
+  Tasks,
 
   WorkspaceChat,
   WorkspaceSettings,

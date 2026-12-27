@@ -111,10 +111,10 @@
       "animated": "Анимировать фон",
       "animated_description": "Отключить, чтобы отображать фон как статичное изображение. Это экономит заряд батареи и снижает нагрев телефона.",
       "themes": {
-        "rainbow": "Радуга",
-        "halftone": "Полутоно",
-        "terrain": "Рельеф",
-        "painterly": "В стиле живописи"
+        "rainbow": "Rainbow",
+        "halftone": "Halftone",
+        "terrain": "Terrain",
+        "painterly": "Painterly"
       }
     },
     "about": {
@@ -191,6 +191,24 @@
       "model_placeholder": "Введите вашу модель (например, {{example}})",
       "models_load_failed": "Не удалось загрузить модели от этого поставщика. Проверьте ваши учётные данные или введите имя модели вручную.",
       "no_tool_calls": "Обнаружено, что эта модель не имеет <bold>поддержки вызова инструментов</bold>. Поддерживается только простой чат + RAG"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "theme_description": "Choose the OPEN-VERSE palette. Cosmic (default) is deep cosmic navy with crimson and electric-blue neon; Slate is dark glassmorphism with sky-blue accents.",
+      "cosmic": "Cosmic",
+      "slate": "Slate"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "new_task": "New task",
+      "search_tasks": "Search tasks",
+      "automations": "Automations",
+      "recent_tasks": "Recent tasks",
+      "no_tasks": "No tasks yet",
+      "account_devices": "Account & Devices",
+      "device_list": "Signed-in devices",
+      "no_devices": "No other devices signed in to your account."
     }
   },
   "chat": {

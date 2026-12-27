@@ -111,10 +111,10 @@
       "animated": "动画背景",
       "animated_description": "关闭后，背景会显示为静止图片。这样可以节省电量，并使手机更凉快。",
       "themes": {
-        "rainbow": "彩虹",
-        "halftone": "半色调",
-        "terrain": "地形",
-        "painterly": "绘画风格"
+        "rainbow": "Rainbow",
+        "halftone": "Halftone",
+        "terrain": "Terrain",
+        "painterly": "Painterly"
       }
     },
     "about": {
@@ -191,6 +191,24 @@
       "model_placeholder": "输入您的模型（例如 {{example}}）",
       "models_load_failed": "无法从该提供商加载模型。检查您的凭证或手动输入模型名称。",
       "no_tool_calls": "检测到该模型不支持<bold>工具调用</bold>。只支持简单的聊天 + RAG"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "theme_description": "Choose the OPEN-VERSE palette. Cosmic (default) is deep cosmic navy with crimson and electric-blue neon; Slate is dark glassmorphism with sky-blue accents.",
+      "cosmic": "Cosmic",
+      "slate": "Slate"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "new_task": "New task",
+      "search_tasks": "Search tasks",
+      "automations": "Automations",
+      "recent_tasks": "Recent tasks",
+      "no_tasks": "No tasks yet",
+      "account_devices": "Account & Devices",
+      "device_list": "Signed-in devices",
+      "no_devices": "No other devices signed in to your account."
     }
   },
   "chat": {

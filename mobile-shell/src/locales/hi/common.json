@@ -111,10 +111,10 @@
       "animated": "गतिशील पृष्ठभूमि",
       "animated_description": "पृष्ठभूमि को स्थिर चित्र के रूप में दिखाने के लिए बंद करें। इससे बैटरी कम खर्च होती है और आपका फोन ठंडा रहता है।",
       "themes": {
-        "rainbow": "इंद्रधनुष",
-        "halftone": "हाल्फ्टोन",
-        "terrain": "भूभाग",
-        "painterly": "चित्रमय"
+        "rainbow": "Rainbow",
+        "halftone": "Halftone",
+        "terrain": "Terrain",
+        "painterly": "Painterly"
       }
     },
     "about": {
@@ -191,6 +191,24 @@
       "model_placeholder": "अपना मॉडल दर्ज करें (जैसे {{example}})",
       "models_load_failed": "इस प्रदाता से मॉडल लोड नहीं कर सके। अपने क्रेडेंशियल्स जाँचें या मॉडल का नाम मैन्युअल रूप से दर्ज करें।",
       "no_tool_calls": "यह मॉडल <bold>कोई उपकरण कॉलिंग समर्थन नहीं</bold> के रूप में पहचाना गया। केवल सरल चैट + RAG समर्थित होगा"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "theme_description": "Choose the OPEN-VERSE palette. Cosmic (default) is deep cosmic navy with crimson and electric-blue neon; Slate is dark glassmorphism with sky-blue accents.",
+      "cosmic": "Cosmic",
+      "slate": "Slate"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "new_task": "New task",
+      "search_tasks": "Search tasks",
+      "automations": "Automations",
+      "recent_tasks": "Recent tasks",
+      "no_tasks": "No tasks yet",
+      "account_devices": "Account & Devices",
+      "device_list": "Signed-in devices",
+      "no_devices": "No other devices signed in to your account."
     }
   },
   "chat": {

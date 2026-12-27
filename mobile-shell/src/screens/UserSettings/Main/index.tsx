@@ -15,11 +15,15 @@ import {
   Sparkle,
   TextAa,
   Translate,
+  Moon,
+  Phone,
+  Info,
 } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
 import i18n, { LANGUAGES, currentLanguage, tKey } from '@/i18n';
 import { isQuickContextAvailable } from '@/quickContext';
 import { isAssistantAvailable } from '@/assistant';
+import { useThemeName } from '@/shared/theme-context';
 import { IWorkspacePageKey } from '../index';
 import uiStore from '@/store/UIStore';
 import { PATHS } from '@/utils/paths';
@@ -116,6 +120,7 @@ export function MainView({ goToPage }: MainViewProps) {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const activeLanguage = LANGUAGES.find(lang => lang.code === currentLanguage());
+  const { themeName } = useThemeName();
   const { llmPreferences, providerToName } = useLLMPreference();
   const scrollViewRef = useRef<ScrollView>(null);
   const [changelogVisible, setChangelogVisible] = useState(false);
@@ -286,9 +291,15 @@ export function MainView({ goToPage }: MainViewProps) {
                   title={t('settings.about.release_notes', { version: changelogEntry.version })}
                   icon={<Scroll size={18} color="#FFF" />}
                   onPress={() => setChangelogVisible(true)}
-                  borderBottom={ABOUT_LINKS.length > 0}
+                  borderBottom={true}
                 />
               )}
+              <SupportItem
+                title={t('settings.version.about')}
+                icon={<Info size={18} color="#FFF" />}
+                onPress={() => goToPage('about')}
+                borderBottom={ABOUT_LINKS.length > 0}
+              />
               {ABOUT_LINKS.map((link, index) => {
                 return (
                   <SupportItem
@@ -301,6 +312,55 @@ export function MainView({ goToPage }: MainViewProps) {
                   />
                 );
               })}
+            </View>
+          </View>
+
+          {/* Appearance */}
+          <View className="w-full flex flex-col" style={{ gap: 12 }}>
+            <View className="flex flex-row items-end justify-between">
+              <Text style={{ color: '#9F9FA0' }} className="text-sm uppercase">
+                {t('settings.appearance.title')}
+              </Text>
+            </View>
+            <View
+              className="flex flex-col"
+              style={{
+                backgroundColor: '#1B1B1E',
+                padding: 14,
+                gap: 12,
+                borderRadius: 8,
+              }}>
+              <SupportItem
+                title={t('settings.appearance.theme')}
+                icon={<Moon size={18} color="#FFF" />}
+                value={themeName === 'cosmic' ? t('settings.appearance.cosmic') : t('settings.appearance.slate')}
+                onPress={() => goToPage('appearance')}
+                borderBottom={true}
+              />
+            </View>
+          </View>
+
+          {/* Account & Devices */}
+          <View className="w-full flex flex-col" style={{ gap: 12 }}>
+            <View className="flex flex-row items-end justify-between">
+              <Text style={{ color: '#9F9FA0' }} className="text-sm uppercase">
+                {t('tasks.account_devices')}
+              </Text>
+            </View>
+            <View
+              className="flex flex-col"
+              style={{
+                backgroundColor: '#1B1B1E',
+                padding: 14,
+                gap: 12,
+                borderRadius: 8,
+              }}>
+              <SupportItem
+                title={t('tasks.device_list')}
+                icon={<Phone size={18} color="#FFF" />}
+                onPress={() => goToPage('account_devices')}
+                borderBottom={false}
+              />
             </View>
           </View>
 

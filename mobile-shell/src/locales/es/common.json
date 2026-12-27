@@ -111,10 +111,10 @@
       "animated": "Animar fondo",
       "animated_description": "Desactiva para mostrar el fondo como una imagen estática. Esto reduce el consumo de batería y mantiene tu teléfono más fresco.",
       "themes": {
-        "rainbow": "Arcoíris",
-        "halftone": "Tono medio",
-        "terrain": "Terreno",
-        "painterly": "Estilo pictórico"
+        "rainbow": "Rainbow",
+        "halftone": "Halftone",
+        "terrain": "Terrain",
+        "painterly": "Painterly"
       }
     },
     "about": {
@@ -191,6 +191,24 @@
       "model_placeholder": "Ingrese su modelo (p. ej. {{example}})",
       "models_load_failed": "No se pudieron cargar los modelos de este proveedor. Verifique sus credenciales o ingrese el nombre del modelo manualmente.",
       "no_tool_calls": "Se detectó que este modelo no tiene <bold>compatibilidad con llamadas a herramientas</bold>. Solo se admitirán chat simple + RAG"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "theme_description": "Choose the OPEN-VERSE palette. Cosmic (default) is deep cosmic navy with crimson and electric-blue neon; Slate is dark glassmorphism with sky-blue accents.",
+      "cosmic": "Cosmic",
+      "slate": "Slate"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "new_task": "New task",
+      "search_tasks": "Search tasks",
+      "automations": "Automations",
+      "recent_tasks": "Recent tasks",
+      "no_tasks": "No tasks yet",
+      "account_devices": "Account & Devices",
+      "device_list": "Signed-in devices",
+      "no_devices": "No other devices signed in to your account."
     }
   },
   "chat": {
