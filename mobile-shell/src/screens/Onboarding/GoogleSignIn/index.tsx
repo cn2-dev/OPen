@@ -15,6 +15,7 @@ import SafeView from '@/components/SafeView';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { PATHS } from '@/utils/paths';
 import GoogleG from '@/assets/google-g.svg';
+import { openverseAgentService } from '@/hermes/agent-service';
 
 /** The user closed the browser - never shown. A Cancel on the provider's consent screen (`denied`) is, since an
  * ineligible sign-in leaves Cancel as the only way out of that screen. */
@@ -77,6 +78,15 @@ export default function GoogleSignInScreen() {
       // on it and would otherwise stay off until the next launch's repair pass.
       await uiStore.setToStorage('onboarding_data_handling_completed', true);
       uiStore.emitter.emit(uiStore.globalEvents.ONBOARDING_COMPLETED);
+
+      // After successful Google sign-in, start the embedded OPEN-VERSE local agent
+      // (CPython + llama.cpp) so the phone runs agents locally, like Windows desktop.
+      try {
+        await openverseAgentService.initializeAfterSignIn();
+      } catch {
+        // Local agent start failure must not block sign-in completion.
+        // The app still works as a remote companion to desktop.
+      }
       navigation.reset({
         index: 0,
         routes: [{ name: PATHS.home }],
