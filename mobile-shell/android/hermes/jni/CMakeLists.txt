@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # llama.cpp version (pinned for reproducibility)
-set(LLAMA_COMMIT "b4582" CACHE STRING "llama.cpp commit/branch")
+set(LLAMA_COMMIT "master" CACHE STRING "llama.cpp commit/branch")
 set(LLAMA_REPO "https://github.com/ggerganov/llama.cpp.git" CACHE STRING "llama.cpp repository")
 
 # Download and build llama.cpp as part of this project
