@@ -15,10 +15,12 @@
  *   - the listener binds 127.0.0.1 on an EPHEMERAL port and closes the
  *     instant the redirect lands (or the flow is cancelled/timed out);
  *   - PKCE S256: the verifier never leaves this process, so a leaked
- *     authorization code cannot be redeemed anywhere else. A client secret
- *     is OPTIONAL — it is sent only when this install configured one, and
- *     with PKCE alone the client is a public client, so nothing secret has
- *     to be embedded in the shipped app;
+ *     authorization code cannot be redeemed anywhere else;
+ *   - Google's token endpoint still requires the installed-app client secret
+ *     alongside PKCE, so by default the code is redeemed through the
+ *     OPEN-VERSE serverless exchange (`BAKED_GOOGLE_TOKEN_EXCHANGE_URL`),
+ *     which appends the secret server-side and keeps it out of this binary;
+ *     an install that configured its own secret may exchange directly;
  *   - the `state` is checked before anything is redeemed, so a foreign page
  *     cannot drive the flow;
  *   - the browser sees only "you can close this tab" — never a token;
@@ -112,11 +114,10 @@ export interface GoogleSignInDeps {
   /**
    * The configured OAuth Desktop Client SECRET, or null.
    *
-   * OPTIONAL. When present it is sent alongside the PKCE `code_verifier` in
-   * the token exchange, so an install whose Google client expects a secret is
-   * accepted. When absent the exchange runs as a pure public client — which
-   * is what Google expects from a desktop app, and what keeps the shipped
-   * binary free of anything secret.
+   * OPTIONAL. Sent only on a direct exchange to Google (when
+   * `tokenExchangeUrl` is null) as the fallback for an install that manages
+   * its own Google client. The default exchange goes through the serverless
+   * proxy, which adds the secret server-side.
    */
   clientSecret?: () => string | null
   /** The token exchange endpoint URL, or null.
@@ -124,9 +125,9 @@ export interface GoogleSignInDeps {
    * OPTIONAL. When set, the authorization code is POSTED HERE instead of
    * directly to Google's token endpoint. This endpoint (a lightweight
    * serverless function) adds `client_secret` server-side before forwarding
-   * to Google — so the secret never ships inside the desktop binary.
-   *
-   * Set via OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL.
+   * to Google — so the secret never ships inside the desktop binary. Main
+   * resolves this through `resolveGoogleTokenExchangeUrl`, whose last rung is
+   * the compiled-in OPEN-VERSE exchange URL.
    */
   tokenExchangeUrl?: () => string | null
   /** Persist the signed-in person. */
@@ -375,15 +376,37 @@ export function createGoogleSignIn(deps: GoogleSignInDeps) {
             redirect_uri: redirectUri
           }
 
-          // The secret is OPTIONAL. With PKCE the client is a public client
-          // and Google accepts the exchange without it; when this install
-          // configured one, it goes alongside the verifier so the endpoint
-          // accepts the request cleanly.
-          if (clientSecret) {
-            form.client_secret = clientSecret
+          // Through the proxy: the serverless endpoint appends the secret.
+          // Direct: include the locally configured secret when there is one;
+          // pure PKCE alone is rejected by Google with "client_secret is
+          // missing", so an install with neither cannot complete.
+          const directForm = (): Record<string, string> => {
+            const body: Record<string, string> = { ...form }
+
+            if (clientSecret) {
+              body.client_secret = clientSecret
+            }
+
+            return body
           }
 
-          const token = await postForm(tokenExchangeUrl || GOOGLE_TOKEN_ENDPOINT, form, { timeoutMs: TOKEN_REQUEST_TIMEOUT_MS })
+          let token: any
+
+          if (tokenExchangeUrl) {
+            try {
+              token = await postForm(tokenExchangeUrl, form, { timeoutMs: TOKEN_REQUEST_TIMEOUT_MS })
+            } catch (error) {
+              // A proxy outage must not strand an install that already has
+              // its own client secret configured.
+              if (!clientSecret) {
+                throw error
+              }
+
+              token = await postForm(GOOGLE_TOKEN_ENDPOINT, directForm(), { timeoutMs: TOKEN_REQUEST_TIMEOUT_MS })
+            }
+          } else {
+            token = await postForm(GOOGLE_TOKEN_ENDPOINT, directForm(), { timeoutMs: TOKEN_REQUEST_TIMEOUT_MS })
+          }
 
           const accessToken = String(token?.access_token || '')
           const idToken = String(token?.id_token || '')

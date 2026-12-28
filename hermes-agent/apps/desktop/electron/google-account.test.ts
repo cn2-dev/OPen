@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, test } from 'vitest'
 
 import {
   BAKED_GOOGLE_CLIENT_ID,
+  BAKED_GOOGLE_TOKEN_EXCHANGE_URL,
   buildGoogleAuthorizeUrl,
   clearLocalMode,
   clearStoredGoogleAccount,
@@ -16,6 +17,7 @@ import {
   GOOGLE_CLIENT_ID_ENV,
   GOOGLE_CLIENT_SECRET_ENV,
   GOOGLE_SCOPE,
+  GOOGLE_TOKEN_EXCHANGE_URL_ENV,
   googleAccountPath,
   googleClientIdInstruction,
   googleClientSecretInstruction,
@@ -27,6 +29,7 @@ import {
   readStoredGoogleAccount,
   resolveGoogleClientId,
   resolveGoogleClientSecret,
+  resolveGoogleTokenExchangeUrl,
   writeLocalMode,
   writeStoredGoogleAccount
 } from './google-account'
@@ -299,6 +302,62 @@ describe('the client secret ladder', () => {
 
   it('names the exact key when the secret is missing', () => {
     assert.ok(googleClientSecretInstruction().includes(GOOGLE_CLIENT_SECRET_ENV))
+  })
+})
+
+describe('the token exchange endpoint ladder', () => {
+  it('prefers the environment over every file', () => {
+    fs.writeFileSync(path.join(home, '.env'), `${GOOGLE_TOKEN_EXCHANGE_URL_ENV}=https://dotenv.example/token\n`)
+    fs.writeFileSync(
+      path.join(home, 'openverse.json'),
+      JSON.stringify({ googleTokenExchangeUrl: 'https://config.example/token' })
+    )
+
+    assert.equal(
+      resolveGoogleTokenExchangeUrl({
+        env: { [GOOGLE_TOKEN_EXCHANGE_URL_ENV]: 'https://env.example/token' },
+        hermesHome: home
+      }),
+      'https://env.example/token'
+    )
+  })
+
+  it('accepts the bare GOOGLE_TOKEN_EXCHANGE_URL alias', () => {
+    assert.equal(
+      resolveGoogleTokenExchangeUrl({
+        env: { GOOGLE_TOKEN_EXCHANGE_URL: 'https://alias.example/token' },
+        hermesHome: home
+      }),
+      'https://alias.example/token'
+    )
+  })
+
+  it('falls back to the install .env and app config', () => {
+    fs.writeFileSync(path.join(home, '.env'), `${GOOGLE_TOKEN_EXCHANGE_URL_ENV}=https://dotenv.example/token\n`)
+
+    assert.equal(resolveGoogleTokenExchangeUrl({ env: {}, hermesHome: home }), 'https://dotenv.example/token')
+
+    fs.rmSync(path.join(home, '.env'))
+    fs.writeFileSync(
+      path.join(home, 'openverse.json'),
+      JSON.stringify({ googleTokenExchangeUrl: 'https://config.example/token' })
+    )
+
+    assert.equal(resolveGoogleTokenExchangeUrl({ env: {}, hermesHome: home }), 'https://config.example/token')
+  })
+
+  it('falls back to the exchange endpoint baked into the build', () => {
+    assert.equal(resolveGoogleTokenExchangeUrl({ env: {}, hermesHome: home }), BAKED_GOOGLE_TOKEN_EXCHANGE_URL)
+    assert.ok(BAKED_GOOGLE_TOKEN_EXCHANGE_URL.startsWith('https://'))
+  })
+
+  it('treats explicit direct/none as "no proxy" for installs with their own secret', () => {
+    for (const value of ['direct', 'none', 'off', ' DIRECT ']) {
+      assert.equal(
+        resolveGoogleTokenExchangeUrl({ env: { [GOOGLE_TOKEN_EXCHANGE_URL_ENV]: value }, hermesHome: home }),
+        null
+      )
+    }
   })
 })
 

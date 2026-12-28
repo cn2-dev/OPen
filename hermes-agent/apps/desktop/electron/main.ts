@@ -298,6 +298,7 @@ import {
   readStoredGoogleAccount,
   resolveGoogleClientId,
   resolveGoogleClientSecret,
+  resolveGoogleTokenExchangeUrl,
   writeLocalMode,
   writeStoredGoogleAccount
 } from './google-account'
@@ -16332,7 +16333,10 @@ const googleSignIn = createGoogleSignIn({
   clientSecret: () => resolveGoogleClientSecret({ hermesHome: OPENVERSE_HOME }),
   // OPTIONAL. When set, the auth code is exchanged through this serverless
   // endpoint instead of directly with Google — the secret lives server-side.
-  tokenExchangeUrl: () => process.env.GOOGLE_TOKEN_EXCHANGE_URL || null,
+  // Defaults to the OPEN-VERSE exchange compiled into this build, because
+  // Google's token endpoint rejects a pure PKCE desktop exchange with
+  // "client_secret is missing".
+  tokenExchangeUrl: () => resolveGoogleTokenExchangeUrl({ hermesHome: OPENVERSE_HOME }),
   storeAccount: account => {
     writeStoredGoogleAccount(OPENVERSE_HOME, account)
     // A real identity supersedes the local-mode flag, so a later sign-out

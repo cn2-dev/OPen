@@ -42,8 +42,10 @@ function createHarness(
   options: {
     clientId?: string | null
     clientSecret?: string | null
+    tokenExchangeUrl?: string | null
     token?: Record<string, unknown>
     tokenError?: Error
+    proxyError?: Error
     userInfo?: Record<string, unknown>
     userInfoError?: Error
     answer?: (authorizeUrl: string) => { url: string } | null
@@ -52,9 +54,13 @@ function createHarness(
   const stored: Harness['stored'] = []
   let changes = 0
 
-  const postForm = vi.fn(async (_url: string, form: Record<string, string>) => {
+  const postForm = vi.fn(async (url: string, form: Record<string, string>) => {
     if (options.tokenError) {
       throw options.tokenError
+    }
+
+    if (options.proxyError && url === options.tokenExchangeUrl) {
+      throw options.proxyError
     }
 
     void form
@@ -85,6 +91,7 @@ function createHarness(
     openExternal,
     clientId: () => (options.clientId === undefined ? CLIENT_ID : options.clientId),
     clientSecret: () => (options.clientSecret === undefined ? null : options.clientSecret),
+    tokenExchangeUrl: () => (options.tokenExchangeUrl === undefined ? null : options.tokenExchangeUrl),
     storeAccount: account => stored.push(account),
     clearAccount: () => stored.splice(0, stored.length),
     readAccount: () => stored[0] ?? null,
@@ -199,6 +206,47 @@ describe('the sign-in flow', () => {
     const form = harness.postForm.mock.calls[0][1] as Record<string, string>
 
     assert.equal('client_secret' in form, false)
+  })
+
+  it('posts the exchange to the configured proxy URL without a client secret', async () => {
+    const proxy = 'https://open-verse.go-live.me/api/auth/google/token'
+
+    harness = createHarness({
+      clientSecret: 'should-not-be-sent-to-proxy',
+      tokenExchangeUrl: proxy,
+      answer: url => ({ url: callbackUrl(url, 'the-code') })
+    })
+
+    await harness.signIn.signIn()
+    await vi.waitFor(() => expect(harness!.stored).toHaveLength(1), settle)
+
+    assert.equal(harness.postForm.mock.calls[0][0], proxy)
+    const form = harness.postForm.mock.calls[0][1] as Record<string, string>
+
+    assert.equal('client_secret' in form, false)
+    assert.equal(form.code_verifier.length > 0, true)
+    assert.equal(harness.postForm.mock.calls.length, 1)
+  })
+
+  it('falls back to Google direct with the local secret when the proxy fails', async () => {
+    const proxy = 'https://open-verse.go-live.me/api/auth/google/token'
+
+    harness = createHarness({
+      clientSecret: 'the-local-secret',
+      tokenExchangeUrl: proxy,
+      proxyError: new Error('proxy unavailable'),
+      answer: url => ({ url: callbackUrl(url, 'the-code') })
+    })
+
+    await harness.signIn.signIn()
+    await vi.waitFor(() => expect(harness!.stored).toHaveLength(1), settle)
+
+    assert.equal(harness.postForm.mock.calls.length, 2)
+    assert.equal(harness.postForm.mock.calls[0][0], proxy)
+    assert.equal(harness.postForm.mock.calls[1][0], 'https://oauth2.googleapis.com/token')
+    const directForm = harness.postForm.mock.calls[1][1] as Record<string, string>
+
+    assert.equal(directForm.client_secret, 'the-local-secret')
   })
 
   it('stores the profile Google returned', async () => {

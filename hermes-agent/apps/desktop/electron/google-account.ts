@@ -50,13 +50,28 @@ export const GOOGLE_SCOPE = 'openid email profile'
  * function, e.g. on Vercel) adds `client_secret` server-side before
  * forwarding to Google — so the secret never ships inside the desktop binary.
  *
- *   OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL=https://openvers.vercel.app/api/auth/google/token
+ *   OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL=https://open-verse.go-live.me/api/auth/google/token
  *
- * When absent, the client exchanges directly with Google (public client,
- * PKCE only). This is what Google expects from a desktop app — unless the
- * Google Cloud Console client is configured to require a secret.
+ * Google's token endpoint requires the installed-app client secret even with
+ * PKCE, so the exchange MUST go through this endpoint (or an install must
+ * configure its own `OPENVERSE_GOOGLE_CLIENT_SECRET`). Set this key to
+ * `direct` to bypass the proxy on an install that configured its own secret.
  */
 export const GOOGLE_TOKEN_EXCHANGE_URL_ENV = 'OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL'
+/** The bare Google-prefixed alias, accepted so an existing export works. */
+export const GOOGLE_TOKEN_EXCHANGE_URL_ALIAS_ENV = 'GOOGLE_TOKEN_EXCHANGE_URL'
+
+/**
+ * The token-exchange endpoint COMPILED INTO THIS BUILD — the last rung of the
+ * ladder in `resolveGoogleTokenExchangeUrl`.
+ *
+ * A fresh install with zero operator setup uses the OPEN-VERSE serverless
+ * exchange (same-origin with the website) which appends the installed-app
+ * client secret server-side. Pure PKCE alone is rejected by Google's token
+ * endpoint with `client_secret is missing`, so this default is what makes
+ * Google sign-in work out of the box on every OS.
+ */
+export const BAKED_GOOGLE_TOKEN_EXCHANGE_URL = 'https://open-verse.go-live.me/api/auth/google/token'
 
 /**
  * The environment key the OAuth Desktop Client ID is read from. This is the
@@ -83,20 +98,28 @@ export const GOOGLE_CLIENT_ID_ALIAS_ENV = 'GOOGLE_CLIENT_ID'
  * can override it without a code change. Empty only in a build cut before a
  * client id existed; then the ladder still ends at null and the UI shows the
  * "set this key" instruction.
+ *
+ * This is the Desktop OAuth client whose credential pair is published by the
+ * Hermes Portal `desktop-config` endpoint and consumed by
+ * `website/api/auth/google/token.js`; the serverless exchange adds the
+ * matching secret server-side. Deployments with their own Google Cloud OAuth
+ * client set `OPENVERSE_GOOGLE_CLIENT_ID` here and `GOOGLE_CLIENT_ID` +
+ * `GOOGLE_CLIENT_SECRET` on the proxy instead.
  */
-export const BAKED_GOOGLE_CLIENT_ID = '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com'
+export const BAKED_GOOGLE_CLIENT_ID = '362107531596-6im69aj88ts1deig50d8gqr3b5k3664j.apps.googleusercontent.com'
 
 /**
  * The environment key the OAuth Desktop Client SECRET is read from:
  *
  *   OPENVERSE_GOOGLE_CLIENT_SECRET=xxxxxxxx
  *
- * The secret is OPTIONAL. With PKCE (S256) the desktop client is a public
- * client and the token exchange works without a secret at all — which is the
- * better posture, because a secret shipped inside an app is not a secret.
- * It is read here so an install that HAS one (a hosted/managed deployment, or
- * a Google client whose exchange rejects a bare public-client request) can
- * send it alongside the PKCE verifier without a code change.
+ * The secret is OPTIONAL on the install: the default token exchange goes
+ * through OPEN-VERSE's serverless endpoint (`BAKED_GOOGLE_TOKEN_EXCHANGE_URL`)
+ * which adds the secret server-side. Google's token endpoint requires the
+ * installed-app client secret even with PKCE, so an install that sets
+ * `OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL=direct` (or points it at its own proxy)
+ * can supply the secret here instead. Never treat a secret in a shipped binary
+ * as confidential.
  */
 export const GOOGLE_CLIENT_SECRET_ENV = 'OPENVERSE_GOOGLE_CLIENT_SECRET'
 /** The bare Google name, accepted as an alias so an existing export works. */
@@ -515,8 +538,9 @@ export function resolveGoogleClientId(deps: GoogleClientIdSources): string | nul
  *   3. the same keys in `<hermes home>/.env`
  *   4. `googleClientSecret` in `<hermes home>/openverse.json`
  *
- * Returns null when none is configured — the token exchange then runs as a
- * pure PKCE public client, which is what Google expects from a desktop app.
+ * Returns null when none is configured — the token exchange then goes through
+ * the serverless proxy that holds the secret (see
+ * `resolveGoogleTokenExchangeUrl`).
  */
 export function resolveGoogleClientSecret(deps: GoogleClientIdSources): string | null {
   return resolveGoogleCredential(
@@ -524,6 +548,39 @@ export function resolveGoogleClientSecret(deps: GoogleClientIdSources): string |
     [GOOGLE_CLIENT_SECRET_ENV, GOOGLE_CLIENT_SECRET_ALIAS_ENV],
     ['googleClientSecret', 'google_client_secret']
   )
+}
+
+/**
+ * The token-exchange endpoint, from the same ladder as the OAuth credentials:
+ *
+ *   1. `OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL` in the environment
+ *   2. `GOOGLE_TOKEN_EXCHANGE_URL` in the environment (alias)
+ *   3. the same keys in `<hermes home>/.env`
+ *   4. `googleTokenExchangeUrl` in `<hermes home>/openverse.json`
+ *   5. `BAKED_GOOGLE_TOKEN_EXCHANGE_URL`, compiled into this build
+ *
+ * The literal value `direct` (or `none`) disables the proxy and posts straight
+ * to Google's token endpoint — for installs that configured their own client
+ * secret. Returns null only in that explicit case.
+ */
+export function resolveGoogleTokenExchangeUrl(deps: GoogleClientIdSources): string | null {
+  const configured = resolveGoogleCredential(
+    deps,
+    [GOOGLE_TOKEN_EXCHANGE_URL_ENV, GOOGLE_TOKEN_EXCHANGE_URL_ALIAS_ENV],
+    ['googleTokenExchangeUrl', 'google_token_exchange_url']
+  )
+
+  if (configured) {
+    const normalized = configured.trim().toLowerCase()
+
+    if (normalized === 'direct' || normalized === 'none' || normalized === 'off') {
+      return null
+    }
+
+    return configured.trim()
+  }
+
+  return BAKED_GOOGLE_TOKEN_EXCHANGE_URL.trim() || null
 }
 
 /**
