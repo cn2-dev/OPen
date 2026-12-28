@@ -25,7 +25,7 @@
     },
     "ios": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.6-ios-unsigned.ipa",
-      "sha256": "add10fcc9871d6b69f0b2cb98f23eb83cb7345c855e0f85047de0bdf8f5dd538",
+      "sha256": "4c3641c7d0b0b2b39392bf736a114fb09e972f7d7787b2be11f4f711c4526122",
       "version": "2.0.6"
     }
   },
