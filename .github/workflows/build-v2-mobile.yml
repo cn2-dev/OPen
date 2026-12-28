@@ -210,10 +210,10 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # macos-15 is the runner that actually gets scheduled for this repository;
+    # macos-latest is the label this repository's macOS jobs actually schedule on;
     # the build step points the linker at the active toolchain's Swift
     # compatibility libraries and falls back to local stubs on Xcode 26.
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
