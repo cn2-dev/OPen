@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v2.0.7 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v2.0.8 Desktop (Windows, macOS, Linux)
 
 on:
   # Manual runs only. The desktop installers are built on demand so a push to
@@ -77,7 +77,6 @@ jobs:
           # pm keeps its toolchain (the pinned interpreter, node, pnpm) under
           # HERMES_HOME; the activation helper looks there for it.
           if [ -n "${LOCALAPPDATA:-}" ]; then
-            export OPENVERSE_HOME="$LOCALAPPDATA/OPEN-VERSE"
             export HERMES_HOME="$LOCALAPPDATA/hermes"
           else
             export HERMES_HOME="$HOME/.hermes"
@@ -248,13 +247,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          if ! gh release download v2.0.7 --repo cn2-dev/open-verse-releases \
-            --pattern 'OPEN-VERSE-2.0.7.apk' --dir . --clobber; then
-            echo "::warning::OPEN-VERSE-2.0.7.apk is not in the release yet; omitting Android from the manifest"
+          if ! gh release download v2.0.8 --repo cn2-dev/open-verse-releases \
+            --pattern 'OPEN-VERSE-2.0.8.apk' --dir . --clobber; then
+            echo "::warning::OPEN-VERSE-2.0.8.apk is not in the release yet; omitting Android from the manifest"
           fi
-          if ! gh release download v2.0.7 --repo cn2-dev/open-verse-releases \
-            --pattern 'OPEN-VERSE-2.0.7-ios-unsigned.ipa' --dir . --clobber; then
-            echo "::warning::OPEN-VERSE-2.0.7-ios-unsigned.ipa is not in the release yet; omitting iOS from the manifest"
+          if ! gh release download v2.0.8 --repo cn2-dev/open-verse-releases \
+            --pattern 'OPEN-VERSE-2.0.8-ios-unsigned.ipa' --dir . --clobber; then
+            echo "::warning::OPEN-VERSE-2.0.8-ios-unsigned.ipa is not in the release yet; omitting iOS from the manifest"
           fi
 
       - name: Generate SHA256SUMS.txt
@@ -275,28 +274,28 @@ jobs:
 
       - name: Generate latest.json
         env:
-          RELEASE_VERSION: '2.0.7'
+          RELEASE_VERSION: '2.0.8'
         run: node release-tooling/.github/scripts/generate-release-manifest.mjs dist
 
       - name: Generate the updater feeds
         env:
-          RELEASE_VERSION: '2.0.7'
+          RELEASE_VERSION: '2.0.8'
         run: node release-tooling/.github/scripts/generate-update-feeds.mjs dist
 
-      - name: Publish the v2.0.7 release
+      - name: Publish the v2.0.8 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
           REPO: cn2-dev/open-verse-releases
-          TAG: v2.0.7
+          TAG: v2.0.8
           DIST: dist
-          RELEASE_VERSION: '2.0.7'
-          NOTES: 'OPEN-VERSE v2.0.7 - all platforms on the same version
+          RELEASE_VERSION: '2.0.8'
+          NOTES: 'OPEN-VERSE v2.0.8 - all platforms on the same version
 
-            - Fixed mobile launch crash on welcome screen (lowercase <defs> SVG element)
-            - OAuth branding: all "Hermes" references replaced with "OPEN-VERSE"
-            - Post-login workspace layout fixes: sidebar logo, capability card overlap, button separation
-            - Gateway status banner no longer sticks when the gateway never connects
-            - All platforms ship v2.0.7
+            - Desktop runtime isolation: separate ~/.openverse data dir, openverse:// protocol, dev.cn2.openverse AppUserModelId, and CLI shims (zero collision with real Hermes Agent installs)
+            - Desktop UI & gateway fixes: restored Python hermes_cli/hermes_bootstrap imports for local gateway, crisp sidebar infinity emblem, clean Hermes-style centered empty chat landing, and APP_VERSION fallback in statusbar
+            - Mobile onboarding: removed static promo splash card so animated WelcomeScreen opens directly
+            - Mobile Google Sign-In: switched from ChatGPT OAuth to real Google OAuth 2.0 + PKCE and fixed button contrast
+            - All platforms ship v2.0.8
 
             SHA256: see SHA256SUMS.txt'
         run: bash release-tooling/.github/scripts/publish-release.sh
