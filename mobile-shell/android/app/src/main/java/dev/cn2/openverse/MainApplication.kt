@@ -26,6 +26,7 @@ import dev.cn2.openverse.messaging.MessagingPackage
 import dev.cn2.openverse.alarms.AlarmPackage
 import dev.cn2.openverse.loopbackauth.LoopbackAuthPackage
 import dev.cn2.openverse.network.SafeCookieJarContainer
+import dev.cn2.openverse.hermes.OpenverseAgentPackage
 
 class MainApplication : Application(), ReactApplication {
 
@@ -48,6 +49,7 @@ class MainApplication : Application(), ReactApplication {
               add(MessagingPackage())
               add(AlarmPackage())
               add(LoopbackAuthPackage())
+              add(OpenverseAgentPackage())
             }
 
         override fun getJSMainModuleName(): String = "index"
