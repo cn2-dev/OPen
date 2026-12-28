@@ -239,10 +239,11 @@ jobs:
           merge-multiple: true
           path: dist
 
-      # The release manifest describes the Android companion too. Its APK is
-      # published by the mobile workflow, so pull the already-published asset
-      # into the staging directory before checksums and the manifest are made.
-      - name: Fetch the published Android APK for the release metadata
+      # The release manifest describes the mobile companions too. The APK and
+      # the iOS IPA are published by the mobile workflow, so pull the
+      # already-published assets into the staging directory before checksums
+      # and the manifest are made.
+      - name: Fetch the published mobile builds for the release metadata
         working-directory: dist
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
@@ -251,13 +252,17 @@ jobs:
             --pattern 'OPEN-VERSE-2.0.6.apk' --dir . --clobber; then
             echo "::warning::OPEN-VERSE-2.0.6.apk is not in the release yet; omitting Android from the manifest"
           fi
+          if ! gh release download v2.0.6 --repo cn2-dev/open-verse-releases \
+            --pattern 'OPEN-VERSE-2.0.6-ios-unsigned.ipa' --dir . --clobber; then
+            echo "::warning::OPEN-VERSE-2.0.6-ios-unsigned.ipa is not in the release yet; omitting iOS from the manifest"
+          fi
 
       - name: Generate SHA256SUMS.txt
         working-directory: dist
         run: |
           shopt -s nullglob
           : > SHA256SUMS.txt
-          for f in *.exe *.dmg *.zip *.AppImage *.apk; do
+          for f in *.exe *.dmg *.zip *.AppImage *.apk *.ipa; do
             [ -f "$f" ] || continue
             sha256sum "$f" >> SHA256SUMS.txt
           done
