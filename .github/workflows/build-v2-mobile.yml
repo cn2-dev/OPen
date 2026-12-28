@@ -210,9 +210,10 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # Use macos-14 (Xcode 15.x) - RN 0.81.6 with Firebase/Pods needs Swift 5.6+
-    # compatibility libs (swiftCompatibility56) removed from Xcode 26+.
-    runs-on: macos-14
+    # macos-15 is the runner that actually gets scheduled for this repository;
+    # the build step points the linker at the active toolchain's Swift
+    # compatibility libraries and falls back to local stubs on Xcode 26.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -222,6 +223,8 @@ jobs:
       - name: Detect Xcode scheme
         working-directory: mobile-shell/ios
         run: |
+          xcodebuild -version
+          echo "Active developer directory: $(xcode-select -p)"
           echo "=== Available schemes ==="
           xcodebuild -workspace AnythingLLM.xcworkspace -list
           echo "=== Available schemes (JSON) ==="
@@ -255,20 +258,48 @@ jobs:
           # Detect scheme name from the workspace
           SCHEME=$(xcodebuild -workspace AnythingLLM.xcworkspace -list -json | jq -r '.workspace.schemes[0]')
           echo "Using scheme: $SCHEME"
-          # Xcode 16 places static libraries in UninstalledProducts during archive
-          # The path is deterministic based on DerivedData location
+          # Xcode 16+ places static libraries in UninstalledProducts during archive.
+          # The path is deterministic based on DerivedData location.
           UNINSTALLED_PATH="build/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/AnythingLLM/IntermediateBuildFilesPath/UninstalledProducts/iphoneos"
           BUILD_PRODUCTS_PATH="build/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/AnythingLLM/BuildProductsPath/Release-iphoneos"
-          SWIFT_TOOLCHAIN="/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos"
+          # Use the ACTIVE Xcode toolchain instead of a hard-coded version: the
+          # runner's default Xcode moves, and a stale path leaves the linker
+          # unable to find libswiftCompatibility56 / libswiftCompatibilityPacks
+          # that Firebase and other prebuilt pods auto-link.
+          SWIFT_TOOLCHAIN="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos"
           echo "Expected UninstalledProducts path: $UNINSTALLED_PATH"
           echo "Expected BuildProductsPath: $BUILD_PRODUCTS_PATH"
           echo "Swift toolchain path: $SWIFT_TOOLCHAIN"
-          # Build with Xcode 16 - Add all necessary paths to LIBRARY_SEARCH_PATHS
-          # Use -Onone to avoid Swift preview issues and include Swift runtime libraries
+          ls "$SWIFT_TOOLCHAIN" 2>/dev/null | grep -i compatibility || echo "No Swift compatibility libraries in the active toolchain"
+          EXTRA_LIBRARY_PATHS=""
+          if [ ! -f "$SWIFT_TOOLCHAIN/libswiftCompatibility56.a" ] || [ ! -f "$SWIFT_TOOLCHAIN/libswiftCompatibilityPacks.a" ]; then
+            # Xcode 26 dropped these pre-iOS-15 compatibility archives, but
+            # prebuilt Swift pods still auto-link their force-load markers.
+            # The app targets iOS 15.1, where the compatibility shims are not
+            # needed at runtime, so define empty marker symbols in local stub
+            # archives named after the libraries the linker is looking for.
+            STUB_DIR="$(mktemp -d)"
+            cat > "$STUB_DIR/swiftcompat.c" <<'EOF'
+          __attribute__((used)) char openverse_swift_compat_56 = 0;
+          __attribute__((used)) char openverse_swift_compat_packs = 0;
+          __asm__(
+            ".globl __swift_FORCE_LOAD_$_swiftCompatibility56\n"
+            "__swift_FORCE_LOAD_$_swiftCompatibility56 = _openverse_swift_compat_56\n"
+            ".globl __swift_FORCE_LOAD_$_swiftCompatibilityPacks\n"
+            "__swift_FORCE_LOAD_$_swiftCompatibilityPacks = _openverse_swift_compat_packs\n"
+          );
+          EOF
+            xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.1 -c "$STUB_DIR/swiftcompat.c" -o "$STUB_DIR/swiftcompat.o"
+            /usr/bin/libtool -static -o "$STUB_DIR/libswiftCompatibility56.a" "$STUB_DIR/swiftcompat.o"
+            cp "$STUB_DIR/libswiftCompatibility56.a" "$STUB_DIR/libswiftCompatibilityPacks.a"
+            EXTRA_LIBRARY_PATHS="$STUB_DIR"
+            echo "Created Swift compatibility stubs in $STUB_DIR"
+          fi
+          # Use -Onone to avoid Swift preview issues and include Swift runtime libraries.
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             -derivedDataPath build/DerivedData \
-            LIBRARY_SEARCH_PATHS="${UNINSTALLED_PATH} ${BUILD_PRODUCTS_PATH} ${SWIFT_TOOLCHAIN} $(inherited)" \
+            LIBRARY_SEARCH_PATHS="${UNINSTALLED_PATH} ${BUILD_PRODUCTS_PATH} ${SWIFT_TOOLCHAIN} ${EXTRA_LIBRARY_PATHS} $(inherited)" \
             LD_RUNPATH_SEARCH_PATHS="@executable_path/Frameworks @loader_path/Frameworks $(inherited)" \
             SWIFT_OPTIMIZATION_LEVEL="-Onone" \
             -archivePath build/OPEN-VERSE.xcarchive archive
