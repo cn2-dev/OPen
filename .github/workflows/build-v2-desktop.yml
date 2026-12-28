@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v2.0.6 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v2.0.7 Desktop (Windows, macOS, Linux)
 
 on:
   # Manual runs only. The desktop installers are built on demand so a push to
@@ -248,13 +248,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          if ! gh release download v2.0.6 --repo cn2-dev/open-verse-releases \
-            --pattern 'OPEN-VERSE-2.0.6.apk' --dir . --clobber; then
-            echo "::warning::OPEN-VERSE-2.0.6.apk is not in the release yet; omitting Android from the manifest"
+          if ! gh release download v2.0.7 --repo cn2-dev/open-verse-releases \
+            --pattern 'OPEN-VERSE-2.0.7.apk' --dir . --clobber; then
+            echo "::warning::OPEN-VERSE-2.0.7.apk is not in the release yet; omitting Android from the manifest"
           fi
-          if ! gh release download v2.0.6 --repo cn2-dev/open-verse-releases \
-            --pattern 'OPEN-VERSE-2.0.6-ios-unsigned.ipa' --dir . --clobber; then
-            echo "::warning::OPEN-VERSE-2.0.6-ios-unsigned.ipa is not in the release yet; omitting iOS from the manifest"
+          if ! gh release download v2.0.7 --repo cn2-dev/open-verse-releases \
+            --pattern 'OPEN-VERSE-2.0.7-ios-unsigned.ipa' --dir . --clobber; then
+            echo "::warning::OPEN-VERSE-2.0.7-ios-unsigned.ipa is not in the release yet; omitting iOS from the manifest"
           fi
 
       - name: Generate SHA256SUMS.txt
@@ -275,27 +275,28 @@ jobs:
 
       - name: Generate latest.json
         env:
-          RELEASE_VERSION: '2.0.6'
+          RELEASE_VERSION: '2.0.7'
         run: node release-tooling/.github/scripts/generate-release-manifest.mjs dist
 
       - name: Generate the updater feeds
         env:
-          RELEASE_VERSION: '2.0.6'
+          RELEASE_VERSION: '2.0.7'
         run: node release-tooling/.github/scripts/generate-update-feeds.mjs dist
 
-      - name: Publish the v2.0.6 release
+      - name: Publish the v2.0.7 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
           REPO: cn2-dev/open-verse-releases
-          TAG: v2.0.6
+          TAG: v2.0.7
           DIST: dist
-          RELEASE_VERSION: '2.0.6'
-          NOTES: 'OPEN-VERSE v2.0.6 - all platforms on the same version
+          RELEASE_VERSION: '2.0.7'
+          NOTES: 'OPEN-VERSE v2.0.7 - all platforms on the same version
 
-            - Windows, macOS and Linux desktop installers carry the bundled agent payload
-            - Google Sign-In enabled with the public Desktop OAuth Client ID
-            - Continue without signing in fallback and the coded 2-step welcome flow
-            - Android APK ships as the mobile companion
+            - Fixed mobile launch crash on welcome screen (lowercase <defs> SVG element)
+            - OAuth branding: all "Hermes" references replaced with "OPEN-VERSE"
+            - Post-login workspace layout fixes: sidebar logo, capability card overlap, button separation
+            - Gateway status banner no longer sticks when the gateway never connects
+            - All platforms ship v2.0.7
 
             SHA256: see SHA256SUMS.txt'
         run: bash release-tooling/.github/scripts/publish-release.sh
