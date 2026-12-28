@@ -2,8 +2,8 @@
  * OPEN-VERSE Mobile Local Agent Bridge
  *
  * React Native bridge to the embedded local agent runtime (CPython + llama.cpp).
- * Started after Google sign-in completes. Runs entirely on-device — no desktop
- * gateway required for local agent execution.
+ * Started after Google sign-in + model download. Runs entirely on-device — no
+ * desktop gateway required for local agent execution.
  *
  * Separated from hermes-agent/ desktop code. All branding is OPEN-VERSE.
  */

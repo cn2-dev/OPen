@@ -1,8 +1,8 @@
 /**
  * OPEN-VERSE Local Agent Service
  *
- * Manages the local agent lifecycle: starts after Google sign-in, stops on
- * sign-out, and exposes runAgent to UI components.
+ * Manages the local agent lifecycle: starts after Google sign-in (with model
+ * downloaded), stops on sign-out, and exposes runAgent to UI components.
  *
  * This is a React Native service layer — it does not touch hermes-agent/
  * desktop code.
@@ -32,8 +32,11 @@ export class OpenverseAgentService {
     this.listeners.forEach((l) => l(event))
   }
 
-  /** Call once after Google sign-in completes. */
-  async initializeAfterSignIn(): Promise<void> {
+  /**
+   * Call once after Google sign-in + model download.
+   * `modelPath` is the local path to the GGUF model file.
+   */
+  async initializeAfterSignIn(modelPath?: string): Promise<void> {
     if (!hermesAgentBridge.isAvailable()) {
       this.emit({ type: 'AGENT_ERROR', error: 'Local agent not available on this platform' })
       return
@@ -45,10 +48,8 @@ export class OpenverseAgentService {
     try {
       this.emit({ type: 'AGENT_MODEL_DOWNLOADING', progress: 0 })
 
-      // The model is downloaded on first launch. In this scaffold the path is
-      // resolved by the native module; a real implementation would download
-      // the GGUF here and report progress.
       const status = await hermesAgentBridge.startLocalAgent({
+        modelPath: modelPath || 'default',
         nThreads: 4,
         contextSize: 2048,
       })

@@ -16,6 +16,7 @@ import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { PATHS } from '@/utils/paths';
 import GoogleG from '@/assets/google-g.svg';
 import { openverseAgentService } from '@/hermes/agent-service';
+import { openverseModelDownload } from '@/hermes/model-download';
 
 /** The user closed the browser - never shown. A Cancel on the provider's consent screen (`denied`) is, since an
  * ineligible sign-in leaves Cancel as the only way out of that screen. */
@@ -79,10 +80,18 @@ export default function GoogleSignInScreen() {
       await uiStore.setToStorage('onboarding_data_handling_completed', true);
       uiStore.emitter.emit(uiStore.globalEvents.ONBOARDING_COMPLETED);
 
-      // After successful Google sign-in, start the embedded OPEN-VERSE local agent
-      // (CPython + llama.cpp) so the phone runs agents locally, like Windows desktop.
+      // After successful Google sign-in, download the GGUF model and start the
+      // embedded OPEN-VERSE local agent (CPython + llama.cpp) so the phone runs
+      // agents locally, like Windows desktop.
       try {
-        await openverseAgentService.initializeAfterSignIn();
+        const modelPath = await openverseModelDownload.download(
+          'llama-3.2-3b-instruct.Q4_K_M.gguf',
+          (p) => {
+            setBusy(true)
+            // Could surface a progress UI here; for now we keep busy state
+          }
+        )
+        await openverseAgentService.initializeAfterSignIn(modelPath)
       } catch {
         // Local agent start failure must not block sign-in completion.
         // The app still works as a remote companion to desktop.
