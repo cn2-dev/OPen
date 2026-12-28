@@ -8,10 +8,27 @@
  *
  * Required Vercel env vars:
  *   GOOGLE_CLIENT_SECRET   the OAuth Desktop Client Secret
- *   GOOGLE_CLIENT_ID       the OAuth Desktop Client ID (for audience validation)
+ *   GOOGLE_CLIENT_ID       the OAuth Desktop Client ID the secret belongs to
+ *                          (optional: defaults to the public Desktop Client ID
+ *                          compiled into the app)
  */
 
 const GOOGLE_TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token'
+
+// The public Desktop OAuth Client ID baked into OPEN-VERSE desktop builds.
+// Pinning the exchange to the client the secret actually belongs to keeps
+// this endpoint from being usable as an open relay for other OAuth clients.
+const DEFAULT_CLIENT_ID = '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com'
+
+/** Trim whitespace/quotes accidentally pasted around an env var value. */
+function cleanEnvValue(raw) {
+  if (typeof raw !== 'string') return ''
+  return raw
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .replace(/^['"](.*)['"]$/, '$1')
+    .trim()
+}
 
 module.exports = async function handler(req, res) {
   // Only allow POST
@@ -26,15 +43,24 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'missing_required_parameters' })
   }
 
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET
+  const clientSecret = cleanEnvValue(process.env.GOOGLE_CLIENT_SECRET)
   if (!clientSecret) {
     return res.status(500).json({ error: 'server_not_configured' })
+  }
+
+  const configuredClientId =
+    cleanEnvValue(process.env.GOOGLE_CLIENT_ID) ||
+    cleanEnvValue(process.env.OPENVERSE_GOOGLE_CLIENT_ID) ||
+    DEFAULT_CLIENT_ID
+
+  if (client_id !== configuredClientId) {
+    return res.status(400).json({ error: 'invalid_client_id' })
   }
 
   try {
     const body = new URLSearchParams({
       code,
-      client_id,
+      client_id: configuredClientId,
       code_verifier,
       grant_type: grant_type || 'authorization_code',
       redirect_uri,
