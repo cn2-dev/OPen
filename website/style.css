@@ -1264,7 +1264,7 @@ button { font: inherit; }
   color: var(--muted);
   font-size: 0.9rem;
 }
-.release-table th {
+.release-table thead th {
   color: var(--text);
   font-weight: 700;
   text-transform: uppercase;
@@ -1272,7 +1272,12 @@ button { font: inherit; }
   font-size: 0.72rem;
   font-family: 'JetBrains Mono', monospace;
 }
-.release-table tr:hover td { background: var(--nav-pill); }
+.release-table tbody th {
+  color: var(--text);
+  font-weight: 600;
+}
+.release-table tbody tr:hover th,
+.release-table tbody tr:hover td { background: var(--nav-pill); }
 .release-table td code {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
