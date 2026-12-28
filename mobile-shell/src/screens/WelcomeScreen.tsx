@@ -11,6 +11,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, {
   Circle,
+  Defs,
   Ellipse,
   LinearGradient,
   Path,
@@ -80,7 +81,7 @@ export default function WelcomeScreen({ onGetStarted }: WelcomeScreenProps) {
           viewBox="0 0 240 200"
           preserveAspectRatio="xMidYMid meet"
         >
-          <defs>
+          <Defs>
             <LinearGradient id="ovw-emblem-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
               <Stop offset="0%" stopColor="#2f81ff" />
               <Stop offset="42%" stopColor="#5b8cff" />
@@ -92,7 +93,7 @@ export default function WelcomeScreen({ onGetStarted }: WelcomeScreenProps) {
               <Stop offset="60%" stopColor="#7fb4ff" stopOpacity="0.06" />
               <Stop offset="100%" stopColor="#7fb4ff" stopOpacity="0" />
             </RadialGradient>
-          </defs>
+          </Defs>
 
           <Circle cx="120" cy="100" r="96" fill={EMBLEM_CORE} />
 

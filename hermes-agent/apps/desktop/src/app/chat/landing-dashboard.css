@@ -228,6 +228,9 @@
 /* Capabilities Section */
 .cn2-capabilities-section {
   flex-shrink: 0;
+  /* Keep capability cards clear of the bottom corner telemetry (SYSTEM STATUS /
+   * NEURAL LINK) so they never render on top of card text. */
+  padding-bottom: calc(8rem + var(--cn2-composer-band));
 }
 
 .cn2-section-title {

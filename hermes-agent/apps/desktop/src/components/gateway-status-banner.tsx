@@ -25,12 +25,15 @@ export function GatewayStatusBanner() {
   const primaryState = useStore($primaryGatewayState)
   const { t } = useI18n()
   const connected = gatewayState === 'open' || primaryState === 'open'
+  // Terminal states: the gateway is not coming up on this boot cycle, so the
+  // "still connecting" banner must not stay stuck forever.
+  const terminal = gatewayState === 'error' || gatewayState === 'closed' || primaryState === 'error' || primaryState === 'closed'
 
   useEffect(() => {
-    if (connected) {
+    if (connected || terminal) {
       clearBootGatewayPending()
     }
-  }, [connected])
+  }, [connected, terminal])
 
   if (!pending || connected) {
     return null
