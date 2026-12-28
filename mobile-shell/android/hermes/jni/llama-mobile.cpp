@@ -5,10 +5,12 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <vector>
 #include <mutex>
 
 // Include llama.h from the llama.cpp source tree (built via CMake).
 #include "llama.h"
+#include "common/common.h"
 
 namespace openverse {
 
@@ -29,14 +31,14 @@ int openverse_llama_init(const char *model_path, int n_threads, int n_ctx) {
         g_ctx = nullptr;
     }
     if (g_model) {
-        // llama_free_model is available in newer llama.cpp; if not, model leaks on re-init.
-        // For safety we only free context here.
+        llama_free_model(g_model);
+        g_model = nullptr;
     }
 
     llama_backend_init();
 
     llama_model_params model_params = llama_model_default_params();
-    g_model = llama_load_model_from_file(model_path, model_params);
+    g_model = llama_model_load_from_file(model_path, model_params);
     if (!g_model) {
         fprintf(stderr, "[openverse] failed to load model: %s\n", model_path);
         return 1;
@@ -64,7 +66,6 @@ int openverse_llama_complete(const char *prompt, char *out, int out_max, int max
 
     if (!g_ctx || !g_model) return -1;
 
-    // Clear previous eval
     llama_kv_cache_clear(g_ctx);
 
     // Tokenize prompt
@@ -72,34 +73,29 @@ int openverse_llama_complete(const char *prompt, char *out, int out_max, int max
     {
         int n = std::min((int)std::strlen(prompt), 4096);
         tokens.resize(n + 16);
-        int ntok = llama_tokenize(g_ctx, prompt, n, tokens.data(), (int)tokens.size(), true, true);
+        int ntok = llama_tokenize(g_ctx, prompt, n, tokens.data(), (int)tokens.size(), true);
         if (ntok < 0) return -3;
         tokens.resize(ntok);
     }
 
     // Eval prompt
-    if (llama_eval(g_ctx, tokens.data(), (int)tokens.size(), 0, 1) != 0) return -4;
+    if (llama_decode(g_ctx, tokens.data(), (int)tokens.size(), 0) != 0) return -4;
 
     // Generate
     int generated = 0;
-    llama_token last_token = 0;
     std::string result;
 
     while (generated < max_tokens) {
         auto new_token_id = llama_sample_token(g_ctx);
-        llama_token_data_array cur_p = { &new_token_id, nullptr, 1 };
-        llama_tokenize(g_ctx, "", 0, nullptr, 0, true, true); // no-op, keep sampler
-        if (llama_sample_token(g_ctx) == llama_token_eos(g_ctx)) break;
+        if (new_token_id == llama_token_eos(g_ctx)) break;
 
-        // Append token text
         char buf[8];
         int n = llama_token_to_piece(g_ctx, new_token_id, buf, sizeof(buf), 0);
         if (n > 0) {
             result.append(buf, n);
         }
 
-        // Feed back
-        if (llama_eval(g_ctx, &new_token_id, 1, generated + 1, 1) != 0) break;
+        llama_decode(g_ctx, &new_token_id, 1, generated + 1, 1);
         generated++;
     }
 
@@ -122,6 +118,10 @@ void openverse_llama_free() {
     if (g_ctx) {
         llama_free(g_ctx);
         g_ctx = nullptr;
+    }
+    if (g_model) {
+        llama_free_model(g_model);
+        g_model = nullptr;
     }
     llama_backend_free();
 }
