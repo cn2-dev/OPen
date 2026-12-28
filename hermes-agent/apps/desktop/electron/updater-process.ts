@@ -148,7 +148,7 @@ function stagedInstallationLauncher(updateRoot: string, isWindows: boolean): str
 // Earlier PM installers published only to user-bin. Trust that historical
 // launcher only after its existing version surface proves exact source identity.
 function historicalLauncherCandidates(updateRoot: string, isWindows: boolean, hermesHome: string): string[] {
-  if (!stagedFileExists(path.join(updateRoot, 'OPENVERSE_cli', '_launchers.py'))) {
+  if (!stagedFileExists(path.join(updateRoot, 'hermes_cli', '_launchers.py'))) {
     return []
   }
 
@@ -178,14 +178,12 @@ function realpathOrNull(target: string): string | null {
 // these would change the command instead of naming a file.
 const CMD_UNSAFE_PATH: RegExp = /["%&|<>^\r\n]/
 
-/** Published user-bin launchers, at fixed locations: a GUI launch's PATH may omit them. */
+/** Published user-bin launchers scoped strictly to OPEN-VERSE's isolated home (never ~/.local/bin). */
 function userBinLaunchers(isWindows: boolean, hermesHome: string, extraDirs: string[] = []): string[] {
   const names: string[] = isWindows ? ['hermes.exe', 'hermes.cmd'] : ['hermes']
   const defaultHome: string = platformDefaultOpenverseHome(os.homedir(), process.env, isWindows ? 'win32' : 'linux')
 
-  const dirs: string[] = isWindows
-    ? [path.join(hermesHome || defaultHome, 'bin'), path.join(defaultHome, 'bin'), ...extraDirs]
-    : [path.join(os.homedir(), '.local', 'bin'), path.join(hermesHome || defaultHome, 'bin'), ...extraDirs]
+  const dirs: string[] = [path.join(hermesHome || defaultHome, 'bin'), path.join(defaultHome, 'bin'), ...extraDirs]
 
   return [...new Set(dirs)]
     .flatMap((dir: string): string[] => names.map((name: string): string => path.join(dir, name)))
@@ -221,7 +219,7 @@ export function discoverUserLauncherInstall(
   for (const launcher of userBinLaunchers(isWindows, hermesHome)) {
     const probe: LauncherDirectoryProbe = probeLauncherInstallDirectory(launcher)
 
-    if (probe.root && existsSync(path.join(probe.root, 'OPENVERSE_cli', 'main.py'))) {
+    if (probe.root && existsSync(path.join(probe.root, 'hermes_cli', 'main.py'))) {
       return { found: { launcher, root: probe.root }, timedOut: null }
     }
 
@@ -251,7 +249,7 @@ export async function discoverUserLauncherInstallAsync(
   for (const launcher of userBinLaunchers(isWindows, hermesHome)) {
     const probe: LauncherDirectoryProbe = await launcherInstallDirectoryAsync(launcher)
 
-    if (probe.root && existsSync(path.join(probe.root, 'OPENVERSE_cli', 'main.py'))) {
+    if (probe.root && existsSync(path.join(probe.root, 'hermes_cli', 'main.py'))) {
       return { found: { launcher, root: probe.root }, timedOut: null }
     }
 

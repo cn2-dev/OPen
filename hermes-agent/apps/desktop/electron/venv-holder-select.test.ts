@@ -69,11 +69,11 @@ test('matches the autostart gateway shim (hermes.exe under venv Scripts)', () =>
   )
 })
 
-test('matches the dashboard scheduled task (python -m OPENVERSE_cli / -m hermes)', () => {
+test('matches the dashboard scheduled task (python -m hermes_cli / -m hermes)', () => {
   assert.equal(
     isExternalVenvHolder(
       'C:\\OPEN-VERSE\\venv\\Scripts\\python.exe',
-      '"C:\\OPEN-VERSE\\venv\\Scripts\\python.exe" -m OPENVERSE_cli.main dashboard',
+      '"C:\\OPEN-VERSE\\venv\\Scripts\\python.exe" -m hermes_cli.main dashboard',
       SCRIPTS
     ),
     true

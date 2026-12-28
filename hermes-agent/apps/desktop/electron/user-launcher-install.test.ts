@@ -14,10 +14,10 @@ afterEach((): void => {
 })
 
 function sourceTree(root: string): void {
-  fs.mkdirSync(path.join(root, 'OPENVERSE_cli'), { recursive: true })
+  fs.mkdirSync(path.join(root, 'hermes_cli'), { recursive: true })
   fs.mkdirSync(path.join(root, 'pm'))
-  fs.writeFileSync(path.join(root, 'OPENVERSE_cli', 'main.py'), '')
-  fs.writeFileSync(path.join(root, 'OPENVERSE_cli', '_launchers.py'), '')
+  fs.writeFileSync(path.join(root, 'hermes_cli', 'main.py'), '')
+  fs.writeFileSync(path.join(root, 'hermes_cli', '_launchers.py'), '')
 }
 
 function publishLauncher(dir: string, reported: string): string {
@@ -34,32 +34,38 @@ function publishLauncher(dir: string, reported: string): string {
   return launcher
 }
 
-// The reported machine: setup-hermes.sh published ~/.local/bin/hermes for a
-// clone outside ~/.hermes/hermes-agent, and a Finder/Dock launch inherited
-// launchd's PATH, which has no ~/.local/bin. Desktop must still find it.
+// A real Hermes Agent install may publish ~/.local/bin/hermes pointing at a
+// user checkout. OPEN-VERSE must ignore ~/.local/bin and resolve only launchers
+// inside its own OPENVERSE_HOME/bin so the two apps never collide.
 test.skipIf(process.platform === 'win32')(
-  'a ~/.local/bin launcher resolves its non-canonical install on a GUI PATH without ~/.local/bin',
+  'ignores external ~/.local/bin launcher and resolves only OPENVERSE_HOME/bin launcher',
   async (): Promise<void> => {
     const base: string = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'user-launcher-')))
 
     try {
       const home: string = path.join(base, 'home')
-      const root: string = path.join(home, 'src', 'hermes-agent')
-      sourceTree(root)
-      const launcher: string = publishLauncher(path.join(home, '.local', 'bin'), root)
+      const foreignRoot: string = path.join(home, 'src', 'hermes-agent')
+      const openverseHome: string = path.join(home, '.openverse')
+      const isolatedRoot: string = path.join(openverseHome, 'checkout', 'hermes-agent')
+      sourceTree(foreignRoot)
+      sourceTree(isolatedRoot)
+      publishLauncher(path.join(home, '.local', 'bin'), foreignRoot)
       vi.stubEnv('HOME', home)
       vi.stubEnv('PATH', '/usr/bin:/bin:/usr/sbin:/sbin')
 
-      const found = userLauncherInstallRoot(false, path.join(home, '.hermes'))
-      assert.deepEqual(found, { launcher, root })
+      assert.equal(userLauncherInstallRoot(false, openverseHome), null)
 
-      const backend = await resolveSourceInstallationBackend(root, ['serve'], {
+      const launcher: string = publishLauncher(path.join(openverseHome, 'bin'), isolatedRoot)
+      const found = userLauncherInstallRoot(false, openverseHome)
+      assert.deepEqual(found, { launcher, root: isolatedRoot })
+
+      const backend = await resolveSourceInstallationBackend(isolatedRoot, ['serve'], {
         isWindows: false,
-        hermesHome: path.join(home, '.hermes')
+        hermesHome: openverseHome
       })
 
       assert.equal(backend?.command, launcher)
-      assert.equal(backend?.root, root)
+      assert.equal(backend?.root, isolatedRoot)
       assert.deepEqual(backend?.args, ['serve'])
     } finally {
       fs.rmSync(base, { recursive: true, force: true })

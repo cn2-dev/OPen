@@ -173,7 +173,7 @@ export async function resolveVenvHermesCommand(
   return {
     label: `existing OPEN-VERSE Python at ${python}`,
     command: python,
-    args: ['-m', 'OPENVERSE_cli.main', ...backendArgs],
+    args: ['-m', 'hermes_cli.main', ...backendArgs],
     bootstrap: false,
     env: buildDesktopBackendEnv(),
     kind: 'python',

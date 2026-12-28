@@ -59,7 +59,7 @@ def get_managed_dir() -> Optional[Path]:
     (``default_managed_dir``: none on Windows). A missing directory resolves to None — the common
     case, so it must be cheap + side-effect-free.
     """
-    override = os.environ.get("HERMES_MANAGED_DIR", "").strip()
+    override = os.environ.get("OPENVERSE_MANAGED_DIR", "").strip() or os.environ.get("HERMES_MANAGED_DIR", "").strip()
     if override:
         p = Path(override)
     elif _under_pytest() or _DEFAULT_MANAGED_DIR is None:
@@ -72,7 +72,7 @@ def get_managed_dir() -> Optional[Path]:
 def _raise_if_managed_dir_unreadable() -> None:
     """For strict loads that found no scope: ``Path.is_dir`` also says False when the stat fails,
     which must not read as "no managed scope"."""
-    override = os.environ.get("HERMES_MANAGED_DIR", "").strip()
+    override = os.environ.get("OPENVERSE_MANAGED_DIR", "").strip() or os.environ.get("HERMES_MANAGED_DIR", "").strip()
     path = Path(override) if override else _DEFAULT_MANAGED_DIR
     if path is None or (not override and _under_pytest()):
         return

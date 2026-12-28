@@ -431,7 +431,8 @@ function cleanInstallerLogLine(raw: string): string {
 // when it is new enough), so store dirs already on PATH stay ahead of the
 // login-shell entries shell-path.ts merged in front of them.
 function installerEnv(hermesHome) {
-  const env = { ...process.env, OPENVERSE_HOME: hermesHome || process.env.OPENVERSE_HOME || '' }
+  const resolvedHome = hermesHome || process.env.OPENVERSE_HOME || ''
+  const env = { ...process.env, OPENVERSE_HOME: resolvedHome, HERMES_HOME: resolvedHome }
   const key = pathEnvKey(env)
 
   env[key] = storeFirstPath(env[key] || '', { currentEnv: env })

@@ -23,6 +23,7 @@ import { Codicon } from '@/components/ui/codicon'
 import { GlyphSpinner } from '@/components/ui/glyph-spinner'
 import type { DesktopUpdateStatus } from '@/global'
 import { type Translations, useI18n } from '@/i18n'
+import { APP_VERSION } from '@/lib/app-version'
 import { statusBarGatewayHealth } from '@/lib/gateway-health-pill'
 import {
   Activity,
@@ -544,7 +545,7 @@ export function useStatusbarItems({
       sha: updateStatus?.currentSha?.slice(0, 7) ?? null,
       target: 'client',
       updateAvailable: updateStatus?.updateAvailable,
-      version: desktopVersion?.appVersion
+      version: desktopVersion?.appVersion || APP_VERSION
     })
 
     // A Webapp served by OPEN-VERSE Cloud: Cloud updates it, so there is no version/update pill to open.

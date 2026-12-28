@@ -688,3 +688,23 @@ class TestProfileCliSelector:
         (root / "active_profile").write_text("other\n", encoding="utf-8")
         monkeypatch.setenv("HERMES_HOME", str(root / "profiles" / "work"))
         assert hermes_constants.profile_cli_selector() == "-p work "
+
+
+class TestOpenverseIsolation:
+    """OPENVERSE_HOME must isolate Python home resolution from any concurrent real Hermes install."""
+
+    def test_openverse_home_overrides_hermes_home_for_process_and_root(self, tmp_path, monkeypatch):
+        real_hermes = tmp_path / ".hermes"
+        openverse = tmp_path / ".openverse"
+        monkeypatch.setenv("HERMES_HOME", str(real_hermes))
+        monkeypatch.setenv("OPENVERSE_HOME", str(openverse))
+        monkeypatch.setattr(hermes_constants, "get_hermes_home_override", lambda: None)
+
+        assert hermes_constants.get_process_hermes_home() == openverse
+        assert hermes_constants.get_hermes_home() == openverse
+        assert hermes_constants.get_default_hermes_root() == openverse
+
+    def test_openverse_env_keys_are_launch_only(self):
+        assert hermes_constants.is_launch_only_env_key("OPENVERSE_HOME")
+        assert hermes_constants.is_launch_only_env_key("openverse_managed_dir")
+

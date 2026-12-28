@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import uiStore from '@/store/UIStore';
-import chatgptAuth, { CHATGPT_MANAGE_USAGE_URL, ChatGPTAuthError } from '@/utils/chatgpt/auth';
+import googleAuth, { GOOGLE_MANAGE_ACCOUNT_URL, GoogleAuthError } from '@/utils/google/auth';
 import SafeView from '@/components/SafeView';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { PATHS } from '@/utils/paths';
@@ -18,16 +18,15 @@ import GoogleG from '@/assets/google-g.svg';
 import { openverseAgentService } from '@/hermes/agent-service';
 import { openverseModelDownload } from '@/hermes/model-download';
 
-/** The user closed the browser - never shown. A Cancel on the provider's consent screen (`denied`) is, since an
- * ineligible sign-in leaves Cancel as the only way out of that screen. */
+/** The user closed the browser - never shown. A Cancel on Google's consent screen (`denied`) is surfaced cleanly. */
 const SILENT_ERRORS = ['cancelled'];
 
 /**
- * First sign-in disclosure: OPEN-VERSE signs the user in with their Google account and then uses it to sync
- * sessions, memory and context across devices. Resolves false when the user backs out.
+ * First sign-in disclosure: OPEN-VERSE signs the user in with their Google account and uses it to
+ * identify their profile and sync sessions across devices. Resolves false when the user backs out.
  */
 async function confirmSignIn(t: (key: string) => string): Promise<boolean> {
-  const seen = await uiStore.getFromStorage('chatgpt_plan_notice_seen', false);
+  const seen = await uiStore.getFromStorage('google_signin_notice_seen', false);
   if (seen) return true;
   return new Promise(resolve => {
     Alert.alert(
@@ -38,7 +37,7 @@ async function confirmSignIn(t: (key: string) => string): Promise<boolean> {
         {
           text: t('onboarding.google_signin.notice_confirm'),
           onPress: async () => {
-            await uiStore.setToStorage('chatgpt_plan_notice_seen', true);
+            await uiStore.setToStorage('google_signin_notice_seen', true);
             resolve(true);
           },
         },
@@ -49,7 +48,7 @@ async function confirmSignIn(t: (key: string) => string): Promise<boolean> {
 }
 
 /**
- * Google Sign-In screen - full screen OPEN-VERSE branded sign-in.
+ * Google Sign-In screen - full screen OPEN-VERSE branded sign-in using Google OAuth 2.0 + PKCE.
  * After successful sign-in, navigates to Home/WorkspaceChat.
  */
 export default function GoogleSignInScreen() {
@@ -60,52 +59,49 @@ export default function GoogleSignInScreen() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    chatgptAuth.getAccount().then(found => setAccount(found ? found.email : null));
+    googleAuth.getAccount().then(found => setAccount(found ? found.email : null));
   }, []);
+
+  const finishOnboarding = async () => {
+    await uiStore.setToStorage('onboarding_welcome_completed', true);
+    await uiStore.setToStorage('onboarding_google_signin_completed', true);
+    await uiStore.setToStorage('onboarding_completed', true);
+    await uiStore.setToStorage('onboarding_data_handling_completed', true);
+    uiStore.emitter.emit(uiStore.globalEvents.ONBOARDING_COMPLETED);
+
+    // After successful Google sign-in, download the GGUF model and start the
+    // embedded OPEN-VERSE local agent (CPython + llama.cpp) if available.
+    try {
+      const modelPath = await openverseModelDownload.download(
+        'llama-3.2-3b-instruct.Q4_K_M.gguf',
+        () => {
+          setBusy(true);
+        },
+      );
+      await openverseAgentService.initializeAfterSignIn(modelPath);
+    } catch {
+      // Local agent start failure must not block sign-in completion.
+      // The app still works as a remote companion to desktop.
+    }
+
+    navigation.reset({
+      index: 0,
+      routes: [{ name: PATHS.home }],
+    });
+  };
 
   const signIn = async () => {
     setError(null);
     if (!(await confirmSignIn(t))) return;
     setBusy(true);
     try {
-      const { email } = await chatgptAuth.signIn();
+      const { email } = await googleAuth.signIn();
       setAccount(email);
-      // Mark onboarding complete and go to home
-      await uiStore.setToStorage('onboarding_welcome_completed', true);
-      await uiStore.setToStorage('onboarding_google_signin_completed', true);
-      await uiStore.setToStorage('onboarding_completed', true);
-      // Sign-in IS the last onboarding step now, so the flag the retired
-      // DataHandling screen used to write is set here - five live features gate
-      // on it and would otherwise stay off until the next launch's repair pass.
-      await uiStore.setToStorage('onboarding_data_handling_completed', true);
-      uiStore.emitter.emit(uiStore.globalEvents.ONBOARDING_COMPLETED);
-
-      // After successful Google sign-in, download the GGUF model and start the
-      // embedded OPEN-VERSE local agent (CPython + llama.cpp) so the phone runs
-      // agents locally, like Windows desktop.
-      try {
-        const modelPath = await openverseModelDownload.download(
-          'llama-3.2-3b-instruct.Q4_K_M.gguf',
-          (p) => {
-            setBusy(true)
-            // Could surface a progress UI here; for now we keep busy state
-          }
-        )
-        await openverseAgentService.initializeAfterSignIn(modelPath)
-      } catch {
-        // Local agent start failure must not block sign-in completion.
-        // The app still works as a remote companion to desktop.
-      }
-      navigation.reset({
-        index: 0,
-        routes: [{ name: PATHS.home }],
-      });
+      await finishOnboarding();
     } catch (e: any) {
-      const code = e instanceof ChatGPTAuthError ? e.code : null;
+      const code = e instanceof GoogleAuthError ? e.code : null;
       if (code && SILENT_ERRORS.includes(code)) return;
-      if (code === 'plan_usage_not_granted') setError(t('onboarding.google_signin.sign_in_not_allowed'));
-      else if (code === 'not_eligible') setError(t('onboarding.google_signin.account_not_eligible'));
-      else if (code === 'denied') setError(t('onboarding.google_signin.sign_in_denied'));
+      if (code === 'denied') setError(t('onboarding.google_signin.sign_in_denied'));
       else setError(t('onboarding.google_signin.sign_in_failed', { error: e?.message ?? String(e) }));
     } finally {
       setBusy(false);
@@ -115,7 +111,7 @@ export default function GoogleSignInScreen() {
   const signOut = async () => {
     setBusy(true);
     try {
-      await chatgptAuth.signOut();
+      await googleAuth.signOut();
       setAccount(null);
     } finally {
       setBusy(false);
@@ -147,15 +143,14 @@ export default function GoogleSignInScreen() {
             onPress={signIn}
             accessibilityRole="button"
             style={styles.signInButton}
-            activeOpacity={0.8}
+            activeOpacity={0.85}
           >
             {busy
               ? <ActivityIndicator size="small" color="#0E0F0F" />
-              : <GoogleG width={22} height={22} />}
-            <Text className="text-[#0E0F0F] text-base font-semibold">{t('onboarding.google_signin.continue')}</Text>
+              : <GoogleG width={20} height={20} />}
+            <Text style={styles.signInButtonText}>{t('onboarding.google_signin.continue')}</Text>
           </TouchableOpacity>
           <Text style={styles.signInHint}>{t('onboarding.google_signin.hint')}</Text>
-          <Text style={styles.signInNote}>{t('onboarding.google_signin.experimental_note')}</Text>
           {!!error && <Text style={styles.signInError}>{error}</Text>}
         </View>
       </SafeView>
@@ -165,18 +160,29 @@ export default function GoogleSignInScreen() {
   return (
     <SafeView scrollable={false} containerClassNames="flex-1 bg-[#060a14]" safeAreaStyle={{ backgroundColor: '#060a14' }}>
       <View style={styles.signedInContainer}>
-        <View style={{ gap: 2 }}>
-          <Text className="text-white text-base font-semibold" numberOfLines={1}>
+        <View style={{ gap: 4, alignItems: 'center', marginBottom: 24 }}>
+          <Text style={styles.signedInEmail} numberOfLines={1}>
             {t('onboarding.google_signin.signed_in_as', { email: account || t('onboarding.google_signin.your_account') })}
           </Text>
-          <Text className="text-[#9F9FA0] text-sm">{t('onboarding.google_signin.sync_active')}</Text>
+          <Text style={styles.syncActiveText}>{t('onboarding.google_signin.sync_active')}</Text>
         </View>
-        <View className="flex flex-row" style={{ gap: 20 }}>
-          <TouchableOpacity onPress={() => Linking.openURL(CHATGPT_MANAGE_USAGE_URL)} hitSlop={8}>
-            <Text className="text-[#7cd4fd] text-sm font-semibold">{t('onboarding.google_signin.manage_account')}</Text>
+        <TouchableOpacity
+          onPress={() => {
+            finishOnboarding().catch(() => undefined);
+          }}
+          disabled={busy}
+          accessibilityRole="button"
+          style={styles.continueButton}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.continueButtonText}>{t('common.continue', { defaultValue: 'Continue' })}</Text>
+        </TouchableOpacity>
+        <View style={styles.signedInActions}>
+          <TouchableOpacity onPress={() => Linking.openURL(GOOGLE_MANAGE_ACCOUNT_URL)} hitSlop={8}>
+            <Text style={styles.manageAccountText}>{t('onboarding.google_signin.manage_account')}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={signOut} disabled={busy} hitSlop={8}>
-            <Text className="text-[#f87171] text-sm font-semibold">{t('onboarding.google_signin.sign_out')}</Text>
+            <Text style={styles.signOutText}>{t('onboarding.google_signin.sign_out')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -214,7 +220,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
-    marginBottom: 32,
+    marginBottom: 24,
     paddingHorizontal: 16,
   },
   signInButton: {
@@ -224,25 +230,23 @@ const styles = StyleSheet.create({
     gap: 10,
     height: 48,
     borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#2563EB',
-    borderRightColor: '#EF4444',
-    backgroundColor: 'rgba(9, 13, 24, 0.9)',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    backgroundColor: '#FFFFFF',
     width: '100%',
     maxWidth: 300,
     alignSelf: 'center',
+  },
+  signInButtonText: {
+    color: '#0E0F0F',
+    fontSize: 16,
+    fontWeight: '600',
   },
   signInHint: {
     color: '#9F9FA0',
     fontSize: 13,
     textAlign: 'center',
-    marginTop: 12,
-  },
-  signInNote: {
-    color: '#F59E0B',
-    fontSize: 13,
-    textAlign: 'center',
-    marginTop: 4,
+    marginTop: 14,
   },
   signInError: {
     color: '#f87171',
@@ -255,5 +259,45 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
+  },
+  signedInEmail: {
+    color: '#FAFAFA',
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  syncActiveText: {
+    color: '#9F9FA0',
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  continueButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 46,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    width: '100%',
+    maxWidth: 280,
+    marginBottom: 18,
+  },
+  continueButtonText: {
+    color: '#0E0F0F',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  signedInActions: {
+    flexDirection: 'row',
+    gap: 24,
+  },
+  manageAccountText: {
+    color: '#7cd4fd',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  signOutText: {
+    color: '#f87171',
+    fontSize: 14,
+    fontWeight: '600',
   },
 });

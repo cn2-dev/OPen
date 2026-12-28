@@ -1797,7 +1797,7 @@ Menu.setApplicationMenu(null)
 // need this, so gate it on Windows. (Fixes: desktop approval/turn notifications
 // never firing on Windows.)
 if (IS_WINDOWS) {
-  app.setAppUserModelId(IDENTITY_APP_NAME ? PRODUCT_IDENTITY.appId : 'com.nousresearch.hermes')
+  app.setAppUserModelId(IDENTITY_APP_NAME ? PRODUCT_IDENTITY.appId : 'dev.cn2.openverse')
 }
 
 // Seed the native About panel with the best-known OPEN-VERSE version. This is
@@ -2984,7 +2984,7 @@ function looksLikeDesktopAppBinary(commandPath) {
 }
 
 function isHermesSourceRoot(root) {
-  return directoryExists(root) && fileExists(path.join(root, 'OPENVERSE_cli', 'main.py'))
+  return directoryExists(root) && fileExists(path.join(root, 'hermes_cli', 'main.py'))
 }
 
 async function findPythonForRoot(root: string): Promise<string | null> {
@@ -3468,7 +3468,7 @@ async function createPackagedUpdateStrategy(): Promise<UpdaterStrategy | null> {
       return appInstallerMod.createAppInstallerStrategy(
         {
           app, openPath: file => shell.openPath(file), python: payload.storePython,
-          module: 'OPENVERSE_cli.windows_appinstaller_update', pythonPath: payloadPythonPath(payload),
+          module: 'hermes_cli.windows_appinstaller_update', pythonPath: payloadPythonPath(payload),
           env: process.env, channel: resolveUpdaterChannelFromStamp(), light: isLightVariant(),
           feedBaseUrl: resolveDesktopFeedBaseUrl(), identityName: PRODUCT_IDENTITY.msixAppIdWithOrg,
           resourcesPath: process.resourcesPath,
@@ -3483,7 +3483,7 @@ async function createPackagedUpdateStrategy(): Promise<UpdaterStrategy | null> {
       const payload: PayloadInfo = requireBundledPayload(mechanism)
 
       return storeMod.createStoreStrategy({
-        python: payload.storePython, module: 'OPENVERSE_cli.windows_store_update',
+        python: payload.storePython, module: 'hermes_cli.windows_store_update',
         pythonPath: payloadPythonPath(payload), env: process.env,
         windowHandle: () => (BrowserWindow.getFocusedWindow() ?? mainWindow)?.getNativeWindowHandle() ?? null,
         appVersion: app.getVersion(), teardown: teardownBundledBackend, restore: restoreBundledBackend,
@@ -3588,7 +3588,7 @@ async function resolveCheckoutUpdateStrategy(): Promise<CheckoutStrategy> {
       await preflightStateDb({
         python: managed ? null : await findPythonForRoot(root),
         launcher,
-        script: path.join(root, 'OPENVERSE_cli', 'backup_sqlite.py'),
+        script: path.join(root, 'hermes_cli', 'backup_sqlite.py'),
         home,
         log
       })
@@ -4766,7 +4766,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
 
   if (payload) {
     if (shouldProvisionBundledCliLinks(payload.root, rememberLog)) {
-      provisionCliLinks(payload.commands, path.join(os.homedir(), '.local', 'bin'), rememberLog)
+      provisionCliLinks(payload.commands, path.join(OPENVERSE_HOME, 'bin'), rememberLog)
     }
 
     return {
@@ -4774,7 +4774,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
       label: `bundled payload at ${payload.root}`,
       command: payload.shim,
       args: [...backendArgs],
-      env: { ...buildDesktopBackendEnv(), OPENVERSE_RUNTIME_DIR: payload.toolsDir },
+      env: { ...buildDesktopBackendEnv(), OPENVERSE_HOME, HERMES_HOME: OPENVERSE_HOME, OPENVERSE_RUNTIME_DIR: payload.toolsDir },
       ...payloadTicketRuntime(payload),
       root: payload.repoDir,
       bootstrap: false,
@@ -16770,10 +16770,10 @@ async function probeUninstallSummary(): Promise<UninstallSummaryDetails> {
     try {
       const child: ChildProcess = spawn(
         py,
-        ['-m', 'OPENVERSE_cli.main', 'uninstall', '--gui-summary'],
+        ['-m', 'hermes_cli.main', 'uninstall', '--gui-summary'],
         hiddenWindowsChildOptions({
           cwd: agentRoot,
-          env: { ...process.env, OPENVERSE_HOME, NO_COLOR: '1' },
+          env: { ...process.env, OPENVERSE_HOME, HERMES_HOME: OPENVERSE_HOME, NO_COLOR: '1' },
           stdio: ['ignore', 'pipe', 'ignore']
         })
       )

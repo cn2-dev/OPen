@@ -24,7 +24,7 @@ test('parentWatchdogEnv emits an exact identity when the marker is available', (
     OPENVERSE_PARENT_NONCE: 'nonce-1',
     OPENVERSE_PARENT_PID: '42',
     OPENVERSE_PARENT_START_MARKER: 'winms:1723456789123',
-    // Spawn tag mirrored by OPENVERSE_cli/process_identity.py — spawner create
+    // Spawn tag mirrored by hermes_cli/process_identity.py — spawner create
     // time in seconds derived from the same winms marker.
     OPENVERSE_SPAWN: 'v1:-:serve:42:1723456789.123'
   })

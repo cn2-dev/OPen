@@ -48,7 +48,7 @@ test('backend runs the store toolchain even after the login-shell PATH is merged
   // `hermes desktop` hands Electron a PATH with the PM store first; the
   // login-shell merge then puts nvm/Homebrew ahead of it in process.env.
   const env: Record<string, string> = {
-    PATH: '/Users/u/.hermes/tools/node-26.7.0-darwin-arm64/bin:/Users/u/.hermes/tools/uv-0.12.3-darwin-arm64:/usr/bin:/bin'
+    PATH: '/Users/u/.openverse/tools/node-26.7.0-darwin-arm64/bin:/Users/u/.openverse/tools/uv-0.12.3-darwin-arm64:/usr/bin:/bin'
   }
 
   const loginPath = '/Users/u/.nvm/versions/node/v20.0.0/bin:/opt/homebrew/bin:/usr/bin'
@@ -65,8 +65,8 @@ test('backend runs the store toolchain even after the login-shell PATH is merged
   const backend = buildDesktopBackendEnv({ currentEnv: env, platform: 'darwin', homedir: '/Users/u' })
 
   assert.deepEqual(backend.PATH.split(':').slice(0, 5), [
-    '/Users/u/.hermes/tools/node-26.7.0-darwin-arm64/bin',
-    '/Users/u/.hermes/tools/uv-0.12.3-darwin-arm64',
+    '/Users/u/.openverse/tools/node-26.7.0-darwin-arm64/bin',
+    '/Users/u/.openverse/tools/uv-0.12.3-darwin-arm64',
     '/Users/u/.nvm/versions/node/v20.0.0/bin',
     '/opt/homebrew/bin',
     '/usr/bin'
@@ -209,7 +209,7 @@ test('a named profile backend keeps the launch OPENVERSE_MANAGED_DIR when the ro
     const currentEnv = { ...ROOT_LAUNCHED_ENV, OPENVERSE_MANAGED_DIR: '/etc/org-policy' }
     const env = profileBackendParentEnv({ hermesHome: root, profile: 'urbot', currentEnv, platform: 'linux' })
 
-    // Launch-only (OPENVERSE_constants.LAUNCH_ONLY_ENV_KEYS): the loader never took the .env line, so
+    // Launch-only (hermes_constants.LAUNCH_ONLY_ENV_KEYS): the loader never took the .env line, so
     // the value in Desktop's env is the administrator's, not launch-profile residue.
     assert.equal(env.OPENVERSE_MANAGED_DIR, '/etc/org-policy')
   })

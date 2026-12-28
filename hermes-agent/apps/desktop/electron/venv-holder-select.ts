@@ -69,6 +69,6 @@ export function isExternalVenvHolder(
     return true
   }
 
-  return /OPENVERSE_cli/i.test(cmdline) || /(^|\s|")-m\s+hermes([.\s"']|$)/i.test(cmdline)
+  return /hermes_cli/i.test(cmdline) || /(^|\s|")-m\s+hermes([.\s"']|$)/i.test(cmdline)
 }
 

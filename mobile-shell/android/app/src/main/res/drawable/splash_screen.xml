@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Background color matching CN2 Infinity dark #060a14 -->
+    <!-- Pure Obsidian #060a14 launch background so WelcomeScreen opens directly without a static promo card -->
     <item android:drawable="@color/splash_background" />
-
-    <!-- Centered splash image -->
-    <item
-        android:width="280dp"
-        android:height="280dp"
-        android:gravity="center"
-        android:drawable="@drawable/splash_image" />
 </layer-list>

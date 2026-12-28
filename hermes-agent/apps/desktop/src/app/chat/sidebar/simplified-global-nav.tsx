@@ -14,7 +14,6 @@ import {
 import { useLocation } from 'react-router'
 
 import figmaRobot from '@/assets/figma-rail-robot.svg'
-import infinitySymbol from '@/assets/infinity.svg'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
@@ -235,14 +234,18 @@ function GlobalNavInfinityBadge({
 }) {
   const { t } = useI18n()
   const glyph = (
-    <span
+    <svg
       aria-hidden
       className="portal-nav-infinity-glyph"
-      style={{
-        WebkitMaskImage: `url(${infinitySymbol})`,
-        maskImage: `url(${infinitySymbol})`
-      }}
-    />
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2.1"
+      viewBox="0 0 24 24"
+    >
+      <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+    </svg>
   )
 
   if (compact) {

@@ -93,6 +93,8 @@ function normalizeHermesHomeRoot(
 const PROCESS_ENV_NAMES = new Set([
   'APPDATA',
   'COMSPEC',
+  'HERMES_HOME',
+  'HERMES_MANAGED_DIR',
   'OPENVERSE_HOME',
   'OPENVERSE_MANAGED_DIR',
   'HOME',

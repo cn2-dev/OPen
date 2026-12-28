@@ -245,7 +245,7 @@ function uninstallArgsForMode(mode: string) {
     throw new Error(`Unknown uninstall mode: ${mode}`)
   }
 
-  return ['-m', 'OPENVERSE_cli.uninstall', '--mode', mode]
+  return ['-m', 'hermes_cli.uninstall', '--mode', mode]
 }
 
 /** True when `mode` removes the agent code (lite/full), false otherwise. */

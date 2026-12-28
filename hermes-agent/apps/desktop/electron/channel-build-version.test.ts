@@ -387,10 +387,10 @@ test('actual MSIX manifest writer consumes the channel quad across rollover inst
       'scripts/release-content-types.json',
       'scripts/build/python.mjs',
       'scripts/bundles/desktop_prepare.py',
-      'OPENVERSE_cli/update_channel.py',
-      'OPENVERSE_cli/release_channels.py',
-      'OPENVERSE_cli/__init__.py',
-      'OPENVERSE_constants.py'
+      'hermes_cli/update_channel.py',
+      'hermes_cli/release_channels.py',
+      'hermes_cli/__init__.py',
+      'hermes_constants.py'
     ]) {
       const destination: string = path.join(root, file)
       fs.mkdirSync(path.dirname(destination), { recursive: true })

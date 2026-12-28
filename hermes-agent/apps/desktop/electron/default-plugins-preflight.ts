@@ -36,7 +36,7 @@ export const DEFAULT_PLUGINS_LOG_PREFIX = '[default-plugins]'
 export const DEFAULT_PLUGINS_BOOT_PHASE = 'backend.default-plugins'
 export const DEFAULT_PLUGINS_BOOT_MESSAGE = 'Installing default plugins...'
 
-const DEFAULT_PLUGINS_MODULE = 'OPENVERSE_cli.default_plugins'
+const DEFAULT_PLUGINS_MODULE = 'hermes_cli.default_plugins'
 const DEFAULT_PLUGINS_MAX_STDOUT_BYTES = 65_536
 const DEFAULT_PLUGINS_MAX_STDERR_BYTES = 4_096
 const DEFAULT_PLUGINS_MAX_ERROR_CHARS = 512
@@ -161,6 +161,7 @@ export function buildDefaultPluginsPreflightInvocation(
   const merged: NodeJS.ProcessEnv = {
     ...parentEnv,
     OPENVERSE_HOME: options.home,
+    HERMES_HOME: options.home,
     ...backend.env,
     ...(useBundledPython ? backend.ticketEnv : undefined)
   }

@@ -10,7 +10,7 @@ import {
 import { sshGatewayConnectionDescriptor } from './ssh-gateway-attach'
 
 // The private native grant travels in a header the RUNTIME reads
-// (`OPENVERSE_cli/dashboard_auth/native_http.py`: `HEADER = 'x-openverse-openverse-gateway-ticket'`).
+// (`hermes_cli/dashboard_auth/native_http.py`: `HEADER = 'x-openverse-openverse-gateway-ticket'`).
 // The v2.0.0 rebrand renamed the header the Desktop sent to
 // `X-OPEN-VERSE-openverse-gateway-ticket` while the runtime kept reading the original
 // spelling: every native REST call came back `401 Unauthorized`, the gateway

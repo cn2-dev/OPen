@@ -143,7 +143,7 @@ def hermes_root_for_environment(environ: Mapping[str, str]) -> Path | None:
             raise LookupError("no user profile folder")
         return Path(profile)
 
-    raw = names.get("HERMES_HOME", "").strip()
+    raw = names.get("OPENVERSE_HOME", "").strip() or names.get("HERMES_HOME", "").strip()
     try:
         native_home = _platform_default_hermes_home(names, user_home)
         if not raw:
@@ -212,7 +212,7 @@ def get_hermes_home() -> Path:
     override = get_hermes_home_override()
     if override:
         return Path(override)  # Bound profile directories are literal; expand at the input boundary.
-    if not os.environ.get("HERMES_HOME", "").strip():
+    if not (os.environ.get("OPENVERSE_HOME", "").strip() or os.environ.get("HERMES_HOME", "").strip()):
         _warn_profile_fallback_once()
     return get_process_hermes_home()
 
@@ -264,7 +264,7 @@ def get_process_hermes_home() -> Path:
     ``HERMES_HOME`` live on purpose: routed-profile DECISIONS compare against
     :func:`get_routing_process_hermes_home` instead (#119242).
     """
-    val = os.environ.get("HERMES_HOME", "").strip()
+    val = os.environ.get("OPENVERSE_HOME", "").strip() or os.environ.get("HERMES_HOME", "").strip()
     return _expand_hermes_home(val) if val else _get_platform_default_hermes_home()
 
 
@@ -319,7 +319,11 @@ def get_default_hermes_root(*, home: str | Path | None = None) -> Path:
     """Root of an explicit home, or the process home when none is supplied."""
     global _default_hermes_root_memo
     native_home = _get_platform_default_hermes_home()
-    env_home = str(home).strip() if home is not None else os.environ.get("HERMES_HOME", "").strip()
+    env_home = (
+        str(home).strip()
+        if home is not None
+        else (os.environ.get("OPENVERSE_HOME", "").strip() or os.environ.get("HERMES_HOME", "").strip())
+    )
     env_path = _expand_hermes_home(env_home) if env_home else None
     memo_key = (str(native_home), str(env_path) if env_path is not None else "")
     memo = _default_hermes_root_memo
@@ -1016,8 +1020,15 @@ def socket_safe_tmpdir() -> str:
 # ``hermes_cli.config.reload_env``, ``agent.secret_sources.registry.apply_all`` (reported as
 # ``skipped_protected``) and ``onepassword.apply_onepassword_secrets``; refused by the ``.env``
 # writers (``validate_env_var_name_for_write``) and never mirrored by ``_publish_env_value``.
-LAUNCH_ONLY_ENV_KEYS = frozenset({"HERMES_MANAGED_DIR", "HERMES_HOME", "GATEWAY_STATUS_REPORT_URL",
-                                  "HERMES_INSTALL_STATE_DIR", "HERMES_POOL_CLAIM_SECRET"})
+LAUNCH_ONLY_ENV_KEYS = frozenset({
+    "HERMES_MANAGED_DIR",
+    "OPENVERSE_MANAGED_DIR",
+    "HERMES_HOME",
+    "OPENVERSE_HOME",
+    "GATEWAY_STATUS_REPORT_URL",
+    "HERMES_INSTALL_STATE_DIR",
+    "HERMES_POOL_CLAIM_SECRET",
+})
 
 
 def is_launch_only_env_key(name: str) -> bool:

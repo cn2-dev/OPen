@@ -92,7 +92,7 @@ export function runSigninExport(
       return
     }
 
-    const env = { ...parentEnv, OPENVERSE_HOME: home, ...backend.env }
+    const env = { ...parentEnv, OPENVERSE_HOME: home, HERMES_HOME: home, ...backend.env }
     const child = spawn(windowsShellCommand(backend.command, Boolean(backend.shell)), backend.args, hiddenWindowsChildOptions({ cwd, env, shell: backend.shell, stdio: ['ignore', 'pipe', 'pipe'] }))
     const chunks: Buffer[] = []
     let size = 0

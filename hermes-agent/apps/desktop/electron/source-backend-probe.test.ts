@@ -29,8 +29,8 @@ function makeInstall(body: string): { root: string; runs: () => number } {
   const counter: string = path.join(temp, 'runs')
   const launcher: string = path.join(root, '.hermes', 'bin', 'hermes')
 
-  fs.mkdirSync(path.join(root, 'OPENVERSE_cli'), { recursive: true })
-  fs.writeFileSync(path.join(root, 'OPENVERSE_cli', 'main.py'), '')
+  fs.mkdirSync(path.join(root, 'hermes_cli'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'hermes_cli', 'main.py'), '')
   fs.mkdirSync(path.dirname(launcher), { recursive: true })
   fs.writeFileSync(launcher, `#!/bin/sh\necho run >> "${counter}"\n${body}\n`, { mode: 0o755 })
 

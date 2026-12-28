@@ -17,7 +17,7 @@ import {
 } from './gateway-connections-store'
 import { loadNativeTokenSet, persistNativeTokenSet } from './native-token-store'
 
-// Desktop (this module) and the Webapp's Python server (OPENVERSE_cli/gateway_connections.py)
+// Desktop (this module) and the Webapp's Python server (hermes_cli/gateway_connections.py)
 // keep ONE saved-gateways list. Existing Desktop users must keep everything on the move.
 const repo = path.resolve(import.meta.dirname, '../../..')
 const python = process.env.OPENVERSE_PYTHON || 'python3'
@@ -334,7 +334,7 @@ test('the Python writer and this module share one file, one lock and each otherâ
   const env = { OPENVERSE_HOME: root, HOME: dir, PATH: process.env.PATH, PYTHONPATH: repo }
 
   const script = [
-    'from OPENVERSE_cli import gateway_connections as g',
+    'from hermes_cli import gateway_connections as g',
     'g.save_connection({"kind": "remote", "label": "From web", "url": "http://web:1", "token": "t"})',
     'print(",".join(c["id"] for c in g.read_registry()["connections"]))'
   ].join('\n')
@@ -423,7 +423,7 @@ test('concurrent Electron remove preserves disconnectedCloudMachines alongside a
   const env = { OPENVERSE_HOME: root, HOME: dir, PATH: process.env.PATH, PYTHONPATH: repo }
   const script = [
     'import json',
-    'from OPENVERSE_cli import gateway_connections as g',
+    'from hermes_cli import gateway_connections as g',
     'print(json.dumps(g.read_registry().get("disconnectedCloudMachines")))'
   ].join('\n')
   const { stdout } = await promisify(execFile)(python, ['-c', script], { env })

@@ -619,9 +619,9 @@ const ChatViewContent = memo(function ChatViewContent({
   const introShown = useIntroUnlessHeld(showIntro, { primary: isPrimary, routed: isRoutedSessionView })
   const landing = useChatLanding(introShown, introHoldsThread, setupChat, introPersonality, introSeed)
   const composerLanding = useComposerLanding(landing.centered, isPrimary, composerScope.target, gatewayOpen)
-  // The CN2 dashboard is the empty workspace's own surface: it is shown
-  // whenever no session is open, independently of the centred landing.
-  const showCn2Landing = !activeSessionId && !routedSessionId && !introHoldsThread
+  // Keep empty chat workspace clean like upstream Hermes Agent (centered
+  // LandingGreeting + ChatBar rather than the CN2 card overlay).
+  const showCn2Landing = false && !activeSessionId && !routedSessionId && !introHoldsThread
 
   // Session is still loading if the route references a session we haven't
   // resumed yet. Brand-new routed drafts are empty on purpose once a runtime

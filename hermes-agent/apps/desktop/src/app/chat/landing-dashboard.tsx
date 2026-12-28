@@ -152,7 +152,7 @@ export function LandingDashboard({ hasTasks, onNewTask, onCapabilityClick }: Lan
       id: 'coding',
       title: t.capabilities.coding.title,
       description: t.capabilities.coding.description,
-      icon: 'symbol-code',
+      icon: 'code',
       gradient: 'linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(0, 229, 255, 0.1))'
     },
     {
@@ -224,13 +224,13 @@ export function LandingDashboard({ hasTasks, onNewTask, onCapabilityClick }: Lan
                 </linearGradient>
               </defs>
               <path
-                d="M50,50 C30,50 15,35 15,20 C15,10 25,5 35,5 C45,5 55,10 55,20 C55,35 40,50 50,50 C60,50 75,35 75,20 C75,10 85,5 95,5 C105,5 115,10 115,20 C115,35 100,50 90,50 C80,50 65,35 65,20 C65,10 75,5 85,5 C95,5 105,10 115,20 C115,35 100,50 90,50 C70,50 55,35 55,20 C55,10 65,5 75,5 C85,5 95,10 95,20 C95,35 80,50 70,50 C60,50 50,35 50,20 Z"
-                fill="none" stroke="url(#cn2-hero-gradient-left)" strokeWidth="4" strokeLinecap="round"
+                d="M100,50 C78,24 38,24 38,50 C38,76 78,76 100,50"
+                fill="none" stroke="url(#cn2-hero-gradient-left)" strokeWidth="4.5" strokeLinecap="round"
                 style={{ filter: 'drop-shadow(0 0 12px #00f0ff) drop-shadow(0 0 24px #00f0ff)' }}
               />
               <path
-                d="M110,50 C130,50 145,35 145,20 C145,10 155,5 165,5 C175,5 185,10 185,20 C185,35 170,50 160,50 C150,50 135,35 135,20 C135,10 145,5 155,5 C165,5 175,10 175,20 C175,35 160,50 150,50 C140,50 125,35 125,20 C125,10 135,5 135,5 C135,10 135,5 135,5 C135,10 145,5 155,5 C165,5 175,10 175,20 C175,35 160,50 150,50 C140,50 125,35 125,20 C125,10 135,5 135,5 C135,10 135,5 135,5 Z"
-                fill="none" stroke="url(#cn2-hero-gradient-right)" strokeWidth="4" strokeLinecap="round"
+                d="M100,50 C122,24 162,24 162,50 C162,76 122,76 100,50"
+                fill="none" stroke="url(#cn2-hero-gradient-right)" strokeWidth="4.5" strokeLinecap="round"
                 style={{ filter: 'drop-shadow(0 0 12px #a855f7) drop-shadow(0 0 24px #a855f7)' }}
               />
             </svg>
