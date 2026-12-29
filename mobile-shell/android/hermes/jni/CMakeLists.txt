@@ -7,31 +7,40 @@ project("openverse-llama-mobile" LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# Link llama/ggml statically into libllama-mobile.so, so their objects must be PIC.
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
 # llama.cpp version (pinned for reproducibility)
-set(LLAMA_COMMIT "master" CACHE STRING "llama.cpp commit/branch")
-set(LLAMA_REPO "https://github.com/ggerganov/llama.cpp.git" CACHE STRING "llama.cpp repository")
+set(LLAMA_COMMIT "2342220a621866a309498e003a894d5083ec8909" CACHE STRING "llama.cpp commit")
+set(LLAMA_ARCHIVE_URL "https://github.com/ggml-org/llama.cpp/archive/${LLAMA_COMMIT}.tar.gz" CACHE STRING "llama.cpp source archive")
 
-# Download and build llama.cpp as part of this project
+# Only the core libraries are needed in the Android app.
+set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_APP OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_COMMON OFF CACHE BOOL "" FORCE)
+set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
+
+# Download and build llama.cpp as part of this project. The tarball avoids a
+# full git history clone and works with a pinned commit hash.
 include(FetchContent)
 FetchContent_Declare(
     llama_cpp
-    GIT_REPOSITORY ${LLAMA_REPO}
-    GIT_TAG ${LLAMA_COMMIT}
-    GIT_SHALLOW ON
+    URL ${LLAMA_ARCHIVE_URL}
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(llama_cpp)
 
 # Our thin mobile wrapper
 include_directories(${llama_cpp_SOURCE_DIR})
-include_directories(${llama_cpp_SOURCE_DIR}/common)
 
 add_library(llama-mobile SHARED
     llama-mobile.cpp
-    $<TARGET_PROPERTY:llama,INTERFACE_SOURCES>
 )
 
-target_compile_definitions(llama-mobile PRIVATE GGML_USE_ACCELERATE=1)
 target_link_libraries(llama-mobile PRIVATE llama android log)
 
 # Output directly into the app's jniLibs so it's packaged in the APK

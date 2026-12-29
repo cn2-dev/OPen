@@ -193,7 +193,7 @@ jobs:
         run: rm -rf build/agent-payload
 
       - name: Free the unpacked macOS tree
-        if: matrix.os == 'macos-15'
+        if: matrix.smoke == false
         working-directory: hermes-agent/apps/desktop
         run: rm -rf release/mac-arm64
 

@@ -262,7 +262,6 @@ export function createGoogleSignIn(deps: GoogleSignInDeps) {
   const createServer = deps.createServer || http.createServer
   const postForm = deps.postForm || defaultPostForm
   const fetchUserInfo = deps.fetchUserInfo || defaultFetchUserInfo
-  const tokenExchangeUrl = deps.tokenExchangeUrl?.() ?? null
   const log = deps.rememberLog || (() => undefined)
 
   let pending: null | { controller: AbortController; authorizeUrl: string | null } = null
@@ -334,6 +333,18 @@ export function createGoogleSignIn(deps: GoogleSignInDeps) {
     // Optional. Read once, at the start of the flow, so the exchange sends
     // exactly what this install was configured with.
     const clientSecret = deps.clientSecret?.()?.trim() || null
+    const tokenExchangeUrl = deps.tokenExchangeUrl?.() ?? null
+
+    // Google's token endpoint rejects a pure PKCE exchange with
+    // "client_secret is missing". Never send a request that is guaranteed to
+    // fail: require either the server-side exchange or a local secret.
+    if (!tokenExchangeUrl && !clientSecret) {
+      return {
+        started: false,
+        error:
+          'Google sign-in is not configured for a direct exchange. Remove the OPENVERSE_GOOGLE_TOKEN_EXCHANGE_URL=direct override or configure a Google OAuth client secret with OPENVERSE_GOOGLE_CLIENT_SECRET.'
+      }
+    }
 
     // A newer attempt supersedes the pending one: close its listener now
     // instead of leaving it open until its timeout with no way left to cancel.

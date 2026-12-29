@@ -7,6 +7,7 @@ import { GOOGLE_CLIENT_ID_ENV } from './google-account'
 import { createGoogleSignIn, type GoogleSignInStatus } from './google-sign-in'
 
 const CLIENT_ID = 'abc.apps.googleusercontent.com'
+const DEFAULT_PROXY = 'https://open-verse.go-live.me/api/auth/google/token'
 
 function idToken(claims: Record<string, unknown>): string {
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url')
@@ -91,7 +92,7 @@ function createHarness(
     openExternal,
     clientId: () => (options.clientId === undefined ? CLIENT_ID : options.clientId),
     clientSecret: () => (options.clientSecret === undefined ? null : options.clientSecret),
-    tokenExchangeUrl: () => (options.tokenExchangeUrl === undefined ? null : options.tokenExchangeUrl),
+    tokenExchangeUrl: () => (options.tokenExchangeUrl === undefined ? DEFAULT_PROXY : options.tokenExchangeUrl),
     storeAccount: account => stored.push(account),
     clearAccount: () => stored.splice(0, stored.length),
     readAccount: () => stored[0] ?? null,
@@ -183,6 +184,7 @@ describe('the sign-in flow', () => {
   it('sends the client secret alongside the verifier only when one is configured', async () => {
     harness = createHarness({
       clientSecret: 'the-secret',
+      tokenExchangeUrl: null,
       answer: url => ({ url: callbackUrl(url, 'the-code') })
     })
 
@@ -206,6 +208,18 @@ describe('the sign-in flow', () => {
     const form = harness.postForm.mock.calls[0][1] as Record<string, string>
 
     assert.equal('client_secret' in form, false)
+    assert.equal(harness.postForm.mock.calls[0][0], DEFAULT_PROXY)
+  })
+
+  it('refuses a secretless direct exchange instead of posting to Google', async () => {
+    harness = createHarness({ tokenExchangeUrl: null })
+
+    const result = await harness.signIn.signIn()
+
+    assert.equal(result.started, false)
+    assert.match(result.error ?? '', /client secret/i)
+    assert.equal(harness.openExternal.mock.calls.length, 0)
+    assert.equal(harness.postForm.mock.calls.length, 0)
   })
 
   it('posts the exchange to the configured proxy URL without a client secret', async () => {

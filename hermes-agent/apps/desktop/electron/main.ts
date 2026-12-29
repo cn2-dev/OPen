@@ -16328,8 +16328,9 @@ const googleSignIn = createGoogleSignIn({
   openExternal: url => shell.openExternal(url),
   clientId: () => resolveGoogleClientId({ hermesHome: OPENVERSE_HOME }),
   // OPTIONAL. Sent alongside the PKCE verifier only when this install
-  // configured one; with PKCE alone the client is a public client and the
-  // exchange works without it.
+  // configured one for a direct exchange. Google rejects a secret-less
+  // exchange with "client_secret is missing", so the default path goes
+  // through the server-side exchange below.
   clientSecret: () => resolveGoogleClientSecret({ hermesHome: OPENVERSE_HOME }),
   // OPTIONAL. When set, the auth code is exchanged through this serverless
   // endpoint instead of directly with Google — the secret lives server-side.
