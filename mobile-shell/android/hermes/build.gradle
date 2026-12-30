@@ -3,6 +3,7 @@
 // It is separate from mobile-shell/android/app/build.gradle (the main app build).
 
 apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
 
 android {
     namespace "dev.cn2.openverse.hermes"
@@ -52,6 +53,4 @@ android {
 dependencies {
     implementation "androidx.appcompat:appcompat:1.6.1"
     implementation "com.facebook.react:react-native:0.81.6"
-    // Embedded CPython for Android (ARM64) - resolved from maven or local AAR
-    implementation "dev.cn2.openverse:openverse-python-android:3.11.0@aar"
 }

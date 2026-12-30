@@ -5,9 +5,10 @@
 package dev.cn2.openverse.hermes.native
 
 import android.content.Context
+import android.net.LocalSocket
+import android.net.LocalSocketAddress
 import java.io.File
 import java.io.OutputStream
-import java.net.Socket
 
 class PythonEmbedding(private val context: Context) {
 
@@ -18,7 +19,7 @@ class PythonEmbedding(private val context: Context) {
     private val agentScript: String = File(agentHome, "openverse_agent.py").absolutePath
 
     private var process: Process? = null
-    private var socket: Socket? = null
+    private var socket: LocalSocket? = null
     private var socketOut: OutputStream? = null
 
     fun isExtracted(): Boolean {
@@ -72,8 +73,10 @@ class PythonEmbedding(private val context: Context) {
     }
 
     private fun connectSocket() {
-        socket = Socket(java.net.LocalSocketAddress(socketPath))
-        socketOut = socket.outputStream
+        val local = LocalSocket()
+        local.connect(LocalSocketAddress(socketPath, LocalSocketAddress.Namespace.FILESYSTEM))
+        socket = local
+        socketOut = local.outputStream
     }
 
     fun sendRpc(method: String, params: Map<String, Any?>, id: Int): String {
