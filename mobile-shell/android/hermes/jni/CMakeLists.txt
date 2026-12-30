@@ -29,8 +29,7 @@ set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
 include(FetchContent)
 FetchContent_Declare(
     llama_cpp
-    URL ${LLAMA_ARCHIVE_URL}
-    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    URL "${LLAMA_ARCHIVE_URL}"
 )
 FetchContent_MakeAvailable(llama_cpp)
 
